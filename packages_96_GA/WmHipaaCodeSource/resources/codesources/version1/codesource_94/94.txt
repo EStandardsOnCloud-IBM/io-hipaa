@@ -1,0 +1,62 @@
+YYYYMMDD%%Calendar%%Complete%%Year-month-day: Basic format%%19850412
+YYYY-MM-DD%%Calendar%%Complete%%Year-month-day: Extended format%%1985-04-12
+YYYY-MM%%Calendar%%Reduced accuracy%%A specific month: Basic format%%1985-04
+YYYY%%Calendar%%Reduced accuracy%%A specific year: Basic format%%1985
+YY%%Calendar%%Reduced accuracy%%A specific century: Basic format%%19
+±YYYYYMMDD%%Calendar%%Expanded%%A specific day: Basic format%%+0019850412
+±YYYYY-MM-DD%%Calendar%%Expanded%%A specific day: Extended format%%+001985-04-12
+±YYYYY-MM%%Calendar%%Expanded%%A specific month: Basic format%%+001985-04
+±YYYYY%%Calendar%%Expanded%%A specific year: Basic format%%+001985
+±YYY%%Calendar%%Expanded%%A specific century: Basic format%%+0019
+YYYYDDD%%Ordinal%%Complete%%Year-ordinal date: Basic format%%1985102
+YYYY-DDD%%Ordinal%%Complete%%Year-ordinal date: Extended format%%1985-102
+±YYYYYDDD%%Ordinal%%Expanded%%Year-ordinal date: Basic format%%+001985102
+±YYYYY-DDD%%Ordinal%%Expanded%%Year-ordinal date: Extended format%%+001985-102
+YYYYWwwD%%Week%%Complete%%Year-week-day: Basic format%%1985W155
+YYYY-Www-D%%Week%%Complete%%Year-week-day: Extended format%%1985-W15-5
+YYYYWww%%Week%%Reduced accuracy%%A specific week: Basic format%%1985W15
+YYYY-Www%%Week%%Reduced accuracy%%A specific week: Extended format%%1985-W15
+±YYYYYWwwD%%Week%%Expanded%%A specific day: Basic format%%+001985W155
+±YYYYY-Www-D%%Week%%Expanded%%A specific day: Extended format%%+001985-W15-5
+±YYYYYWww%%Week%%Expanded%%A specific week: Basic format%%+001985W15
+±YYYYY-Www%%Week%%Expanded%%A specific week: Extended format%%+001985-W15
+hhmmss%%Local Time%%Complete%%Hours-minutes-seconds: Basic format%%232050
+hh:mm:ss%%Local Time%%Complete%%Hours-minutes-seconds: Extended format%%23:20:50
+hhmm%%Local Time%%Reduced accuracy%%A specific hour and minute: Basic format%%2320
+hh:mm%%Local Time%%Reduced accuracy%%A specific hour and minute: Extended format%%23:20
+hh%%Local Time%%Reduced accuracy%%A specific hour: Basic format%%23
+"hhmmss,ss"%%Local Time%%Decimal fraction%%Hours-minutes-seconds-fraction of the second: Basic format%%"232050,5"
+"hh:mm:ss,ss"%%Local Time%%Decimal fraction%%Hours-minutes-seconds-fraction of the second: Extended format%%"23:20:50,5"
+"hhmm,mm"%%Local Time%%Decimal fraction%%Hours-minutes-fraction of the minute: Basic format%%"2320,8"
+"hh:mm,mm"%%Local Time%%Decimal fraction%%Hours-minutes-fraction of the minute: Extended format%%"23:20,8"
+"hh,hh"%%Local Time%%Decimal fraction%%Hours-fraction of the hour: Basic format%%"23,3"
+hhmmssZ%%Coordinated Universal Time (UTC)%%Complete%%Hours-minutes-seconds: Basic format%%232050Z
+hh:mm:ssZ%%Coordinated Universal Time (UTC)%%Complete%%Hours-minutes-seconds: Extended format%%23:20:50Z
+hhmmZ%%Coordinated Universal Time (UTC)%%Reduced accuracy%%A specific hour and minute: Basic format%%2320Z
+hh:mmZ%%Coordinated Universal Time (UTC)%%Reduced accuracy%%A specific hour and minute: Extended format%%23:20Z
+hhZ%%Coordinated Universal Time (UTC)%%Reduced accuracy%%A specific hour: Basic format%%23Z
+"hhmmss,ssZ"%%Coordinated Universal Time (UTC)%%Decimal fraction%%Hours-minutes-seconds-fraction of the second: Basic format%%"232050,5Z"
+"hh:mm:ss,ssZ"%%Coordinated Universal Time (UTC)%%Decimal fraction%%Hours-minutes-seconds-fraction of the second: Extended format%%"23:20:50,5Z"
+"hhmm,mmZ"%%Coordinated Universal Time (UTC)%%Decimal fraction%%Hours-minutes-fraction of the minute: Basic format%%"2320,8Z"
+"hh:mm,mmZ"%%Coordinated Universal Time (UTC)%%Decimal fraction%%Hours-minutes-fraction of the minute: Extended format%%"23:20,8Z"
+"hh,hhZ"%%Coordinated Universal Time (UTC)%%Decimal fraction%%Hours-fraction of the hour: Basic format%%"23,3Z"
+hhmmss±hhmm%%Local Time and the difference from UTC%%Complete%%Hours-minutes-seconds ± hours-minutes: Basic format%%152746+0100
+hhmmss±hh%%Local Time and the difference from UTC%%Complete%%Hours-minutes-seconds ± hours: Basic format%%152746+01
+hh:mm:ss±hh:mm%%Local Time and the difference from UTC%%Complete%%Hours-minutes-seconds ± hours-minutes: Extended format%%15:27:46+01:00
+hh:mm:ss±hh%%Local Time and the difference from UTC%%Complete%%Hours-minutes-seconds ± hours: Extended format%%15:27:46+01
+YYYYMMDDThhmmss%%Calendar Date and Time%%Complete%%Year-month-day-Local time-hours-minutes-seconds: Basic format%%19850412T101530
+YYYY-MM-DDThh:mm:ss%%Calendar Date and Time%%Complete%%Year-month-day-Local time-hours-minutes-seconds: Extended format%%1985-04-12T10:15:30
+YYYYMMDDThhmmssZ%%Calendar Date and Time%%Complete%%Year-month-day-UTC-hours-minutes-seconds: Basic format%%19850412T101530Z
+YYYY-MM-DDThh:mm:ssZ%%Calendar Date and Time%%Complete%%Year-month-day-UTC-hours-minutes-seconds: Extended format%%1985-04-12T10:15:30Z
+YYYYMMDDThhmmss±hhmm%%Calendar Date and Time%%Complete%%Year-month-day-Local time and difference from UTC ± hours-minutes: Basic format%%19850412T101530+0400
+YYYY-MM-DDThh:mm:ss±hh:mm%%Calendar Date and Time%%Complete%%Year-month-day-Local time and difference from UTC ± hours-minutes: Extended format%%1985-04-12T10:15:30+04:00
+YYYYMMDDThhmmss±hh%%Calendar Date and Time%%Complete%%Year-month-day-Local time and difference from UTC ± hours: Basic format%%19850412T101530+04
+YYYY-MM-DDThh:mm:ss±hh%%Calendar Date and Time%%Complete%%Year-month-day-Local time and difference from UTC ± hours: Extended format%%1985-04-12T10:15:30+04
+YYYYMMDDThhmm%%Calendar Date and Time%%Reduced accuracy%%Year-month-day-Local time-hours-minutes: Basic format%%19850412T1015
+YYYY-MM-DDThh:mm%%Calendar Date and Time%%Reduced accuracy%%Year-month-day-Local time-hours-minutes: Extended format%%1985-04-12T10:15
+YYYYDDDThhmmZ%%Ordinal Date and Time%%Reduced accuracy%%Year-ordinal date-UTC-hours-minutes: Basic format%%1985102T1015Z
+YYYY-DDDThh:mmZ%%Ordinal Date and Time%%Reduced accuracy%%Year-ordinal date-UTC-hours-minutes: Extended format%%1985-102T10:15Z
+YYYYWwwDThhmm±hhmm%%Week Date and Time%%Complete%%Year-week-day-Local time and difference from UTC ± hours-minutes: Basic format%%1985W155T1015+0400
+YYYY-Www-DThh:mm±hh%%Week Date and Time%%Complete%%Year-week-day-Local time and difference from UTC ± hours: Extended format%%1985-W15-5T10:15+04
+YYYYMMDDThhmmss/YYYYMMDDThhmmss%%Calendar Date and Time Start and End%%Complete%%Start year-moth-day-Local time-hours-minutes-seconds and End year-moth-day-Local time-hours-minutes-seconds: Basic format%%19850412T232050/19850625T103000
+YYYY-MM-DDThh:mm:ss/YYYY-MM-DDThh:mm:ss%%Calendar Date and Time Start and End%%Complete%%Start year-moth-day-Local time-hours-minutes-seconds and End year-moth-day-Local time-hours-minutes-seconds: Extended format%%1985-04-12T23:20:50/1985-06-25T10:30:00

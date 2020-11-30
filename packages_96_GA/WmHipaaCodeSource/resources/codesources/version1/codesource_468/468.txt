@@ -1,0 +1,780 @@
+0442%%Dosimetric Drug Administration
+0659%%Hyperbaric Oxygen
+0701%%Sr89 strontium
+0726%%Dexrazoxane HCl injection
+0731%%Sargramostim injection
+0736%%Amphotericin b liposome inj
+0738%%Rasburicase
+0747%%Chlorothiazide sodium inj
+0751%%Mechlorethamine hcl inj
+0752%%Dactinomycin injection
+0759%%Naltrexone, depot form
+0800%%Leuprolide acetate
+0802%%Etoposide oral
+0807%%Aldesleukin injection
+0809%%Bcg live intravesical vac
+0810%%Goserelin acetate implant
+0812%%Carmustine injection
+0814%%Asparaginase, NOS
+0820%%Daunorubicin injection
+0821%%Daunorubicin citrate inj
+0823%%Docetaxel injection
+0825%%Nelarabine injection
+0827%%Floxuridine injection
+0831%%Ifosfamide injection
+0832%%Idarubicin hcl injection
+0835%%Cosyntropin injection NOS
+0836%%Interferon alfa-2b inj
+0838%%Interferon gamma 1-b inj
+0840%%Inj melphalan hydrochl
+0842%%Fludarabine phosphate inj
+0843%%Pegaspargase injection
+0844%%Pentostatin injection
+0849%%Rituximab injection
+0850%%Streptozocin injection
+0851%%Thiotepa injection
+0856%%Porfimer sodium injection
+0858%%Inj cladribine
+0864%%Mitoxantrone hydrochl
+0868%%Oral aprepitant
+0873%%Hyalgan/supartz inj per dose
+0874%%Synvisc or synvisc-one
+0875%%Euflexxa inj per dose
+0877%%Orthovisc inj per dose
+0887%%Azathioprine parenteral
+0890%%Lymphocyte immune globulin
+0901%%Alpha 1 proteinase inhibitor
+0902%%Injection,onabotulinumtoxinA
+0903%%Cytomegalovirus imm IV /vial
+0910%%Interferon beta-1b / .25 MG
+0913%%Ganciclovir long act implant
+0925%%Factor viii
+0927%%Factor viii recombinant
+0928%%Factor ix complex
+0929%%Anti-inhibitor
+0931%%Factor IX non-recombinant
+0943%%Octagam injection
+0944%%Gammagard liquid injection
+0945%%Rhophylac injection
+0946%%Hepagam b im injection
+0947%%Flebogamma injection
+0948%%Gamunex-C/Gammaked
+1015%%Injection glatiramer acetate
+1023%%Pralidoxime chloride inj
+1052%%Injection, voriconazole
+1064%%I131 iodide cap, rx
+1083%%Adalimumab injection
+1086%%Temozolomide
+1138%%Hepagam b intravenous, inj
+1139%%Protein c concentrate
+1142%%Supprelin LA implant
+1150%%I131 iodide sol, rx
+1166%%Cytarabine liposome inj
+1168%%Inj, temsirolimus
+1178%%Busulfan injection
+1203%%Verteporfin injection
+1207%%Octreotide injection, depot
+1213%%Antihemophilic viii/vwf comp
+1214%%Inj IVIG privigen 500 mg
+1232%%Mitomycin injection
+1235%%Valrubicin injection
+1236%%Levoleucovorin injection
+1237%%Inj iron dextran
+1238%%Topotecan oral
+1253%%Triamcinolone A inj PRS-free
+1263%%Antithrombin iii injection
+1268%%Xyntha inj
+1272%%Acetylcysteine injection
+1274%%Edetate calcium disodium inj
+1280%%Corticotropin injection
+1289%%AbobotulinumtoxinA
+1291%%Rilonacept injection
+1295%%Sm 153 lexidronam
+1296%%Degarelix injection
+1311%%Canakinumab injection
+1312%%Hizentra injection
+1327%%Imiglucerase injection
+1331%%Olanzapine long-acting inj
+1332%%Antithrombin recombinant
+1338%%Methyl aminolevulinate, top
+1340%%Collagenase, clost hist inj
+1341%%Amobarbital 125 MG inj
+1350%%Topotecan injection
+1352%%Wilate injection
+1353%%Belimumab injection
+1354%%Hydroxyprogesterone caproate
+1356%%Zoledronic Acid 1mg
+1361%%Enfuvirtide injection
+1408%%Cyclophosphamide 100 MG inj
+1413%%Lumizyme injection
+1415%%Glassia injection
+1417%%Gel-one
+1420%%Aflibercept injection
+1421%%Imported lipodox inj
+1424%%Nabilone oral
+1426%%Eribulin mesylate injection
+1431%%Centruroides immune f(ab)
+1433%%Calcitonin salmon injection
+1440%%Inj desmopressin acetate
+1442%%Non-HEU TC-99M add-on/dose
+1443%%Icatibant injection
+1448%%Opthalmic mitomycin
+1456%%Pentobarbital sodium inj
+1457%%Totazoline hcl injection
+1458%%Phentolaine mesylate inj
+1459%%Urea injection
+1460%%Interferon alfa-2a inj
+1463%%Tc99 Tilmanocept diag 0.5mci
+1464%%Factor VIII (porcine)
+1465%%Tacrolimus ex rel oral 0.1mg
+1466%%Inj, vincristine sul lip 1mg
+1468%%Inj Aripiprazole Ext Rel 1mg
+1469%%Inj, Filgrastim G-CSF 1mcg
+1471%%Injection, Pertuzumab, 1 mg
+1472%%Inj beta interferon im 1 mcg
+1474%%Certolizumab pegol inj 1mg
+1475%%Golimumab for iv use 1mg
+1476%%Obinutuzumab inj
+1477%%Inj, tbo-filgrastim, 5 mcg
+1478%%Human fibrinogen conc inj
+1480%%Elosulfase alfa, injection
+1482%%Darbepoetin alfa, esrd use
+1484%%Pentazocine injection
+1485%%Ferumoxytol, esrd use
+1487%%Testosterone undecanoate 1mg
+1488%%Injection, ramucirumab
+1489%%Injection, vedolizumab
+1490%%Injection, pembrolizumab
+1605%%Abciximab injection
+1607%%Eptifibatide injection
+1608%%Etanercept injection
+1609%%Rho(D) immune globulin h, sd
+1612%%Daclizumab, parenteral
+1613%%Trastuzumab injection
+1631%%Baclofen intrathecal trial
+1633%%Alefacept
+1643%%Y90 ibritumomab, rx
+1656%%Factor VIII FC Fusion Recomb
+1658%%Injection, belinostat
+1659%%Injection, dalbavancin
+1660%%Injection, oritavancin
+1662%%Inj, tedizolid phosphate
+1663%%Inj, phenylephrine ketorolac
+1664%%Florbetapir f18
+1665%%Capsaicin 8% patch
+1666%%Tetracyclin injection
+1667%%Alatrofloxacin mesylate
+1668%%Chorionic gonadotropin/1000u
+1669%%Erythro lactobionate /500 mg
+1670%%Tetanus immune globulin inj
+1675%%P32 Na phosphate
+1676%%P32 chromic phosphate
+1683%%Basiliximab
+1684%%Corticorelin ovine triflutal
+1685%%Darbepoetin alfa, non-esrd
+1686%%Epoetin alfa, non-esrd
+1687%%Digoxin immune fab (ovine)
+1688%%Ethanolamine oleate
+1689%%Fomepizole
+1690%%Hemin
+1693%%Lepirudin
+1694%%Ziconotide injection
+1695%%Nesiritide injection
+1696%%Palifermin injection
+1697%%Pegaptanib sodium injection
+1700%%Inj secretin synthetic human
+1701%%Treprostinil injection
+1704%%Humate-P, inj
+1705%%Factor viia
+1709%%Azacitidine injection
+1710%%Clofarabine injection
+1711%%Vantas implant
+1712%%Paclitaxel protein bound
+1738%%Oxaliplatin
+1739%%Pegademase bovine, 25 iu
+1741%%Urofollitropin, 75 iu
+1742%%Gold sodium thiomaleate inj
+1743%%Nandrolone decanoate 50 mg
+1744%%Zidovudine
+1747%%Monovisc inj per dose
+1809%%Injection, Alemtuzumab
+1822%%Inj filgrastim g-csf biosim
+2632%%Iodine I-125 sodium iodide
+2731%%Immune globulin, powder
+2770%%Quinupristin/dalfopristin
+3041%%Bivalirudin
+7000%%Amifostine
+7011%%Oprelvekin injection
+7034%%Somatropin injection
+7041%%Tirofiban HCl
+7043%%Infliximab injection
+7046%%Doxorubicin inj 10mg
+7048%%Alteplase recombinant
+7308%%Aminolevulinic acid hcl top
+9001%%Linezolid injection
+9002%%Tenecteplase injection
+9005%%Reteplase injection
+9006%%Tacrolimus injection
+9012%%Arsenic trioxide injection
+9018%%Inj, rimabotulinumtoxinB
+9019%%Caspofungin acetate
+9024%%Amphotericin b lipid complex
+9032%%Baclofen 10 MG injection
+9033%%Cidofovir injection
+9038%%Inj estrogen conjugate
+9042%%Glucagon hydrochloride
+9044%%Ibutilide fumarate injection
+9104%%Antithymocyte globuln rabbit
+9108%%Thyrotropin injection
+9119%%Injection, pegfilgrastim 6mg
+9120%%Injection, Fulvestrant
+9121%%Injection, argatroban
+9122%%Triptorelin pamoate
+9124%%Daptomycin injection
+9125%%Risperidone, long acting
+9126%%Natalizumab injection
+9130%%Inj, Imm Glob Bivigam, 500mg
+9131%%Inj, Ado-trastuzumab Emt 1mg
+9132%%Kcentra, per i.u.
+9207%%Bortezomib injection
+9208%%Agalsidase beta injection
+9209%%Laronidase injection
+9210%%Palonosetron hcl
+9213%%Pemetrexed injection
+9215%%Cetuximab injection
+9217%%Leuprolide acetate suspnsion
+9224%%Galsulfase injection
+9225%%Fluocinolone acetonide implt
+9227%%Micafungin sodium injection
+9228%%Tigecycline injection
+9229%%Ibandronate sodium injection
+9230%%Abatacept injection
+9231%%Decitabine injection
+9232%%Idursulfase injection
+9233%%Ranibizumab injection
+9234%%Alglucosidase alfa injection
+9235%%Panitumumab injection
+9236%%Eculizumab injection
+9237%%Inj, lanreotide acetate
+9240%%Injection, ixabepilone
+9242%%Injection, fosaprepitant
+9243%%Bendamustine injection
+9245%%Romiplostim injection
+9248%%Inj, clevidipine butyrate
+9251%%C1 esterase inhibitor inj
+9252%%Plerixafor injection
+9253%%Temozolomide injection
+9255%%Paliperidone palmitate inj
+9256%%Dexamethasone intra implant
+9258%%Telavancin injection
+9259%%Pralatrexate injection
+9260%%Ofatumumab injection
+9261%%Ustekinumab injection
+9263%%Ecallantide injection
+9264%%Tocilizumab injection
+9265%%Romidepsin injection
+9269%%C-1 esterase, berinert
+9270%%Gammaplex IVIG
+9271%%Velaglucerase alfa
+9272%%Inj, denosumab
+9273%%Sipuleucel-T auto CD54+
+9274%%Crotalidae Poly Immune Fab
+9276%%Cabazitaxel injection
+9278%%Incobotulinumtoxin A
+9281%%Injection, pegloticase
+9284%%Ipilimumab injection
+9286%%Belatacept injection
+9287%%Brentuximab vedotin inj
+9289%%Erwinaze injection
+9293%%Injection, glucarpidase
+9294%%Inj, Taliglucerace Alfa 10 u
+9295%%Injection, Carfilzomib, 1 mg
+9296%%Inj, ziv-aflibercept, 1mg
+9297%%Inj, Omacetaxine Mep, 0.01mg
+9298%%Inj, Ocriplasmin, 0.125 mg
+9300%%Omalizumab injection
+9441%%Inj ferric carboxymaltos 1mg
+9448%%Netupitant Palonosetron oral
+9449%%Inj, blinatumomab
+9451%%Injection, peramivir
+9452%%Inj, ceftolozane/tazobactam
+9453%%Injection, nivolumab
+9454%%Inj, pasireotide long acting
+9455%%Injection, siltuximab
+9456%%Inj, isavuconazonium sulfate
+9497%%Loxapine, inhalation powder
+1281%%Bevacizumab injection
+9214%%Bevacizumab injection
+0934%%Capecitabine, oral
+7042%%Capecitabine, oral
+0932%%Factor ix recombinant nos
+1467%%Factor ix recombinan rixubis
+0034%%Mental Health Services Composite
+0375%%Ancillary Outpatient Services When Patient Expires
+0617%%Critical Care
+0618%%Trauma Response with Critical Care
+0634%%Hospital Clinic Visits
+8009%%Extended Assessment & Management Composite
+0609%%Level 1 Type A Emergency Visits
+0613%%Level 2 Type A Emergency Visits
+0614%%Level 3 Type A Emergency Visits
+0615%%Level 4 Type A Emergency Visits
+0616%%Level 5 Type A Emergency Visits
+0626%%Level 1 Type B Emergency Visits
+0627%%Level 2 Type B Emergency Visits
+0628%%Level 3 Type B Emergency Visits
+0629%%Level 4 Type B Emergency Visits
+0630%%Level 5 Type B Emergency Visits
+0172%%Level I Partial Hospitalization (3 services) for CMHCs
+0173%%Level II Partial Hospitalization (4 or more services) for CMHCs
+0175%%Level I Partial Hospitalization (3 services) for Hospital-based PHPs
+0176%%Level II Partial Hospitalization (4 or more services) for Hospital-based PHPs
+0330%%Dental Procedures
+1297%%Ferumoxytol, non-esrd
+1419%%Dermacell
+1446%%Visualization adjunct
+1449%%Talymed
+1479%%Theraskin
+1486%%Factor ix fc fusion recomb
+1657%%PuraPly, PuraPly Antimic
+1745%%Radium ra223 dichloride ther
+1746%%Factor xiii recomb a-subunit
+1807%%Menb pr w/omv vaccine im
+1808%%Menb rlp vaccine im
+1841%%Retinal prosth int/ext comp      
+2613%%Lung bx plug w/del sys
+2623%%Cath, translumin, drug-coat
+2624%%Wireless pressure sensor
+7035%%Teniposide
+9445%%C-1 esterase, Ruconest
+9450%%Fluocinolone acetonide implt
+0080%%Diagnostic Cardiac Catheterization
+0095%%Cardiac Rehabilitation
+0099%%Electrocardiograms/Cardiography
+0100%%Cardiac Stress Tests
+0177%%Level I Echocardiogram with Contrast
+0178%%Level II Echocardiogram with Contrast
+0269%%Level I Echocardiogram Without Contrast
+0270%%Level II Echocardiogram Without Contrast
+0690%%Level I Electronic Analysis of Devices
+0691%%Level III Electronic Analysis of Devices
+0692%%Level II Electronic Analysis of Devices
+0084%%Level I Electrophysiologic Procedures
+0085%%Level II Electrophysiologic Procedures
+0086%%Level III Electrophysiologic Procedures
+0094%%Resuscitation and Cardioversion
+0373%%Neuropsychological Testing
+0157%%Colorectal Cancer Screening: Barium Enema
+0158%%Colorectal Cancer Screening: Colonoscopy
+0159%%Colorectal Cancer Screening: Flexible Sigmoidoscopy
+0170%%Dialysis
+0360%%Level I Alimentary Tests
+0361%%Level II Alimentary Tests
+0031%%Level I Health and Behavior Services
+0432%%Level II Health and Behavior Services
+0436%%Level I Drug Administration
+0437%%Level II Drug Administration
+0438%%Level III Drug Administration
+0439%%Level IV Drug Administration
+0440%%Level V Drug Administration
+1630%%Hep b ig, im
+9003%%Palivizumab
+9133%%Rabies ig, im/sc
+9134%%Rabies ig, heat treated
+9135%%Varicella-zoster ig, im
+0209%%Level II Extended EEG, Sleep, and Cardiovascular Studies
+0213%%Level I Extended EEG, Sleep, and Cardiovascular Studies
+0435%%Level III Extended EEG, Sleep, and Cardiovascular Studies
+0215%%Level I Nerve and Muscle Services
+0216%%Level III Nerve and Muscle Services
+0218%%Level II Nerve and Muscle Services
+0446%%Level IV Nerve and Muscle Services
+1492%%New Technology - Level IB (10-20)
+1494%%New Technology - Level ID (30-40)
+1497%%New Technology - Level IB(10-20)
+1499%%New Technology - Level ID(30-40)
+1519%%New Technology - Level IXX (1700-1800)
+1556%%New Technology - Level XIX (1700-1800)
+1491%%New Technology - Level IA (0-10)
+1496%%New Technology - Level IA (0-10)
+1493%%New Technology - Level IC (20-30)
+1498%%New Technology - Level IC (20-30)
+1495%%New Technology - Level IE (40-50)
+1500%%New Technology - Level IE (40-50)
+1502%%New Technology - Level II (50 - 100)
+1539%%New Technology - Level II (50 - 100)
+1503%%New Technology - Level III (100 - 200)
+1540%%New Technology - Level III (100 - 200)
+1504%%New Technology - Level IV (200 - 300)
+1541%%New Technology - Level IV (200 - 300)
+1509%%New Technology - Level IX (700 - 800)
+1546%%New Technology - Level IX (700 - 800)
+1505%%New Technology - Level V (300 - 400)
+1542%%New Technology - Level V (300 - 400)
+1506%%New Technology - Level VI (400 - 500)
+1543%%New Technology - Level VI (400 - 500)
+1507%%New Technology - Level VII (500 - 600)
+1544%%New Technology - Level VII (500 - 600)
+1508%%New Technology - Level VIII (600 - 700)
+1545%%New Technology - Level VIII (600 - 700)
+1510%%New Technology - Level X (800 - 900)
+1547%%New Technology - Level X (800 - 900)
+1511%%New Technology - Level XI (900 - 1000)
+1548%%New Technology - Level XI (900 - 1000)
+1512%%New Technology - Level XII (1000 - 1100)
+1549%%New Technology - Level XII (1000 - 1100)
+1513%%New Technology - Level XIII (1100 - 1200)
+1550%%New Technology - Level XIII (1100 - 1200)
+1514%%New Technology - Level XIV (1200- 1300)
+1551%%New Technology - Level XIV (1200- 1300)
+1515%%New Technology - Level XV (1300 - 1400)
+1552%%New Technology - Level XV (1300 - 1400
+1516%%New Technology - Level XVI (1400 - 1500)
+1553%%New Technology - Level XVI (1400 - 1500)
+1517%%New Technology - Level XVII (1500-1600)
+1554%%New Technology - Level XVII (1500-1600)
+1518%%New Technology - Level XVIII (1600-1700)
+1555%%New Technology - Level XVIII (1600-1700)
+1520%%New Technology - Level XX (1800-1900)
+1557%%New Technology - Level XX (1800-1900)
+1521%%New Technology - Level XXI (1900-2000)
+1558%%New Technology - Level XXI (1900-2000)
+1522%%New Technology - Level XXII (2000-2500)
+1559%%New Technology - Level XXII (2000-2500)
+1523%%New Technology - Level XXIII (2500-3000)
+1560%%New Technology - Level XXIII (2500-3000)
+1524%%New Technology - Level XXIV (3000-3500)
+1561%%New Technology - Level XXIV (3000-3500)
+1529%%New Technology - Level XXIX (5500-6000)
+1566%%New Technology - Level XXIX (5500-6000)
+1525%%New Technology - Level XXV (3500-4000)
+1562%%New Technology - Level XXV (3500-4000)
+1526%%New Technology - Level XXVI (4000-4500)
+1563%%New Technology - Level XXVI (4000-4500)
+1527%%New Technology - Level XXVII (4500-5000)
+1564%%New Technology - Level XXVII (4500-5000)
+1528%%New Technology - Level XXVIII (5000-5500)
+1565%%New Technology - Level XXVIII (5000-5500)
+1530%%New Technology - Level XXX (6000-6500)
+1567%%New Technology - Level XXX (6000-6500)
+1531%%New Technology - Level XXXI (6500-7000)
+1568%%New Technology - Level XXXI (6500-7000)
+1532%%New Technology - Level XXXII (7000-7500)
+1569%%New Technology - Level XXXII (7000-7500)
+1533%%New Technology - Level XXXIII (7500-8000)
+1570%%New Technology - Level XXXIII (7500-8000)
+1534%%New Technology - Level XXXIV (8000-8500)
+1571%%New Technology - Level XXXIV (8000-8500)
+1535%%New Technology - Level XXXV (8500-9000)
+1572%%New Technology - Level XXXV (8500-9000)
+1536%%New Technology - Level XXXVI (9000-9500)
+1573%%New Technology - Level XXXVI (9000-9500)
+1537%%New Technology - Level XXXVII (9500-10000)
+1574%%New Technology - Level XXXVII (9500-10000)
+0096%%Level II Noninvasive Physiologic Studies
+0097%%Level I Noninvasive Physiologic Studies
+0631%%Level 1 Examinations & Related Services
+0632%%Level 2 Examinations & Related Services
+0633%%Level 3 Examinations & Related Services
+0230%%Level I Eye Tests & Treatments
+0231%%Level III Eye Tests & Treatments
+0698%%Level II Eye Tests & Treatments
+0060%%Manipulation Therapy
+0320%%Electroconvulsive Therapy
+0322%%Brief Individual Psychotherapy
+0323%%Extended Individual Psychotherapy
+0324%%Family Psychotherapy
+0325%%Group Psychotherapy
+0079%%Ventilation Initiation and Management
+0367%%Level I Pulmonary Tests
+0369%%Level II Pulmonary Tests
+0077%%Pulmonary Treatment
+0364%%Level I Audiometry
+0365%%Level II Audiometry
+0363%%Otorhinolaryngologic and Related Tests
+1422%%Anthrax vaccine sc or im
+9137%%Bcg vaccine, percut
+9139%%Rabies vaccine, im
+9140%%Rabies vaccine, id
+9143%%Meningococcal vaccine, sc
+9144%%Encephalitis vaccine, sc
+0949%%Frozen plasma, pooled, sd
+0950%%Whole blood for transfusion
+0952%%Cryoprecipitate each unit
+0954%%RBC leukocytes reduced
+0955%%Plasma, frz between 8-24hour
+0956%%Plasma protein fract,5%,50ml
+0957%%Platelets, each unit
+0958%%Plaelet rich plasma unit
+0959%%Red blood cells unit
+0960%%Washed red blood cells unit
+0961%%Albumin (human),5%, 50ml
+0963%%Albumin (human), 5%, 250 ml
+0964%%Albumin (human), 25%, 20 ml
+0965%%Albumin (human), 25%, 50ml
+0966%%Plasmaprotein fract,5%,250ml
+0967%%Blood split unit
+0968%%Platelets leukoreduced irrad
+0969%%RBC leukoreduced irradiated
+1009%%Cryoprecipitatereducedplasma
+1010%%Blood, l/r, cmv-neg
+1011%%Platelets, hla-m, l/r, unit
+1013%%Platelets leukocytes reduced
+1016%%Blood, l/r, froz/degly/wash
+1017%%Plt, aph/pher, l/r, cmv-neg
+1018%%Blood, l/r, irradiated
+1019%%Plate pheres leukoredu irrad
+1020%%Plt, pher, l/r cmv-neg, irr
+1021%%RBC, frz/deg/wsh, l/r, irrad
+1022%%RBC, l/r, cmv-neg, irrad
+9500%%Platelets, irradiated
+9501%%Platelet pheres leukoreduced
+9502%%Platelet pheresis irradiated
+9503%%Fr frz plasma donor retested
+9504%%RBC deglycerolized
+9505%%RBC irradiated
+9506%%Granulocytes, pheresis unit
+9507%%Platelets, pheresis
+9508%%Plasma 1 donor frz w/in 8 hr
+0342%%Level I Pathology
+0433%%Level II Pathology
+0661%%Level III Pathology
+0345%%Level I Transfusion Laboratory Procedures
+0346%%Level II Transfusion Laboratory Procedures
+0260%%Level I Plain Film Including Bone Density Measurement
+0261%%Level II Plain Film Including Bone Density Measurement
+0272%%Fluoroscopy and Other Radiology Services
+0274%%Myelography
+0275%%Arthrography
+0278%%Diagnostic Urography
+0303%%Treatment Device Construction
+0308%%Positron Emission Tomography (PET) imaging
+0312%%Radioelement Applications
+0331%%Combined Abdomen and Pelvis CT without Contrast
+0334%%Combined Abdomen and Pelvis CT with Contrast
+0383%%Cardiac Computed Tomographic Imaging
+0388%%Discography
+0393%%Hematologic Processing & Studies
+0394%%Hepatobiliary Imaging
+0395%%GI Tract Imaging
+0396%%Bone Imaging
+0400%%Hematopoietic Imaging
+0404%%Renal and Genitourinary Studies
+0651%%Complex Interstitial Radiation Source Application
+0662%%CT Angiography
+8004%%Ultrasound Composite
+9457%%Lumason contrast agent
+0279%%Level II Angiography and Venography
+0280%%Level III Angiography and Venography
+0668%%Level I Angiography and Venography
+0313%%Brachytherapy
+1716%%Brachytx, non-str, Gold-198
+1717%%Brachytx, non-str, HDR Ir-192
+1719%%Brachytx, NS, Non-HDRIr-192
+2616%%Brachytx, non-str,Yttrium-90
+2634%%Brachytx, non-str, HA, I-125
+2635%%Brachytx, non-str, HA, P-103
+2636%%Brachy linear, non-str,P-103
+2638%%Brachytx, stranded, I-125
+2639%%Brachytx, non-stranded,I-125
+2640%%Brachytx, stranded, P-103
+2641%%Brachytx, non-stranded,P-103
+2642%%Brachytx, stranded, C-131
+2643%%Brachytx, non-stranded,C-131
+2644%%Brachytx cesium-131 chloride
+2698%%Brachytx, stranded, NOS
+2699%%Brachytx, non-stranded, NOS
+8001%%LDR Prostate Brachytherapy Composite
+0283%%Computed Tomography with Contrast
+0332%%Computed Tomography without Contrast
+0333%%Computed Tomography without Contrast followed by Contrast
+8005%%CT and CTA without Contrast Composite
+8006%%CT and CTA with Contrast Composite
+0265%%Level I Diagnostic and Screening Ultrasound
+0266%%Level II Diagnostic and Screening Ultrasound
+0267%%Level III Diagnostic and Screening Ultrasound
+0276%%Level I Digestive Radiology
+0277%%Level II Digestive Radiology
+0390%%Level I Endocrine Imaging
+0391%%Level II Endocrine Imaging
+0284%%Magnetic Resonance Imaging and Magnetic Resonance Angiography with Contrast
+0336%%Magnetic Resonance Imaging and Magnetic Resonance Angiography without Contrast
+0337%%Magnetic Resonance Imaging and Magnetic Resonance Angiography without Contrast followed by Contrast
+0263%%Level I Miscellaneous Radiology Procedures
+0317%%Level II Miscellaneous Radiology Procedures
+8007%%MRI and MRA without Contrast Composite
+8008%%MRI and MRA with Contrast Composite
+0402%%Level II Nervous System Imaging
+0403%%Level I Nervous System Imaging
+0389%%Level I Non-imaging Nuclear Medicine
+0392%%Level II Non-imaging Nuclear Medicine
+0667%%Level IV Radiation Therapy
+0378%%Level II Pulmonary Imaging
+0401%%Level I Pulmonary Imaging
+0300%%Level I Radiation Therapy
+0301%%Level II Radiation Therapy
+0412%%Level III Radiation Therapy
+0407%%Radionuclide Therapy
+0066%%Level V Radiation Therapy
+0067%%Single Session Cranial Stereotactic Radiosurgery
+0304%%Level I Therapeutic Radiation Treatment Preparation
+0305%%Level II Therapeutic Radiation Treatment Preparation
+0310%%Level III Therapeutic Radiation Treatment Preparation
+0406%%Level I Tumor/Infection Imaging
+0408%%Level III Tumor/Infection Imaging
+0414%%Level II Tumor/Infection Imaging
+0083%%Level I Endovascular Procedures
+0088%%Thrombectomy
+0089%%Level III Pacemaker and Similar Procedures
+0093%%Vascular Reconstruction/Fistula Repair
+0103%%Miscellaneous Vascular Procedures
+0105%%Level I Pacemaker & Similar Procedures
+0110%%Transfusion
+0111%%Blood Product Exchange
+0219%%Vascular Ligation
+0624%%Phlebotomy and Minor Vascular Access Device Procedures
+0655%%Level IV Pacemaker and Similar Procedures
+0676%%Thrombolysis and Other Device Revisions
+0229%%Level II Endovascular Procedures
+0319%%Level III Endovascular Procedures
+0107%%Level I ICD and Similar Procedures
+0108%%Level II ICD and Similar Procedures
+0090%%Level II Pacemaker and Similar Procedures
+0621%%Level I Vascular Access Procedures
+0622%%Level II Vascular Access Procedures
+0151%%Endoscopic Retrograde Cholangio-Pancreatography (ERCP)
+0153%%Peritoneal and Abdominal Procedures
+0154%%Hernia/Hydrocele Procedures
+0384%%GI Procedures with Stents
+0652%%Insertion of Intraperitoneal and Pleural Catheters
+0148%%Level I Anal/Rectal Procedures
+0149%%Level III Anal/Rectal Procedures
+0150%%Level IV Anal/Rectal Procedures
+0155%%Level II Anal/Rectal Procedures
+0250%%Level I ENT Procedures
+0251%%Level II ENT Procedures
+0252%%Level III ENT Procedures
+0253%%Level IV ENT Procedures
+0254%%Level V ENT Procedures
+0256%%Level VI ENT Procedures
+0259%%Level VII ENT Procedures
+0130%%Level I Laparoscopy
+0131%%Level II Laparoscopy
+0132%%Level III Laparoscopy
+0174%%Level IV Laparoscopy
+0004%%Level I Needle Biopsy/ Aspiration Except Bone Marrow
+0005%%Level II Needle Biopsy/Aspiration Except Bone Marrow
+0152%%Level I Percutaneous Abdominal and Biliary Procedures
+0423%%Level II Percutaneous Abdominal and Biliary Procedures
+0146%%Level I Sigmoidoscopy and Anoscopy
+0147%%Level II Sigmoidoscopy and Anoscopy
+0428%%Level III Sigmoidoscopy and Anoscopy
+0121%%Level I Tube or Catheter Changes or Repositioning
+0427%%Level II Tube or Catheter Changes or Repositioning
+0141%%Level I Upper GI Procedures
+0419%%Level II Upper GI Procedures
+0422%%Level III Upper GI Procedures
+0114%%Thyroid/Lymphadenectomy Procedures
+0247%%Laser Eye Procedures
+0233%%Level II Intraocular Procedures
+0255%%Level I Intraocular Procedures
+0293%%Level IV Intraocular Procedures
+0351%%Level V Intraocular Procedures
+0673%%Level III Intraocular Procedures
+0238%%Level I Extraocular, Repair, and Plastic Eye Procedures
+0239%%Level II Extraocular, Repair, and Plastic Eye Procedures
+0240%%Level III Extraocular, Repair, and Plastic Eye Procedures
+0242%%Level IV Extraocular, Repair, and Plastic Eye Procedures
+0188%%Level I Gynecologic Procedures
+0189%%Level II Gynecologic Procedures
+0192%%Level III Gynecologic Procedures
+0193%%Level IV Gynecologic Procedures
+0202%%Level V Gynecologic Procedures
+0112%%Apheresis and Stem Cell Procedures
+0113%%Excision Lymphatic System
+0028%%Level I Breast and Skin Surgery
+0029%%Level II Breast and Skin Surgery
+0030%%Level III Breast and Skin Surgery
+0648%%Level IV Breast and Skin Surgery
+0012%%Level I Debridement & Destruction
+0015%%Level II Debridement & Destruction
+0016%%Level III Debridement & Destruction
+0017%%Level IV Debridement & Destruction
+0340%%Level II Minor Procedures
+0420%%Level III Minor Procedures
+0450%%Level I Minor Procedure
+0326%%Level I Skin Procedures
+0327%%Level II Skin Procedures
+0328%%Level III Skin Procedures
+0329%%Level IV Skin Procedures
+0184%%Prostate Biopsy
+0181%%Level II Male Genital Procedures
+0183%%Level I Male Genital Procedures
+0205%%Level III Male Genital Procedures
+0385%%Level I Urogenital Procedures
+0386%%Level II Urogenital Procedures
+0045%%Bone/Joint Manipulation Under Anesthesia
+0057%%Bunion Procedures
+0047%%Arthroplasty
+0425%%Level V Musculoskeletal Procedures Except Hand and Foot
+0041%%Level I Arthroscopy
+0042%%Level II Arthroscopy
+0129%%Level I Closed Treatment Fracture
+0138%%Level II Closed Treatment Fracture
+0139%%Level III Closed Treatment Fracture
+0431%%Level IV Closed Treatment Fracture
+0019%%Level I Excision/ Biopsy
+0020%%Level II Excision/ Biopsy
+0021%%Level III Excision/ Biopsy
+0022%%Level IV Excision/ Biopsy
+0006%%Level I Incision & Drainage
+0007%%Level II Incision & Drainage
+0008%%Level III Incision and Drainage
+0055%%Level I Foot Musculoskeletal Procedures
+0056%%Level II Foot Musculoskeletal Procedures
+0053%%Level I Hand Musculoskeletal Procedures
+0054%%Level II Hand Musculoskeletal Procedures
+0049%%Level I Musculoskeletal Procedures Except Hand and Foot
+0050%%Level II Musculoskeletal Procedures Except Hand and Foot
+0051%%Level III Musculoskeletal Procedures Except Hand and Foot
+0052%%Level IV Musculoskeletal Procedures Except Hand and Foot
+0058%%Level II Strapping and Cast Application
+0059%%Level I Strapping and Cast Application
+0062%%Level I Treatment Fracture/Dislocation
+0063%%Level II Treatment Fracture/Dislocation
+0064%%Level III Treatment Fracture/Dislocation
+0208%%Laminotomies and Laminectomies
+0224%%Implantation of Catheter/Reservoir/Shunt
+0227%%Implantation of Drug Infusion Device
+0318%%Level IV Neurostimulator & Related Procedures
+0688%%Level I Neurostimulator & Related Procedures
+0039%%Level III Neurostimulator & Related Procedures
+0061%%Level II Neurostimulator & Related Procedures
+0203%%Level IV Nerve Injections
+0204%%Level I Nerve Injections
+0206%%Level II Nerve Injections
+0207%%Level III Nerve Injections
+0220%%Level I Nerve Procedures
+0221%%Level II Nerve Procedure
+0069%%Thoracoscopy
+0070%%Thoracentesis/Lavage Procedures
+0143%%Lower GI Endoscopy
+0076%%Level I Endoscopy Lower Airway
+0415%%Level II Endoscopy Lower Airway
+0071%%Level I Endoscopy Upper Airway
+0072%%Level II Endoscopy Upper Airway
+0073%%Level III Endoscopy Upper Airway
+0074%%Level IV Endoscopy Upper Airway
+0075%%Level V Endoscopy Upper Airway
+0142%%Level I Small Intestine Endoscopy
+0424%%Level II Small Intestine Endoscopy
+0160%%Level I Cystourethroscopy and other Genitourinary Procedures
+0161%%Level II Cystourethroscopy and other Genitourinary Procedures
+0162%%Level III Cystourethroscopy and other Genitourinary Procedures
+0163%%Level IV Cystourethroscopy and other Genitourinary Procedures
+0166%%Level I Urethral Procedures
+0168%%Level II Urethral Procedures
+0126%%Level I Urinary and Anal Procedures
+0156%%Level III Urinary and Anal Procedures
+0164%%Level II Urinary and Anal Procedures
+0165%%Level IV Urinary and Anal Procedures

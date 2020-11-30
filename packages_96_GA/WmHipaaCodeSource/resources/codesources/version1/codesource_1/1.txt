@@ -1,0 +1,19 @@
+00%%"Navy facilities, Navy ships, VA hospitals, Satellite operations, etc."
+01%%District of Columbia
+02%%Virginia
+03%%Georgia
+04%%Mississippi
+05%%Ohio
+06%%Texas
+07%%Texas
+08%%Colorado
+09%%California
+10%%California
+11%%Washington
+12%%"Alaska, Hawaii"
+13%%"International military installations in Europe, Africa, and the Middle East"
+14%%International military installations in Asia and the Pacific
+15%%International military installations in Central and South America
+17%%"Connecticut, District of Columbia, Delaware, Iowa, Illinois, Indiana, Kentucky, Massachusetts, Maryland, Maine, Michigan, Missouri, North Carolina, New Hampshire, New Jersey, New York, Ohio, Pennsylvania, Rhode Island, Virginia, Vermont, Wisconsin, West Virginia"
+18%%"Alabama, Arkansas, Florida, Georgia, Kentucky, Louisiana, Mississippi, Oklahoma, South Carolina, Tennessee, Texas"
+19%%"Alaska, Arizona, California, Colorado, Hawaii, Iowa, Idaho, Kansas, Minnesota, Missouri, Montana, North Dakota, Nebraska, New Mexico, Nevada, Oregon, South Dakota, Texas, Utah, Washington, Wyoming"

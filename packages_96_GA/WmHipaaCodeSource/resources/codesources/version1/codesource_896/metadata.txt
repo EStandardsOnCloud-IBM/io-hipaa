@@ -1,0 +1,4 @@
+Description = International Classification of Diseases 10th Revision Procedure Coding System (ICD-10-PCS)
+TableName = WMHIPAA_CODE_SET_896
+CodeSetFile = icd10pcs_order_2015.txt
+CodeSetHandler = com.softwareag.estd.hipaa.codesource.extractors.ICD10Handler

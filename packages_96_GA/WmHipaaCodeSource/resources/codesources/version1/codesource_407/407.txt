@@ -1,0 +1,615 @@
+1%%1%%1%%%%TRAUMATIC INJURIES AND DISORDERS
+10%%2%%2%%%%Traumatic injuries and disorders, unspecified
+11%%3%%2%%%%Traumatic injuries to bones, nerves, spinal cord
+110%%4%%3%%%%Traumatic injuries to bones, nerves, spinal cord, unspecified
+111%%5%%3%%%%Fractures
+112%%6%%3%%%%Traumatic injuries to spinal cord
+1120%%7%%4%%%%Traumatic injuries to spinal cord, unspecified
+1121%%8%%4%%%%Paralysis, paraplegia, quadriplegia
+1129%%9%%4%%%%Traumatic injuries to spinal cord, n.e.c.
+113%%10%%3%%%%Traumatic injuries to nerves, except the spinal cord
+1130%%11%%4%%%%Traumatic injuries to nerves, except the spinal cord, unspecified
+1131%%12%%4%%%%Pinched nerve 
+1139%%13%%4%%%%Traumatic injuries to nerves, except the spinal cord, n.e.c.
+118%%14%%3%%%%Multiple traumatic injuries to bones, nerves, spinal cord
+119%%15%%3%%%%Traumatic injuries to bones, nerves, spinal cord, n.e.c.
+12%%16%%2%%%%Traumatic injuries to muscles, tendons, ligaments, joints, etc.
+120%%17%%3%%%%Traumatic injuries to muscles, tendons, ligaments, joints, etc., unspecified
+121%%18%%3%%%%Dislocations
+1210%%19%%4%%%%Dislocations, unspecified
+1211%%20%%4%%%%Herniated discs
+1212%%21%%4%%%%Dislocation of joints
+1218%%22%%4%%%%Multiple types of dislocations
+1219%%23%%4%%%%Dislocations, n.e.c.
+122%%24%%3%%%%Cartilage fractures and tears
+1220%%25%%4%%%%Cartilage fractures and tears, unspecified
+1221%%26%%4%%%%Meniscus tears
+1229%%27%%4%%%%Cartilage fractures and tears, n.e.c.
+123%%28%%3%%%%Sprains, strains, tears
+1230%%29%%4%%%%Sprains, strains, tears, unspecified
+1231%%30%%4%%%%Major tears to muscles, tendons, ligaments
+1232%%31%%4%%%%Sprains
+1233%%32%%4%%%%Strains
+1238%%33%%4%%%%Multiple sprains, strains, tears
+124%%34%%3%%%%Hernias due to traumatic incidents
+125%%35%%3%%%%Whiplash
+128%%36%%3%%%%Multiple traumatic injuries to muscles, tendons, ligaments, joints, etc.
+129%%37%%3%%%%Traumatic injuries to muscles, tendons, ligaments, joints, etc., n.e.c.
+13%%38%%2%%%%Open wounds
+130%%39%%3%%%%Open wounds, unspecified
+131%%40%%3%%%%Amputations, avulsions, enucleations
+1310%%41%%4%%%%Amputations, avulsions, enucleations, unspecified
+1311%%42%%4%%%%Amputations
+1312%%43%%4%%%%Avulsions, enucleations
+1319%%44%%4%%%%Amputations, avulsions, enucleations, n.e.c.
+132%%45%%3%%%%Cuts, lacerations
+133%%46%%3%%%%Puncture wounds, except gunshot wounds
+134%%47%%3%%%%Gunshot wounds
+138%%48%%3%%%%Multiple types of open wounds
+139%%49%%3%%%%Open wounds, n.e.c.
+14%%50%%2%%%%Surface wounds and bruises
+140%%51%%3%%%%Surface wounds and bruises, unspecified
+141%%52%%3%%%%Abrasions, scratches
+142%%53%%3%%%%Blisters
+143%%54%%3%%%%Bruises, contusions
+148%%55%%3%%%%Multiple surface wounds and bruises
+149%%56%%3%%%%Surface wounds and bruises, n.e.c.
+15%%57%%2%%%%Burns and corrosions
+150%%58%%3%%%%Burns and corrosions, unspecified 
+151%%59%%3%%%%Chemical burns and corrosions
+1510%%60%%4%%%%Chemical burns and corrosions, unspecified
+1511%%61%%4%%%%First degree chemical burns and corrosions
+1512%%62%%4%%%%Second degree chemical burns and corrosions
+1513%%63%%4%%%%Third or fourth degree chemical burns and corrosions
+1519%%64%%4%%%%Chemical burns and corrosions, n.e.c.
+152%%65%%3%%%%Heat (thermal) burns
+1520%%66%%4%%%%Heat (thermal) burns, unspecified
+1521%%67%%4%%%%First degree heat (thermal) burns
+1522%%68%%4%%%%Second degree heat (thermal) burns
+1523%%69%%4%%%%Third or fourth degree heat (thermal) burns
+1529%%70%%4%%%%Heat (thermal) burns, n.e.c.
+153%%71%%3%%%%Electrical burns
+1530%%72%%4%%%%Electrical burns, unspecified
+1531%%73%%4%%%%First degree electrical burns
+1532%%74%%4%%%%Second degree electrical burns
+1533%%75%%4%%%%Third or fourth degree electrical burns
+1539%%76%%4%%%%Electrical burns, n.e.c.
+159%%77%%3%%%%Other burns
+1590%%78%%4%%%%Other burns, unspecified
+1591%%79%%4%%%%Other burns, first degree
+1592%%80%%4%%%%Other burns, second degree
+1593%%81%%4%%%%Other burns, third or fourth degree
+1599%%82%%4%%%%Other burns, n.e.c.
+16%%83%%2%%%%Intracranial injuries
+160%%84%%3%%%%Intracranial injuries, unspecified
+161%%85%%3%%%%Cerebral and other intracranial hemorrhages
+162%%86%%3%%%%Concussions
+168%%87%%3%%%%Multiple types of intracranial injuries
+1680%%88%%4%%%%Multiple intracranial injuries, unspecified
+1681%%89%%4%%%%Skull fracture and intracranial injury
+1689%%90%%4%%%%Multiple intracranial injuries, n.e.c.
+169%%91%%3%%%%Intracranial injuries, n.e.c.
+17%%92%%2%%%%Effects of environmental conditions
+170%%93%%3%%%%Effects of environmental conditions, unspecified
+171%%94%%3%%%%Effects of reduced temperature
+1710%%95%%4%%%%Effects of reduced temperature, unspecified
+1711%%96%%4%%%%Frostbite
+1712%%97%%4%%%%Hypothermia
+1718%%98%%4%%%%Multiple effects of reduced temperature
+1719%%99%%4%%%%Effects of reduced temperature, n.e.c.
+172%%100%%3%%%%Effects of heat and light
+1720%%101%%4%%%%Effects of heat and light, unspecified
+1721%%102%%4%%%%Heat stroke
+1722%%103%%4%%%%Heat syncope
+1723%%104%%4%%%%Heat fatigue
+1724%%105%%4%%%%Heat edema
+1725%%106%%4%%%%Heat exhaustion, prostration
+1728%%107%%4%%%%Multiple effects of heat and light
+1729%%108%%4%%%%Effects of heat and light, n.e.c.
+173%%109%%3%%%%Effects of air or water pressure
+1730%%110%%4%%%%Effects of air or water pressure, unspecified
+1731%%111%%4%%%%Aero-otitis media
+1732%%112%%4%%%%Aerosinusitis
+1733%%113%%4%%%%Caisson disease, bends, divers' palsy
+1738%%114%%4%%%%Multiple effects of air or water pressure
+1739%%115%%4%%%%Effects of air or water pressure, n.e.c.
+178%%116%%3%%%%Multiple effects of environmental conditions
+179%%117%%3%%%%Effects of environmental conditions, n.e.c.
+18%%118%%2%%%%Multiple traumatic injuries and disorders
+180%%119%%3%%%%Multiple traumatic injuries and disorders, unspecified
+181%%120%%3%%%%Cuts and abrasions or bruises
+182%%121%%3%%%%Sprains and other injuries
+1820%%122%%4%%%%Sprains and other injuries, unspecified
+1821%%123%%4%%%%Sprains and bruises
+1822%%124%%4%%%%Sprains and cuts
+1829%%125%%4%%%%Sprains and other injuries, n.e.c.
+183%%126%%3%%%%Fractures and other injuries
+1830%%127%%4%%%%Fractures and other injuries, unspecified
+1831%%128%%4%%%%Fractures (except skull fractures) and concussions 
+1832%%129%%4%%%%Fractures (except rib, trunk fractures) and internal injuries 
+1833%%130%%4%%%%Fractures and burns
+1834%%131%%4%%%%Fractures and dislocations
+1839%%132%%4%%%%Fractures and other injuries, n.e.c.
+184%%133%%3%%%%Burns and other injuries, except fractures
+1840%%134%%4%%%%Burns and other injuries, except fractures, unspecified
+1841%%135%%4%%%%Burns and smoke inhalation
+1849%%136%%4%%%%Burns and other injuries, n.e.c.
+185%%137%%3%%%%Intracranial injuries and injuries to internal organs
+189%%138%%3%%%%Multiple traumatic injuries and disorders, n.e.c.
+19%%139%%2%%%%Other traumatic injuries and disorders
+190%%140%%3%%%%Other traumatic injuries and disorders, unspecified
+191%%141%%3%%%%Asphyxiations, strangulations, suffocations
+192%%142%%3%%%%Drownings
+193%%143%%3%%%%Electrocutions, electric shocks
+194%%144%%3%%%%Internal injuries to organs and blood vessels of the trunk
+195%%145%%3%%%%Dermatitis and reactions affecting the skin—acute
+1950%%146%%4%%%%Dermatitis and reactions affecting the skin—acute, unspecified
+1951%%147%%4%%%%Allergic dermatitis—acute 
+1952%%148%%4%%%%Irritant dermatitis—acute
+1953%%149%%4%%%%Hives, urticaria—acute
+1958%%150%%4%%%%Multiple types of dermatitis and skin reactions—acute
+1959%%151%%4%%%%Dermatitis and reactions affecting the skin—acute, n.e.c.
+196%%152%%3%%%%Other poisoning, toxic, noxious, or allergenic effects
+1960%%153%%4%%%%Poisoning, toxic, noxious, or allergenic effect, unspecified
+1961%%154%%4%%%%Poisoning, including poisoning-related asphyxia
+1962%%155%%4%%%%Anaphylactic shock, anaphylaxis
+1963%%156%%4%%%%Other respiratory system symptoms—toxic, noxious, or allergenic effect 
+1964%%157%%4%%%%Coughing and throat irritation— toxic, noxious, or allergenic effect
+1965%%158%%4%%%%Dizziness, lightheadedness, headache—toxic, noxious, or allergenic effect
+1966%%159%%4%%%%Other or unspecified allergic reactions 
+1967%%160%%4%%%%Nausea, vomiting— toxic, noxious, or allergenic effect
+1968%%161%%4%%%%Multiple poisoning, toxic, noxious, or allergenic effects
+1969%%162%%4%%%%Other poisoning, toxic, noxious, or allergenic effects, n.e.c.
+197%%163%%3%%%%Nonspecified injuries and disorders
+1971%%164%%4%%%%Crushing injuries
+1972%%165%%4%%%%Soreness, pain, hurt—nonspecified injury
+1973%%166%%4%%%%Swelling, inflammation, irritation—nonspecified injury
+1974%%167%%4%%%%Numbness—nonspecified injury
+1978%%168%%4%%%%Multiple nonspecified injuries and disorders
+1979%%169%%4%%%%Nonspecified injuries and disorders, n.e.c.
+199%%170%%3%%%%Other traumatic injuries and disorders, n.e.c.
+1991%%171%%4%%%%Traumatic shock 
+1992%%172%%4%%%%Embolism, air or fat
+1999%%173%%4%%%%Traumatic injuries and disorders, n.e.c.
+2%%174%%1%%%%DISEASES AND DISORDERS OF BODY SYSTEMS
+20%%175%%2%%%%Systemic diseases and disorders, unspecified
+21%%176%%2%%%%Anemia and other diseases of the blood and blood forming organs
+22%%177%%2%%%%Nervous system and sense organs diseases
+220%%178%%3%%%%Nervous system and sense organs diseases, unspecified
+221%%179%%3%%%%Inflammatory diseases of the central nervous system
+222%%180%%3%%%%Degenerative diseases of the central nervous system
+223%%181%%3%%%%Other disorders of the central nervous system
+2230%%182%%4%%%%Other disorders of the central nervous system, unspecified
+2231%%183%%4%%%%Seizure disorder, epilepsy
+2232%%184%%4%%%%Migraine
+2239%%185%%4%%%%Other disorders of the central nervous system, n.e.c.
+224%%186%%3%%%%Disorders of the peripheral nervous system
+2240%%187%%4%%%%Disorders of the peripheral nervous system, unspecified
+2241%%188%%4%%%%Carpal tunnel syndrome
+2242%%189%%4%%%%Inflammatory and toxic neuropathy, toxic polyneuropathy
+2243%%190%%4%%%%Toxic myoneural disorders
+2244%%191%%4%%%%Tarsal tunnel syndrome
+2249%%192%%4%%%%Disorders of the peripheral nervous system, n.e.c.
+225%%193%%3%%%%Disorders of the eye, adnexa, vision
+2250%%194%%4%%%%Disorders of the eye, adnexa, vision, unspecified
+2251%%195%%4%%%%Conjunctivitis—non-viral
+2252%%196%%4%%%%Inflammation except conjunctivitis (including ophthalmia, iritis, chalazion)
+2253%%197%%4%%%%Cataracts
+2254%%198%%4%%%%Blindness, low vision
+2255%%199%%4%%%%Glaucoma
+2256%%200%%4%%%%Visual disturbances
+2259%%201%%4%%%%Disorders of the eye, adnexa, vision, n.e.c.
+226%%202%%3%%%%Disorders of the ear, mastoid process, hearing
+2260%%203%%4%%%%Disorders of the ear, mastoid process, hearing, unspecified
+2261%%204%%4%%%%Deafness, hearing loss and impairment
+2262%%205%%4%%%%Tinnitis
+2269%%206%%4%%%%Disorders of the ear, mastoid process, and hearing, n.e.c.
+229%%207%%3%%%%Nervous system and sense organs diseases, n.e.c.
+23%%208%%2%%%%Circulatory system diseases
+230%%209%%3%%%%Circulatory system diseases, unspecified
+231%%210%%3%%%%Rheumatic fever with heart involvement
+232%%211%%3%%%%Hypertensive disease
+233%%212%%3%%%%Ischemic heart disease, including heart attack
+2330%%213%%4%%%%Ischemic heart disease, unspecified
+2331%%214%%4%%%%Myocardial infarction (heart attack)
+2332%%215%%4%%%%Angina
+2339%%216%%4%%%%Ischemic heart disease, n.e.c.
+234%%217%%3%%%%Diseases of pulmonary circulation
+2340%%218%%4%%%%Diseases of pulmonary circulation, unspecified
+2341%%219%%4%%%%Pulmonary heart disease
+2342%%220%%4%%%%Pulmonary embolism
+2349%%221%%4%%%%Diseases of pulmonary circulation, n.e.c.
+235%%222%%3%%%%Other forms of heart disease
+2350%%223%%4%%%%Other forms of heart disease, unspecified
+2351%%224%%4%%%%Toxic myocarditis
+2352%%225%%4%%%%Heart failure
+2353%%226%%4%%%%Ill-defined descriptions and complications of heart disease
+2359%%227%%4%%%%Other forms of heart disease, n.e.c.
+236%%228%%3%%%%Cerebrovascular disease
+2360%%229%%4%%%%Cerebrovascular disease, unspecified
+2361%%230%%4%%%%Stroke
+2362%%231%%4%%%%Transient ischemia attacks
+2369%%232%%4%%%%Cerebrovascular disease, n.e.c.
+237%%233%%3%%%%Diseases of arteries, arterioles, capillaries
+2370%%234%%4%%%%Diseases of arteries, arterioles, capillaries, unspecified
+2371%%235%%4%%%%Raynaud's syndrome or phenomenon
+2372%%236%%4%%%%Aneurysm—nontraumatic
+2379%%237%%4%%%%Diseases of arteries, arterioles, capillaries, n.e.c.
+238%%238%%3%%%%Diseases of the veins, lymphatics
+2380%%239%%4%%%%Diseases of the veins, lymphatics, unspecified
+2381%%240%%4%%%%Varicose veins
+2382%%241%%4%%%%Hemorrhoids
+2383%%242%%4%%%%Phlebitis, thrombosis
+2389%%243%%4%%%%Diseases of the veins, lymphatics, n.e.c.
+239%%244%%3%%%%Circulatory system diseases, n.e.c.
+24%%245%%2%%%%Respiratory system diseases
+240%%246%%3%%%%Respiratory system diseases, unspecified
+241%%247%%3%%%%Acute respiratory infections (including common cold)
+242%%248%%3%%%%Other diseases of upper respiratory tract
+2420%%249%%4%%%%Other diseases of upper respiratory tract, unspecified
+2421%%250%%4%%%%Allergic rhinitis
+2422%%251%%4%%%%Chronic conditions of upper respiratory tract 
+2429%%252%%4%%%%Other diseases of upper respiratory tract, n.e.c.
+243%%253%%3%%%%Pneumonia, influenza
+2430%%254%%4%%%%Pneumonia, influenza, unspecified
+2431%%255%%4%%%%Pneumonia
+2432%%256%%4%%%%Influenza—common
+2433%%257%%4%%%%Influenza—novel
+244%%258%%3%%%%Chronic obstructive pulmonary disease and allied conditions
+2440%%259%%4%%%%Chronic obstructive pulmonary disease and allied conditions, unspecified
+2441%%260%%4%%%%Chronic bronchitis 
+2442%%261%%4%%%%Emphysema
+2443%%262%%4%%%%Asthma, except intrinsic
+2444%%263%%4%%%%Extrinsic allergic alveolitis and hypersensitivity pneumonitis 
+2449%%264%%4%%%%Chronic obstructive pulmonary diseases and allied conditions, n.e.c.
+245%%265%%3%%%%Pneumoconioses
+2450%%266%%4%%%%Pneumoconioses, unspecified
+2451%%267%%4%%%%Coal workers' pneumoconiosis 
+2452%%268%%4%%%%Asbestosis
+2453%%269%%4%%%%Silicosis, talcosis
+2454%%270%%4%%%%Byssinosis, mill fever
+2455%%271%%4%%%%Aluminosis
+2456%%272%%4%%%%Berylliosis
+2457%%273%%4%%%%Siderosis
+2458%%274%%4%%%%Pneumoconiosis with tuberculosis
+2459%%275%%4%%%%Pneumoconioses, n.e.c.
+249%%276%%3%%%%Other respiratory system diseases
+2490%%277%%4%%%%Other respiratory system diseases, unspecified
+2491%%278%%4%%%%Pneumonitis, n.e.c.
+2492%%279%%4%%%%Pulmonary edema
+2493%%280%%4%%%%Pulmonary fibrosis, n.e.c.
+2494%%281%%4%%%%Atelectasis, collapsed lung
+2499%%282%%4%%%%Other respiratory system diseases, n.e.c.
+25%%283%%2%%%%Digestive system diseases and disorders
+250%%284%%3%%%%Digestive system diseases and disorders, unspecified
+251%%285%%3%%%%Diseases of oral cavity, salivary glands, and jaws
+252%%286%%3%%%%Diseases of esophagus, stomach, and duodenum
+253%%287%%3%%%%Hernia—nontraumatic
+254%%288%%3%%%%Noninfectious enteritis and colitis (including ileitis)
+255%%289%%3%%%%Other diseases of intestines and peritoneum
+256%%290%%3%%%%Toxic hepatitis—noninfective
+259%%291%%3%%%%Digestive system diseases and disorders, n.e.c.
+26%%292%%2%%%%Genitourinary system diseases and disorders
+260%%293%%3%%%%Genitourinary system diseases and disorders, unspecified
+261%%294%%3%%%%Nephritis, nephrotic syndrome, and nephrosis
+2610%%295%%4%%%%Nephritis, nephrotic syndrome, and nephrosis, unspecified
+2611%%296%%4%%%%Nephritis
+2612%%297%%4%%%%Nephrotic syndrome
+2613%%298%%4%%%%Nephrosis
+262%%299%%3%%%%Other diseases of urinary system
+263%%300%%3%%%%Diseases and disorders of the genital tract
+2630%%301%%4%%%%Diseases and disorders of the genital tract, unspecified
+2631%%302%%4%%%%Infertility
+2632%%303%%4%%%%Spontaneous abortion, miscarriage
+2639%%304%%4%%%%Diseases and disorders of the genital tract, n.e.c.
+264%%305%%3%%%%Disorders of breast
+269%%306%%3%%%%Genitourinary system diseases and disorders, n.e.c.
+27%%307%%2%%%%Musculoskeletal system and connective tissue diseases and disorders
+270%%308%%3%%%%Musculoskeletal system and connective tissue diseases and disorders, unspecified
+271%%309%%3%%%%Arthropathies and related disorders (arthritis)
+272%%310%%3%%%%Dorsopathies
+2720%%311%%4%%%%Dorsopathies, unspecified
+2721%%312%%4%%%%Sciatica
+2722%%313%%4%%%%Lumbago
+2723%%314%%4%%%%Disc disorders, except dislocation
+2729%%315%%4%%%%Dorsopathies, n.e.c.
+273%%316%%3%%%%Soft tissue disorders, except the back
+2730%%317%%4%%%%Soft tissue disorder, except the back, unspecified
+2731%%318%%4%%%%Bursitis
+2732%%319%%4%%%%Stenosing tenosynovitis
+2733%%320%%4%%%%Other tenosynovitis, synovitis
+2734%%321%%4%%%%Epicondylitis
+2735%%322%%4%%%%Other or unspecified tendonitis (tendinitis)
+2736%%323%%4%%%%Ganglion or cystic tumor
+2738%%324%%4%%%%Multiple soft tissue disorders
+2739%%325%%4%%%%Soft tissue disorder, except the back, n.e.c.
+274%%326%%3%%%%Osteopathies, chondropathies, and acquired deformities
+2740%%327%%4%%%%Osteopathies, chondropathies, and acquired deformities, unspecified
+2741%%328%%4%%%%Curvature of spine
+2749%%329%%4%%%%Osteopathies, chondropathies, and acquired deformities, n.e.c.
+279%%330%%3%%%%Musculoskeletal system and connective tissue diseases and disorders, n.e.c.
+28%%331%%2%%%%Disorders of the skin and subcutaneous tissue
+280%%332%%3%%%%Disorders of the skin and subcutaneous tissue, unspecified
+281%%333%%3%%%%Infections of the skin and subcutaneous tissue
+2810%%334%%4%%%%Infections of the skin and subcutaneous tissue, unspecified
+2811%%335%%4%%%%Cellulitis and abscess
+2812%%336%%4%%%%Impetigo
+2813%%337%%4%%%%Methicillin-resistant staphylococcus aureus (MRSA) infection
+2814%%338%%4%%%%Other staphylococcus skin infection
+2815%%339%%4%%%%Other or unspecified streptococcus skin infection
+2819%%340%%4%%%%Infections of the skin and subcutaneous tissue, n.e.c.
+282%%341%%3%%%%Dermatitis resulting from long-term exposures
+283%%342%%3%%%%Diseases of sebaceous glands
+2830%%343%%4%%%%Diseases of sebaceous glands, unspecified
+2831%%344%%4%%%%Acne
+2832%%345%%4%%%%Sebaceous cyst
+2839%%346%%4%%%%Diseases of sebaceous glands, n.e.c.
+289%%347%%3%%%%Other diseases and disorders of the skin and subcutaneous tissue
+2890%%348%%4%%%%Other diseases and disorders of the skin and subcutaneous tissue, unspecified
+2891%%349%%4%%%%Corns and calluses 
+2892%%350%%4%%%%Ingrown nails and other nail diseases
+2893%%351%%4%%%%Prickly heat, heat rash, and other disorders of sweat glands 
+2894%%352%%4%%%%Chronic skin ulcers
+2899%%353%%4%%%%Other diseases and disorders of the skin and subcutaneous tissue, n.e.c.
+29%%354%%2%%%%Other systemic diseases and disorders
+290%%355%%3%%%%Other systemic diseases and disorders, unspecified
+291%%356%%3%%%%Endocrine, nutritional, metabolic, and immunity disorders
+2910%%357%%4%%%%Endocrine, nutritional, metabolic, and immunity disorders, unspecified
+2911%%358%%4%%%%Diseases and disorders of thyroid gland
+2912%%359%%4%%%%Diseases and disorders of other endocrine glands
+2919%%360%%4%%%%Endocrine, nutritional, metabolic, and immunity disorders, n.e.c.
+299%%361%%3%%%%Other systemic diseases and disorders, n.e.c.
+3%%362%%1%%%%INFECTIOUS AND PARASITIC DISEASES
+30%%363%%2%%%%Infectious and parasitic diseases, unspecified
+31%%364%%2%%%%Bacterial diseases
+310%%365%%3%%%%Bacterial diseases, unspecified
+311%%366%%3%%%%Tuberculosis
+312%%367%%3%%%%Zoonotic bacterial diseases
+3120%%368%%4%%%%Zoonotic bacterial diseases, unspecified
+3121%%369%%4%%%%Anthrax
+3122%%370%%4%%%%Brucellosis
+3123%%371%%4%%%%Ornithosis (including parrot fever, psittacosis)
+3129%%372%%4%%%%Zoonotic bacterial diseases, n.e.c.
+313%%373%%3%%%%Syphilis and other venereal diseases
+314%%374%%3%%%%Other spirochetal diseases
+3140%%375%%4%%%%Other spirochetal diseases, unspecified
+3141%%376%%4%%%%Leptospirosis
+3149%%377%%4%%%%Other spirochetal diseases, n.e.c.
+319%%378%%3%%%%Other bacterial diseases
+3190%%379%%4%%%%Other bacterial diseases, unspecified
+3191%%380%%4%%%%Leprosy
+3192%%381%%4%%%%Diphtheria, whooping cough 
+3193%%382%%4%%%%Streptococcal sore throat and scarlatina
+3194%%383%%4%%%%Methicillin-resistant infection, other than skin
+3195%%384%%4%%%%Meningococcal infection
+3196%%385%%4%%%%Tetanus
+3197%%386%%4%%%%Septicemia
+3199%%387%%4%%%%Other bacterial diseases, n.e.c
+32%%388%%2%%%%Viral diseases
+320%%389%%3%%%%Viral diseases, unspecified
+321%%390%%3%%%%Human immunodeficiency virus (HIV) infection
+3210%%391%%4%%%%Human immunodeficiency virus (HIV) infection, unspecified
+3211%%392%%4%%%%Acquired immune deficiency syndrome (AIDS)
+3212%%393%%4%%%%AIDS-like syndrome, AIDS-related complex (ARC)
+3219%%394%%4%%%%Human immunodeficiency virus (HIV) infection, n.e.c.
+322%%395%%3%%%%Non-arthropod-borne viral diseases of the central nervous system
+3220%%396%%4%%%%Non-arthropod-borne viral diseases of the central nervous system, unspecified
+3221%%397%%4%%%%Meningitis due to enterovirus
+3229%%398%%4%%%%Non-arthropod-borne viral diseases of the central nervous system, n.e.c.
+323%%399%%3%%%%Viral diseases accompanied by exanthem (eruptive fever)
+3230%%400%%4%%%%Viral diseases accompanied by exanthem (eruptive fever), unspecified
+3231%%401%%4%%%%Smallpox 
+3232%%402%%4%%%%Cowpox and paravaccinia
+3233%%403%%4%%%%Chickenpox, varicella
+3234%%404%%4%%%%Herpes zoster, shingles
+3235%%405%%4%%%%Herpes simplex
+3236%%406%%4%%%%Measles
+3237%%407%%4%%%%Rubella, German measles
+3239%%408%%4%%%%Viral diseases accompanied by exanthem (eruptive fever), n.e.c.
+324%%409%%3%%%%Arthropod-borne viral diseases
+3240%%410%%4%%%%Arthropod-borne viral diseases, unspecified
+3241%%411%%4%%%%Yellow fever
+3242%%412%%4%%%%Dengue
+3243%%413%%4%%%%Viral encephalitis
+3244%%414%%4%%%%Hemorrhagic fever
+3245%%415%%4%%%%West Nile virus
+3249%%416%%4%%%%Arthropod-borne viral diseases, n.e.c.
+325%%417%%3%%%%Viral hepatitis
+3250%%418%%4%%%%Viral hepatitis, unspecified
+3251%%419%%4%%%%Type A viral hepatitis (infectious hepatitis)
+3252%%420%%4%%%%Type B viral hepatitis (serum hepatitis)
+3253%%421%%4%%%%Type C viral hepatitis 
+3254%%422%%4%%%%Type E viral hepatitis
+3259%%423%%4%%%%Viral hepatitis, n.e.c.
+326%%424%%3%%%%Viral diseases of the conjunctiva
+3260%%425%%4%%%%Viral diseases of the conjunctiva, unspecified
+3261%%426%%4%%%%Viral conjunctivitis (ophthalmia)
+3269%%427%%4%%%%Viral diseases of the conjunctiva, n.e.c.
+329%%428%%3%%%%Other diseases due to viruses
+3290%%429%%4%%%%Other diseases due to viruses, unspecified
+3291%%430%%4%%%%Rabies
+3292%%431%%4%%%%Mumps
+3293%%432%%4%%%%Infectious mononucleosis
+3294%%433%%4%%%%Foot and mouth disease
+3299%%434%%4%%%%Other diseases due to viruses, n.e.c.
+33%%435%%2%%%%Other arthropod-borne diseases
+330%%436%%3%%%%Other arthropod-borne diseases, unspecified
+331%%437%%3%%%%Rickettsioses diseases
+3310%%438%%4%%%%Rickettsioses diseases, unspecified
+3311%%439%%4%%%%Q fever
+3312%%440%%4%%%%Spotted fevers and tick typhus
+3319%%441%%4%%%%Rickettsioses diseases, n.e.c.
+332%%442%%3%%%%Malaria
+333%%443%%3%%%%Lyme disease
+339%%444%%3%%%%Other arthropod-borne diseases, n.e.c.
+34%%445%%2%%%%Mycoses (fungal infections)
+340%%446%%3%%%%Mycoses, unspecified
+341%%447%%3%%%%Dermatophytosis (including athlete's foot, tinea)
+342%%448%%3%%%%Coccidioidomycosis
+349%%449%%3%%%%Mycoses, n.e.c.
+35%%450%%2%%%%Helminthiases (worm infections)
+36%%451%%2%%%%Infectious diseases peculiar to the intestines
+360%%452%%3%%%%Infectious diseases peculiar to the intestines, unspecified
+361%%453%%3%%%%Cholera
+362%%454%%3%%%%Typhoid and paratyphoid fevers
+363%%455%%3%%%%Other salmonella infections
+364%%456%%3%%%%Other bacterial food poisoning (including botulism and staphylococcal food poisoning)
+365%%457%%3%%%%Colitis
+366%%458%%3%%%%Dysentery
+369%%459%%3%%%%Infectious diseases peculiar to the intestines, n.e.c.
+39%%460%%2%%%%Other infectious and parasitic diseases
+390%%461%%3%%%%Other infectious and parasitic diseases, unspecified
+391%%462%%3%%%%Pediculosis and phthirus infestation (lice)
+392%%463%%3%%%%Scabies and other acariases
+393%%464%%3%%%%Other infestations (including maggots, leeches, jigger disease)
+399%%465%%3%%%%Other infectious and parasitic diseases, n.e.c.
+4%%466%%1%%%%NEOPLASMS, TUMORS, AND CANCERS
+41%%467%%2%%%%Malignant neoplasms and tumors (cancers, carcinomas, sarcomas)
+410%%468%%3%%%%Malignant neoplasms and tumors (cancers, carcinomas, sarcomas)
+411%%469%%3%%%%Malignant neoplasms and tumors of bone and articular cartilage
+412%%470%%3%%%%Malignant neoplasms and tumors of the skin
+4120%%471%%4%%%%Malignant neoplasms and tumors of the skin, unspecified
+4121%%472%%4%%%%Melanoma of the skin (melanocarcinoma)
+4122%%473%%4%%%%Non-melanoma skin cancer (squamous and basal cell)
+4128%%474%%4%%%%Multiple malignant neoplasms and tumors of the skin
+413%%475%%3%%%%Malignant neoplasms and tumors of lymphatic and hematopoietic tissue
+4130%%476%%4%%%%Malignant neoplasms and tumors of lymphatic and hematopoietic tissue, unspecified
+4131%%477%%4%%%%Lymphosarcoma and reticulosarcoma (lymphoma)
+4132%%478%%4%%%%Hodgkin's disease
+4133%%479%%4%%%%Multiple myeloma
+4134%%480%%4%%%%Leukemias
+4138%%481%%4%%%%Multiple malignant neoplasms and tumors of lymphatic and hematopoietic tissue
+4139%%482%%4%%%%Malignant neoplasms and tumors of lymphatic and hematopoietic tissue, n.e.c.
+414%%483%%3%%%%Malignant neoplasms of digestive organs (esophagus, stomach, liver, intestines)
+415%%484%%3%%%%Malignant neoplasms of respiratory and intrathoracic (larynx, lung, sinuses, trachea)
+416%%485%%3%%%%Malignant neoplasms of mesothelial and soft tissue
+4161%%486%%4%%%%Mesothelioma
+4169%%487%%4%%%%Malignant neoplasms of other connective and soft tissue
+419%%488%%3%%%%Malignant neoplasms and tumors of other sites
+42%%489%%2%%%%Benign neoplasms and tumors
+420%%490%%3%%%%Benign neoplasms and tumors, unspecified
+421%%491%%3%%%%Benign neoplasms of bone, connective tissue, and skin
+4210%%492%%4%%%%Benign neoplasms of bone, connective tissue, and skin, unspecified
+4211%%493%%4%%%%Benign neoplasms of bone and articular cartilage
+4212%%494%%4%%%%Lipoma (fatty tumor)
+4213%%495%%4%%%%Benign neoplasms of the skin
+4218%%496%%4%%%%Multiple benign neoplasms of bone, connective tissue, and skin
+4219%%497%%4%%%%Benign neoplasms of bone, connective tissue, and skin, n.e.c.
+429%%498%%3%%%%Benign neoplasms and tumors of other sites
+4290%%499%%4%%%%Benign neoplasms and tumors of other sites, unspecified
+4291%%500%%4%%%%Hemangioma and lymphangioma—any site
+4298%%501%%4%%%%Multiple benign neoplasms and tumors of other sites
+4299%%502%%4%%%%Benign neoplasms and tumors of other sites, n.e.c.
+43%%503%%2%%%%Neoplasms and tumors of unknown properties
+430%%504%%3%%%%Neoplasms and tumors of unknown properties, unspecified
+431%%505%%3%%%%Bone, articular cartilage neoplasms and tumors of unknown properties
+432%%506%%3%%%%Connective and other soft tissue neoplasms and tumors of unknown properties
+433%%507%%3%%%%Skin neoplasms and tumors of unknown properties
+438%%508%%3%%%%Multiple neoplasms and tumors of unknown properties
+439%%509%%3%%%%Neoplasms and tumors of other sites of unknown properties, n.e.c.
+5%%510%%1%%%%SYMPTOMS, SIGNS, AND ILL-DEFINED CONDITIONS
+50%%511%%2%%%%Symptoms, signs, and ill-defined conditions, unspecified
+51%%512%%2%%%%Symptoms
+510%%513%%3%%%%Symptoms, unspecified
+511%%514%%3%%%%General symptoms
+5110%%515%%4%%%%General symptoms, unspecified
+5111%%516%%4%%%%Loss of consciousness—not heat related
+5112%%517%%4%%%%Convulsions, seizures
+5113%%518%%4%%%%Malaise and fatigue
+5114%%519%%4%%%%Dizziness—general
+5115%%520%%4%%%%Inflammation, swelling—general
+5116%%521%%4%%%%Numbness—general
+5118%%522%%4%%%%Multiple general symptoms
+5119%%523%%4%%%%General symptoms, n.e.c.
+512%%524%%3%%%%Symptoms involving nervous and musculoskeletal systems
+5120%%525%%4%%%%Symptoms involving nervous and musculoskeletal systems, unspecified
+5121%%526%%4%%%%Spasms or tremors, n.e.c.
+5122%%527%%4%%%%Earache
+5123%%528%%4%%%%Eye strain
+5128%%529%%4%%%%Multiple symptoms involving nervous and musculoskeletal systems
+5129%%530%%4%%%%Symptoms involving nervous and musculoskeletal systems, n.e.c.
+513%%531%%3%%%%Symptoms involving skin and other integumentary tissue
+5130%%532%%4%%%%Symptoms involving skin and other integumentary tissue, unspecified
+5131%%533%%4%%%%Edema (including dropsy)
+5132%%534%%4%%%%Cyanosis
+5133%%535%%4%%%%Pallor and flushing
+5138%%536%%4%%%%Multiple symptoms involving skin and other integumentary tissue
+5139%%537%%4%%%%Symptoms involving skin and other integumentary tissue, n.e.c.
+514%%538%%3%%%%Symptoms involving head and neck
+5140%%539%%4%%%%Symptoms involving head and neck, unspecified
+5141%%540%%4%%%%Headache, except migraine
+5142%%541%%4%%%%Loss of voice, voice disturbances
+5148%%542%%4%%%%Multiple symptoms involving head and neck
+5149%%543%%4%%%%Symptoms involving head and neck, n.e.c.
+515%%544%%3%%%%Symptoms involving cardiovascular system
+5150%%545%%4%%%%Symptoms involving cardiovascular system, unspecified
+5151%%546%%4%%%%Unspecified tachycardia (rapid heartbeat)
+5152%%547%%4%%%%Gangrene
+5153%%548%%4%%%%Enlargement of lymph nodes
+5158%%549%%4%%%%Multiple symptoms involving cardiovascular system
+5159%%550%%4%%%%Symptoms involving cardiovascular system, n.e.c.
+516%%551%%3%%%%Symptoms involving respiratory system and chest
+5160%%552%%4%%%%Symptoms involving respiratory system and chest, unspecified
+5161%%553%%4%%%%Hyperventilation
+5162%%554%%4%%%%Hemoptysis (cough with hemorrhage)
+5163%%555%%4%%%%Abnormal sputum
+5164%%556%%4%%%%Chest pain
+5168%%557%%4%%%%Multiple symptoms involving respiratory system and chest
+5169%%558%%4%%%%Symptoms involving respiratory system and chest, n.e.c.
+517%%559%%3%%%%Symptoms involving digestive and urinary system
+5170%%560%%4%%%%Symptoms involving digestive and urinary system, unspecified
+5171%%561%%4%%%%Nausea and vomiting—general
+5172%%562%%4%%%%Heartburn
+5173%%563%%4%%%%Frequency of urination and polyuria
+5174%%564%%4%%%%Abdominal pain, unspecified
+5178%%565%%4%%%%Multiple symptoms involving digestive or urinary system
+5179%%566%%4%%%%Symptoms involving digestive and urinary system, n.e.c.
+518%%567%%3%%%%Multiple symptoms
+519%%568%%3%%%%Other symptoms, n.e.c.
+52%%569%%2%%%%Abnormal findings
+520%%570%%3%%%%Abnormal findings, unspecified
+521%%571%%3%%%%Abnormal findings from examination of blood
+522%%572%%3%%%%Abnormal findings from examination of urine
+523%%573%%3%%%%Abnormal findings from other body substances
+524%%574%%3%%%%Abnormal findings from radiological and other examination of body structure
+525%%575%%3%%%%Abnormal findings from function studies
+526%%576%%3%%%%Abnormal findings from histological and immunological studies
+5260%%577%%4%%%%Abnormal findings from histological and immunological studies, unspecified
+5261%%578%%4%%%%Positive reaction to tuberculin skin test, without a diagnosis of TB
+5269%%579%%4%%%%Abnormal findings from histological and immunological studies, n.e.c.
+528%%580%%3%%%%Multiple abnormal findings
+529%%581%%3%%%%Other abnormal findings
+58%%582%%2%%%%Multiple symptoms, signs, and ill-defined conditions
+59%%583%%2%%%%Symptoms, signs, and ill-defined conditions, n.e.c.
+6%%584%%1%%%%OTHER DISEASES, CONDITIONS, AND DISORDERS
+60%%585%%2%%%%Other diseases, conditions, and disorders, unspecified
+61%%586%%2%%%%Damage to prosthetic and orthopedic devices
+610%%587%%3%%%%Damage to prosthetic and orthopedic devices, unspecified
+611%%588%%3%%%%Damage to prosthetic devices and aids
+6110%%589%%4%%%%Damage to prosthetic devices, unspecified
+6111%%590%%4%%%%Damage to artificial limb(s)
+6112%%591%%4%%%%Damage to artificial eye(s)
+6113%%592%%4%%%%Damage to other devices 
+6118%%593%%4%%%%Damage to multiple prosthetic devices
+6119%%594%%4%%%%Damage to prosthetic devices, n.e.c.
+612%%595%%3%%%%Damage to orthopedic devices
+6120%%596%%4%%%%Damage to orthopedic devices, unspecified
+6121%%597%%4%%%%Damage to replaced joints
+6122%%598%%4%%%%Damage to pins, rods, plates, and screws
+6128%%599%%4%%%%Damage to multiple orthopedic devices
+6129%%600%%4%%%%Damage to orthopedic devices, n.e.c.
+619%%601%%3%%%%Damage to medical implants, n.e.c.
+62%%602%%2%%%%Mental disorders and syndromes
+620%%603%%3%%%%Mental disorders and syndromes, unspecified
+621%%604%%3%%%%Anxiety, stress
+6210%%605%%4%%%%Anxiety, stress, unspecified
+6211%%606%%4%%%%Post-traumatic stress disorder
+6212%%607%%4%%%%Adjustment disorder
+6213%%608%%4%%%%Anxiety or panic disorder
+6219%%609%%4%%%%Anxiety, stress, n.e.c.
+622%%610%%3%%%%Depression or depressive episode
+629%%611%%3%%%%Mental disorders and syndromes, n.e.c.
+69%%612%%2%%%%Other diseases, conditions, and disorders, n.e.c.
+7%%613%%1%%%%EXPOSURES TO DISEASE—NO ILLNESS INCURRED 
+8%%614%%1%%%%MULTIPLE DISEASES, CONDITIONS, AND DISORDERS
+9999%%615%%4%%%%Nonclassifiable

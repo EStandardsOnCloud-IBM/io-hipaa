@@ -1,0 +1,5 @@
+# Html Report Severity Properties
+wm.hipaa.htmlreport.show.error=yes
+wm.hipaa.htmlreport.show.warning=yes
+wm.hipaa.htmlreport.show.information=yes
+wm.hipaa.htmlreport.show.ignore=no

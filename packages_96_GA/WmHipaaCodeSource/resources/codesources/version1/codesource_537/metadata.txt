@@ -1,0 +1,8 @@
+Description = Centers for Medicare & Medicaid Services National Provider Identifier
+CodeSetHandler  = com.softwareag.estd.hipaa.codesource.extractors.BatchCodeSetHandler
+TableName = WMHIPAA_CODE_SET_537
+CodeSetFile = 537.txt
+Delimiter = %%
+CodeColumnNumber = 1
+ShortDescriptionColumnNumber = 
+LongDescriptionColumnNumber = 2

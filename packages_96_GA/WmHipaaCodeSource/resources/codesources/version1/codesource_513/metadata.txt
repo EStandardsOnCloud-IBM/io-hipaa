@@ -1,0 +1,7 @@
+Description = Home Infusion EDI Coalition (HIEC) Product/Service Code List
+TableName = WMHIPAA_CODE_SET_513
+CodeSetFile = packages\\WmHipaaCodeSource\\resources\\codesources\\version1\\codesource_513\\513.txt
+Delimiter = %%
+CodeColumnNumber = 1
+ShortDescriptionColumnNumber = 2
+LongDescriptionColumnNumber = 3

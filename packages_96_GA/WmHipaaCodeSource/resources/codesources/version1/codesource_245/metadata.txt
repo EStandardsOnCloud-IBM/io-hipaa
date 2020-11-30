@@ -1,0 +1,7 @@
+Description = National Association of Insurance Commissioners Code (NAIC)
+TableName = WMHIPAA_CODE_SET_245
+CodeSetFile = packages\\WmHipaaCodeSource\\resources\\codesources\\version1\\codesource_245\\245.txt
+Delimiter = %%
+CodeColumnNumber = 1
+ShortDescriptionColumnNumber = 2
+LongDescriptionColumnNumber = 3

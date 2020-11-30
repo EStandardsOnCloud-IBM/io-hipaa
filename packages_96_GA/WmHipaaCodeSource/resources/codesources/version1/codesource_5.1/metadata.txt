@@ -1,0 +1,7 @@
+Description = Names of Countries.
+TableName = WMHIPAA_CODE_SET_5_1
+CodeSetFile = packages\\WmHipaaCodeSource\\resources\\codesources\\version1\\codesource_5.1\\5_COUNTRY.txt
+Delimiter = %%
+CodeColumnNumber = 1
+ShortDescriptionColumnNumber = 2
+LongDescriptionColumnNumber = 3
