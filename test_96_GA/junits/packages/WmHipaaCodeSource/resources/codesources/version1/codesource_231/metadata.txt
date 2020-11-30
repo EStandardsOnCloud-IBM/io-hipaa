@@ -1,0 +1,6 @@
+Description = PRIORITY (TYPE) OF ADMISSION OR VISIT
+TableName   = WMHIPAA_CODE_SET_231
+CodeSetFile = test\\junits\\packages\\WmHipaaCodeSource\\resources\\codesources\\version1\\codesource_231\\231.txt
+Delimiter = ,
+CodeColumnNumber = 1
+

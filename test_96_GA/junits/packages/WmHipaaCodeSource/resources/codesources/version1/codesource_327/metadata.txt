@@ -1,0 +1,7 @@
+Description = Society for Worldwide Interbank Financial Telecommunication(SWIFT)
+TableName = WMHIPAA_CODE_SET_327
+CodeSetFile = test\\junits\\packages\\WmHipaaCodeSource\\resources\\codesources\\version1\\codesource_327\\327.txt
+Delimiter = %%
+CodeColumnNumber = 2
+ShortDescriptionColumnNumber = 3
+LongDescriptionColumnNumber = 4

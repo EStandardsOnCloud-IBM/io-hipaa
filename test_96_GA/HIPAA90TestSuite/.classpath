@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<classpath>
+	<classpathentry kind="src" path="code/source"/>
+	<classpathentry kind="con" path="org.eclipse.jdt.launching.JRE_CONTAINER"/>
+	<classpathentry combineaccessrules="false" kind="src" path="/HIPAA"/>
+	<classpathentry kind="lib" path="/HIPAA/build/depend/antlr-runtime-3.4.jar"/>
+	<classpathentry kind="lib" path="/HIPAA/build/depend/ehcache-core-ee.jar"/>
+	<classpathentry kind="lib" path="/HIPAA/build/depend/ehcache-terracotta-ee.jar"/>
+	<classpathentry kind="lib" path="/HIPAA/build/depend/gf.javax.mail.jar"/>
+	<classpathentry kind="lib" path="/HIPAA/build/depend/icu4j.jar"/>
+	<classpathentry kind="lib" path="/HIPAA/build/depend/junit-4.10.jar"/>
+	<classpathentry kind="lib" path="/HIPAA/build/depend/SoftwareAGInstaller901_554.jar"/>
+	<classpathentry kind="lib" path="/HIPAA/build/depend/svnant.jar"/>
+	<classpathentry kind="lib" path="/HIPAA/build/depend/svnClientAdapter.jar"/>
+	<classpathentry kind="lib" path="/HIPAA/build/depend/svnjavahl.jar"/>
+	<classpathentry kind="lib" path="/HIPAA/build/depend/svnkit.jar"/>
+	<classpathentry kind="lib" path="/HIPAA/build/depend/terracotta-toolkit-runtime-ee.jar"/>
+	<classpathentry kind="lib" path="/HIPAA/build/depend/tncore.jar"/>
+	<classpathentry kind="lib" path="/HIPAA/build/depend/wm-g11nutils.jar"/>
+	<classpathentry kind="lib" path="/HIPAA/build/depend/wm-isclient.jar"/>
+	<classpathentry kind="lib" path="/HIPAA/build/depend/wm-isserver.jar"/>
+	<classpathentry kind="lib" path="/HIPAA/build/depend/wm-scg-audit.jar"/>
+	<classpathentry kind="lib" path="/HIPAA/build/depend/wm-scg-core.jar"/>
+	<classpathentry kind="output" path="code/classes"/>
+</classpath>

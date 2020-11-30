@@ -1,0 +1,3 @@
+Description = ICD10 Code
+CodeSetHandler = com.softwareag.estd.hipaa.codesource.extractors.ICD10Handler
+TableName = WMHIPAA_CODE_SET_896

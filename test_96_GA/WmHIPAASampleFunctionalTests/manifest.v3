@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Values version="2.0">
+  <value name="enabled">yes</value>
+  <value name="system_package">no</value>
+  <value name="version">1.0</value>
+  <null name="startup_services"/>
+  <null name="shutdown_services"/>
+  <null name="replication_services"/>
+  <record name="requires" javaclass="com.wm.util.Values">
+    <value name="WmHipaa">9.6</value>
+  </record>
+  <value name="listACL">Default</value>
+  <value name="webappLoad">yes</value>
+  <value name="name">WmHIPAASampleFunctionalTests</value>
+  <value name="build"></value>
+  <value name="description"></value>
+  <value name="time">2015-10-18 18:40:44 IST</value>
+  <value name="jvm_version">1.7.0_21</value>
+  <value name="publisher">SAG</value>
+  <value name="patch_nums"></value>
+</Values>

@@ -1,0 +1,7 @@
+Description = My Description
+TableName = WMHIPAA_CODE_SET_508
+CodeSetFile = test\\junits\\packages\\WmHipaaCodeSource\\resources\\codesources\\version1\\codesource_508\\508.txt
+Delimiter = ,
+CodeColumnNumber = 1
+ShortDescriptionColumnNumber = 2
+

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Values version="2.0">
+  <value name="name">CompareReportsUsingFiles</value>
+  <value name="encodeutf8">true</value>
+  <value name="body">U3RyaW5nIHhFbmdpbmVSZXBvcnRGaWxlID0gVmFsdWVzRW11bGF0b3IuZ2V0U3RyaW5nKHBpcGVs
+aW5lLCAiWEVuZ2luZVJlcG9ydEZpbGVQYXRoIik7DQpTdHJpbmcgaGlwYWE5MFJlcG9ydFBhdGgg
+PSBWYWx1ZXNFbXVsYXRvci5nZXRTdHJpbmcocGlwZWxpbmUsICJIaXBhYTkwUmVwb3J0UGF0aCIp
+Ow0KdHJ5IHsNClN0cmluZyB4RW5naW5lUmVwb3J0ID0gSElQQUFYTUxVdGlscy5yZWFkRnJvbUZp
+bGUoeEVuZ2luZVJlcG9ydEZpbGUpOw0KU3RyaW5nIGhpcGFhUmVwb3J0ID0gSElQQUFYTUxVdGls
+cy5yZWFkRnJvbUZpbGUoaGlwYWE5MFJlcG9ydFBhdGgpOw0KYm9vbGVhbiByZXN1bHQgPSBSZXBv
+cnRBbmFseXplci5jb21wYXJlUmVwb3J0cyh4RW5naW5lUmVwb3J0LCBoaXBhYVJlcG9ydCk7DQpW
+YWx1ZXNFbXVsYXRvci5wdXQocGlwZWxpbmUsICJyZXN1bHQiLCByZXN1bHQpOw0KfWNhdGNoKEV4
+Y2VwdGlvbiBleCkgew0KCXRocm93IG5ldyBTZXJ2aWNlRXhjZXB0aW9uKGV4KTsNCn0NCgk=</value>
+</Values>
