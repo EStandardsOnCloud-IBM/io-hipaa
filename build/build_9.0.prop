@@ -1,0 +1,92 @@
+## webMethods HIPAA Module
+main.dir=D:\\svn\\sag\\estandards\\hipaa\\trunk
+base.dir=${main.dir}\\packages
+
+## Version Information ##
+buildModule.name=WmHipaa
+buildModule.abbr=HIPAA
+buildModule.version=9.0.0.0
+WmHIPAA.pkg.name=WmHIPAA
+WmHIPAA.pkg.description=webMethods Module for HIPAA
+WmHIPAA.pkg.service.startup=wm.estd.hipaa.util:startup
+##WmHIPAA.pkg.service.shutdown=
+WmHipaa.BM = BM_WmHIPAA-Any
+
+## Dependent libraries
+products.dir=${main.dir}\\build\\products
+depend.dir=${main.dir}\\build\\depend
+
+## Installer messages
+messages.source.dir=${main.dir}\\build\\messages
+messages.lib.dir=${main.dir}\\build\\buildlib
+message.jar.name=WmHIPAAInstallMessages-ALL-Any.jar
+webmethodsInstaller.jar=${messages.lib.dir}\\SoftwareAGInstaller901_554.jar
+
+## Build Information
+build=${main.dir}\\build
+build.lib.dir=${main.dir}\\build\\buildlib
+
+## Scrap directories
+build.temp.dir=${main.dir}\\build-temp
+build.temp.copy.dir=${build.temp.dir}\\copy
+build.temp.upload.dir=${build.temp.dir}\\upload
+build.temp.status.dir=${build.temp.dir}\\status
+build.temp.release.dir=${build.temp.dir}\\release
+
+## Environment property ##
+ANT_HOME=D:\ant\apache-ant-1.7.1
+JAVA_HOME=D:\java\jvm170_32
+
+PATH=${JAVA_HOME}\\bin;${ANT_HOME}\\bin;
+LOG_PATH=${build.temp.dir}\\status\\javac.log
+
+## Email Notification
+#nomail=TRUE
+mail.host=smtp.eur.ad.sag
+mail.port=25
+mail.from=BuildSAG@softwareag.com
+mail.replyto=Ramya.Gopalakrishnan@softwareag.com
+mail.tolist=Ramya.Gopalakrishnan@softwareag.com,Sreerammohan.Telagareddy@softwareag.com,Durgaprasath.Madhavan@softwareag.com,Santosh.Singh@softwareag.com,Rohit.Agarwal@softwareag.com
+#mail.user=ChangeMe
+#mail.password=ChangeMe
+
+## SVN properties
+svnant.repository.user=esbuild
+svnant.repository.passwd=3sbu1ld
+svnant.latest.url=http://svndae.hq.sag:1818/svn/sag/eStandards/HIPAA/trunk
+svnant.revision=HEAD
+svnant.destPath=${main.dir}
+svn.viewvc.url=http://svndae.hq.sag:1818/viewvc/sag/eStandards/HIPAA/trunk/
+
+## COINS Integration	
+##coins.home=C:\\Sag-coins-toolkit-3.5.2
+
+## TestSuites
+##testsuites.dir=C:\\CIS_Hippa\\resources\\HIPPA71\\TestData
+
+
+##Added for SonarQube Code Analysis
+## Sonar properties
+#HIPAA build details
+#Properties used by SonarQube
+
+#Project Name, this name will be displayed in the Sonar Monitor Server (host:9000)
+#example: HIPAA
+sq.project.name=webMethods Module for HIPAA
+
+sq.project.version=${buildModule.version}
+
+#Directory for the source code of the project for reference by the Sonar Analyser
+# example: C:\\SWIFT\\source\\
+sq.project.source.dir=${base.dir}\\${WmHIPAA.pkg.name}\\code\\source
+
+sq.project.destination.dir=${base.dir}\\${WmHIPAA.pkg.name}\\code\\classes
+
+#Libraries for reference to analyse the Source/Classes seperated by commas
+#example:C:/webM_installations/SWIFT_71_SP3/common/lib/*.jar 
+sq.libraries.path=${depend.dir}/*.jar
+#D:/svn/sag/estandards/HIPAA/trunk/build/depend/*.jar
+
+#Complete path for Sonar Ant task jar file, usually placed under apache ant library for Ant to pick up the jar
+sq.sonarjar=D:\\ant\\apache-ant-1.7.1\\lib\\sonar-ant-task-2.1.jar
+#sonar-ant-task-*.jar

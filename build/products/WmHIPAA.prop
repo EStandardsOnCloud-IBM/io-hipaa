@@ -1,0 +1,61 @@
+group=eStd
+
+resourceBundle=com.wm.estd.WmHipaa.WmHipaaMessages
+resourceJars=WmHIPAAInstallMessages-ALL-Any
+
+displayName=wmHIPAA.core.displayName
+displayDescript=wmHIPAA.core.displayDesc
+displayGroup=wmHIPAA.core.displayGroup
+
+
+#installDir=IntegrationServer
+
+requiresRegexp=e2ei/11/.*/integrationServer/integrationServer,e2ei/11/.*/TradingNetworks/TNServer
+requiresVersionRegexp=gte9.6
+lengthGroupVersionString=0
+
+requiresInstallErrorMessage=wmHIPAA.core.installMessage
+requiresUninstallErrorMessage=wmHIPAA.core.UnInstallMessage
+
+define $wmhipaaJars WmHIPAAInstallMessages-ALL-Any
+define $wmhipaaBms BM_WmHIPAA-Any,BM_WmHIPAA96License-ALL-Any
+
+## Windows 64 bit OS ##
+comps/WMHIPAA-W64-Any/jars=$wmhipaaJars
+comps/WMHIPAA-W64-Any/bms=$wmhipaaBms
+
+## SOLARIS SPARC ##
+comps/WMHIPAA-SOL-Any/jars=$wmhipaaJars
+comps/WMHIPAA-SOL-Any/bms=$wmhipaaBms
+
+## SOLARIS I86 ##
+comps/WMHIPAA-SOLAMD64-Any/jars=$wmhipaaJars
+comps/WMHIPAA-SOLAMD64-Any/bms=$wmhipaaBms
+
+## LINUX 64bit OS ##
+comps/WMHIPAA-LNXAMD64-Any/jars=$wmhipaaJars
+comps/WMHIPAA-LNXAMD64-Any/bms=$wmhipaaBms
+
+## LNX ##
+comps/WMHIPAA-LNX-Any/jars=$wmhipaaJars
+comps/WMHIPAA-LNX-Any/bms=$wmhipaaBms
+
+## OSX ##
+comps/WMHIPAA-OSX-Any/jars=$wmhipaaJars
+comps/WMHIPAA-OSX-Any/bms=$wmhipaaBms
+
+## HP-UX ##
+comps/WMHIPAA-HP11-Any/jars=$wmhipaaJars
+comps/WMHIPAA-HP11-Any/bms=$wmhipaaBms
+
+## HP-UX ITANIUM ##
+comps/WMHIPAA-HP11IT-Any/jars=$wmhipaaJars
+comps/WMHIPAA-HP11IT-Any/bms=$wmhipaaBms
+
+## AIX ##
+comps/WMHIPAA-AIX-Any/jars=$wmhipaaJars
+comps/WMHIPAA-AIX-Any/bms=$wmhipaaBms
+
+## AS400 ##
+comps/WMHIPAA-AS400-Any/jars=$wmhipaaJars
+comps/WMHIPAA-AS400-Any/bms=$wmhipaaBms

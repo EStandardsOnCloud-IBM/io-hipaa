@@ -1,0 +1,375 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+
+<project default="all" basedir="." name="webMethods Upload to the aquarius server">
+
+    <property file="deployment.prop"/>
+
+	<target name="all">
+		<echo>
+		Use the following build xml whenever upload to the aquarius has to be done.
+		Usage details:
+			1) Include the property file deployment.prop which has the following details.
+				uploadserver.name=aquarius_va.ame.ad.sag
+				uploadserver.userid=distman
+				uploadserver.password=distman
+				uploadserver.httpport=80
+				uploadserver.sandbox.name=TRUNK
+				uploadserver.sandbox.dir=/var/www/dataserveTRUNK/data/e2ei/11
+			2) uploadToSPDeploymentServer is the target that needs to be called from the main build xml.
+			3) During the call pass three parameters "upload.dir", "buildModule.abbr" and "full.version".
+			4) upload.dir should contain all the three bms, products and jars.
+			5) Product abbreviation and Full Version is to create the folder in the sandbox.		
+		</echo>
+	</target>
+	
+	<target name="uploadToSPDeploymentServer" unless="noupload">
+		<echo>
+				   Publishing to ${uploadserver.sandbox.dir}
+				   ${uploadserver.sandbox.dir}/${buildModule.abbr}_${full.version}
+				   ${upload.dir}
+				   ${uploadserver.name}
+		</echo>
+		<ftp	action="mkdir"
+				remotedir="${uploadserver.sandbox.dir}/${buildModule.abbr}_${full.version}"
+				ignoreNonCriticalErrors="true"
+				server="${uploadserver.name}"
+				userid="${uploadserver.userid}"
+				password="${uploadserver.password}"
+		/>
+	
+		<ftp	action="mkdir"
+				remotedir="${uploadserver.sandbox.dir}/${buildModule.abbr}_${full.version}/bms"
+				ignoreNonCriticalErrors="true"
+				server="${uploadserver.name}"
+				userid="${uploadserver.userid}"
+				password="${uploadserver.password}"
+		/>
+		
+		
+		<ftp	action="mkdir"
+				remotedir="${uploadserver.sandbox.dir}/${buildModule.abbr}_${full.version}/jars"
+				ignoreNonCriticalErrors="true"
+				server="${uploadserver.name}"
+				userid="${uploadserver.userid}"
+				password="${uploadserver.password}"
+		/>
+		
+		<ftp	action="mkdir"
+				remotedir="${uploadserver.sandbox.dir}/${buildModule.abbr}_${full.version}/products"
+				ignoreNonCriticalErrors="true"
+				server="${uploadserver.name}"
+				userid="${uploadserver.userid}"
+				password="${uploadserver.password}"
+		/>            
+
+		<ftp	action="put"
+				remotedir="${uploadserver.sandbox.dir}/${buildModule.abbr}_${full.version}/bms"
+				server="${uploadserver.name}"
+				userid="${uploadserver.userid}"
+				password="${uploadserver.password}">
+					<fileset dir="${upload.dir}\bms" >
+						<include name="*.zip"/>                    
+					</fileset>
+		</ftp>
+
+		<ftp	action="put"
+				remotedir="${uploadserver.sandbox.dir}/${buildModule.abbr}_${full.version}/jars"
+				server="${uploadserver.name}"
+				userid="${uploadserver.userid}"
+				password="${uploadserver.password}">
+					<fileset dir="${upload.dir}\jars" >
+						<include name="*.jar"/>                    
+					</fileset>
+		</ftp>
+
+		<ftp 	action="put"
+				remotedir="${uploadserver.sandbox.dir}/${buildModule.abbr}_${full.version}/products"
+				server="${uploadserver.name}"
+				userid="${uploadserver.userid}"
+				password="${uploadserver.password}">
+					<fileset dir="${upload.dir}\products" >
+						<include name="*.prop"/>                    
+					</fileset>
+		</ftp>    
+		<echo>
+				   Publishing to ${uploadserver1.sandbox.dir}
+				   ${uploadserver1.sandbox.dir}/${buildModule.abbr}_${full.version}
+				   ${upload.dir}
+				   ${uploadserver.name}
+		</echo>
+		<ftp	action="mkdir"
+				remotedir="${uploadserver1.sandbox.dir}/${buildModule.abbr}_${full.version}"
+				ignoreNonCriticalErrors="true"
+				server="${uploadserver.name}"
+				userid="${uploadserver.userid}"
+				password="${uploadserver.password}"
+		/>
+	
+		<ftp	action="mkdir"
+				remotedir="${uploadserver1.sandbox.dir}/${buildModule.abbr}_${full.version}/bms"
+				ignoreNonCriticalErrors="true"
+				server="${uploadserver.name}"
+				userid="${uploadserver.userid}"
+				password="${uploadserver.password}"
+		/>
+		
+		
+		<ftp	action="mkdir"
+				remotedir="${uploadserver1.sandbox.dir}/${buildModule.abbr}_${full.version}/jars"
+				ignoreNonCriticalErrors="true"
+				server="${uploadserver.name}"
+				userid="${uploadserver.userid}"
+				password="${uploadserver.password}"
+		/>
+		
+		<ftp	action="mkdir"
+				remotedir="${uploadserver1.sandbox.dir}/${buildModule.abbr}_${full.version}/products"
+				ignoreNonCriticalErrors="true"
+				server="${uploadserver.name}"
+				userid="${uploadserver.userid}"
+				password="${uploadserver.password}"
+		/>            
+
+		<ftp	action="put"
+				remotedir="${uploadserver1.sandbox.dir}/${buildModule.abbr}_${full.version}/bms"
+				server="${uploadserver.name}"
+				userid="${uploadserver.userid}"
+				password="${uploadserver.password}">
+					<fileset dir="${upload.dir}\bms" >
+						<include name="*.zip"/>                    
+					</fileset>
+		</ftp>
+
+		<ftp	action="put"
+				remotedir="${uploadserver1.sandbox.dir}/${buildModule.abbr}_${full.version}/jars"
+				server="${uploadserver.name}"
+				userid="${uploadserver.userid}"
+				password="${uploadserver.password}">
+					<fileset dir="${upload.dir}\jars" >
+						<include name="*.jar"/>                    
+					</fileset>
+		</ftp>
+
+		<ftp 	action="put"
+				remotedir="${uploadserver1.sandbox.dir}/${buildModule.abbr}_${full.version}/products"
+				server="${uploadserver.name}"
+				userid="${uploadserver.userid}"
+				password="${uploadserver.password}">
+					<fileset dir="${upload.dir}\products" >
+						<include name="*.prop"/>                    
+					</fileset>
+		</ftp>  
+		<echo>
+				   Publishing to ${uploadserver2.sandbox.dir}
+				   ${uploadserver2.sandbox.dir}/${buildModule.abbr}_${full.version}
+				   ${upload.dir}
+				   ${uploadserver.name}
+		</echo>
+		<ftp	action="mkdir"
+				remotedir="${uploadserver2.sandbox.dir}/${buildModule.abbr}_${full.version}"
+				ignoreNonCriticalErrors="true"
+				server="${uploadserver.name}"
+				userid="${uploadserver.userid}"
+				password="${uploadserver.password}"
+		/>
+	
+		<ftp	action="mkdir"
+				remotedir="${uploadserver2.sandbox.dir}/${buildModule.abbr}_${full.version}/bms"
+				ignoreNonCriticalErrors="true"
+				server="${uploadserver.name}"
+				userid="${uploadserver.userid}"
+				password="${uploadserver.password}"
+		/>
+		
+		
+		<ftp	action="mkdir"
+				remotedir="${uploadserver2.sandbox.dir}/${buildModule.abbr}_${full.version}/jars"
+				ignoreNonCriticalErrors="true"
+				server="${uploadserver.name}"
+				userid="${uploadserver.userid}"
+				password="${uploadserver.password}"
+		/>
+		
+		<ftp	action="mkdir"
+				remotedir="${uploadserver2.sandbox.dir}/${buildModule.abbr}_${full.version}/products"
+				ignoreNonCriticalErrors="true"
+				server="${uploadserver.name}"
+				userid="${uploadserver.userid}"
+				password="${uploadserver.password}"
+		/>            
+
+		<ftp	action="put"
+				remotedir="${uploadserver2.sandbox.dir}/${buildModule.abbr}_${full.version}/bms"
+				server="${uploadserver.name}"
+				userid="${uploadserver.userid}"
+				password="${uploadserver.password}">
+					<fileset dir="${upload.dir}\bms" >
+						<include name="*.zip"/>                    
+					</fileset>
+		</ftp>
+
+		<ftp	action="put"
+				remotedir="${uploadserver2.sandbox.dir}/${buildModule.abbr}_${full.version}/jars"
+				server="${uploadserver.name}"
+				userid="${uploadserver.userid}"
+				password="${uploadserver.password}">
+					<fileset dir="${upload.dir}\jars" >
+						<include name="*.jar"/>                    
+					</fileset>
+		</ftp>
+
+		<ftp 	action="put"
+				remotedir="${uploadserver2.sandbox.dir}/${buildModule.abbr}_${full.version}/products"
+				server="${uploadserver.name}"
+				userid="${uploadserver.userid}"
+				password="${uploadserver.password}">
+					<fileset dir="${upload.dir}\products" >
+						<include name="*.prop"/>                    
+					</fileset>
+		</ftp>    
+		<echo>
+				   Publishing to ${uploadserver3.sandbox.dir}
+				   ${uploadserver3.sandbox.dir}/${buildModule.abbr}_${full.version}
+				   ${upload.dir}
+				   ${uploadserver.name}
+		</echo>
+		<ftp	action="mkdir"
+				remotedir="${uploadserver3.sandbox.dir}/${buildModule.abbr}_${full.version}"
+				ignoreNonCriticalErrors="true"
+				server="${uploadserver.name}"
+				userid="${uploadserver.userid}"
+				password="${uploadserver.password}"
+		/>
+	
+		<ftp	action="mkdir"
+				remotedir="${uploadserver3.sandbox.dir}/${buildModule.abbr}_${full.version}/bms"
+				ignoreNonCriticalErrors="true"
+				server="${uploadserver.name}"
+				userid="${uploadserver.userid}"
+				password="${uploadserver.password}"
+		/>
+		
+		
+		<ftp	action="mkdir"
+				remotedir="${uploadserver3.sandbox.dir}/${buildModule.abbr}_${full.version}/jars"
+				ignoreNonCriticalErrors="true"
+				server="${uploadserver.name}"
+				userid="${uploadserver.userid}"
+				password="${uploadserver.password}"
+		/>
+		
+		<ftp	action="mkdir"
+				remotedir="${uploadserver3.sandbox.dir}/${buildModule.abbr}_${full.version}/products"
+				ignoreNonCriticalErrors="true"
+				server="${uploadserver.name}"
+				userid="${uploadserver.userid}"
+				password="${uploadserver.password}"
+		/>            
+
+		<ftp	action="put"
+				remotedir="${uploadserver3.sandbox.dir}/${buildModule.abbr}_${full.version}/bms"
+				server="${uploadserver.name}"
+				userid="${uploadserver.userid}"
+				password="${uploadserver.password}">
+					<fileset dir="${upload.dir}\bms" >
+						<include name="*.zip"/>                    
+					</fileset>
+		</ftp>
+
+		<ftp	action="put"
+				remotedir="${uploadserver3.sandbox.dir}/${buildModule.abbr}_${full.version}/jars"
+				server="${uploadserver.name}"
+				userid="${uploadserver.userid}"
+				password="${uploadserver.password}">
+					<fileset dir="${upload.dir}\jars" >
+						<include name="*.jar"/>                    
+					</fileset>
+		</ftp>
+
+		<ftp 	action="put"
+				remotedir="${uploadserver3.sandbox.dir}/${buildModule.abbr}_${full.version}/products"
+				server="${uploadserver.name}"
+				userid="${uploadserver.userid}"
+				password="${uploadserver.password}">
+					<fileset dir="${upload.dir}\products" >
+						<include name="*.prop"/>                    
+					</fileset>
+		</ftp>     
+
+		<echo>
+				   Publishing to ${uploadserver4.sandbox.dir}
+				   ${uploadserver4.sandbox.dir}/${buildModule.abbr}_${full.version}
+				   ${upload.dir}
+				   ${uploadserver.name}
+		</echo>
+		<ftp	action="mkdir"
+				remotedir="${uploadserver4.sandbox.dir}/${buildModule.abbr}_${full.version}"
+				ignoreNonCriticalErrors="true"
+				server="${uploadserver.name}"
+				userid="${uploadserver.userid}"
+				password="${uploadserver.password}"
+		/>
+	
+		<ftp	action="mkdir"
+				remotedir="${uploadserver4.sandbox.dir}/${buildModule.abbr}_${full.version}/bms"
+				ignoreNonCriticalErrors="true"
+				server="${uploadserver.name}"
+				userid="${uploadserver.userid}"
+				password="${uploadserver.password}"
+		/>
+		
+		
+		<ftp	action="mkdir"
+				remotedir="${uploadserver4.sandbox.dir}/${buildModule.abbr}_${full.version}/jars"
+				ignoreNonCriticalErrors="true"
+				server="${uploadserver.name}"
+				userid="${uploadserver.userid}"
+				password="${uploadserver.password}"
+		/>
+		
+		<ftp	action="mkdir"
+				remotedir="${uploadserver4.sandbox.dir}/${buildModule.abbr}_${full.version}/products"
+				ignoreNonCriticalErrors="true"
+				server="${uploadserver.name}"
+				userid="${uploadserver.userid}"
+				password="${uploadserver.password}"
+		/>            
+
+		<ftp	action="put"
+				remotedir="${uploadserver4.sandbox.dir}/${buildModule.abbr}_${full.version}/bms"
+				server="${uploadserver.name}"
+				userid="${uploadserver.userid}"
+				password="${uploadserver.password}">
+					<fileset dir="${upload.dir}\bms" >
+						<include name="*.zip"/>                    
+					</fileset>
+		</ftp>
+
+		<ftp	action="put"
+				remotedir="${uploadserver4.sandbox.dir}/${buildModule.abbr}_${full.version}/jars"
+				server="${uploadserver.name}"
+				userid="${uploadserver.userid}"
+				password="${uploadserver.password}">
+					<fileset dir="${upload.dir}\jars" >
+						<include name="*.jar"/>                    
+					</fileset>
+		</ftp>
+
+		<ftp 	action="put"
+				remotedir="${uploadserver4.sandbox.dir}/${buildModule.abbr}_${full.version}/products"
+				server="${uploadserver.name}"
+				userid="${uploadserver.userid}"
+				password="${uploadserver.password}">
+					<fileset dir="${upload.dir}\products" >
+						<include name="*.prop"/>                    
+					</fileset>
+		</ftp>      		
+
+		<antcall target="ValidateSandbox" />
+	</target>
+	
+	<target name="ValidateSandbox">
+		<get src="http://${uploadserver.name}:${uploadserver.httpport}/tools/admin.cgi?server=dataserve${uploadserver.sandbox.name}&amp;validate=Validate&amp;action=touchTimestamp&amp;Touch=Touch&amp;.cgifields=validate" 
+			 dest="${status.dir}/validate.html"/>
+    </target>
+</project>

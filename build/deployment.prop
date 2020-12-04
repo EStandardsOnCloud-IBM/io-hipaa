@@ -1,0 +1,20 @@
+## Sandbox information ##
+uploadserver.name=aquarius_va.ame.ad.sag
+uploadserver.userid=distman
+uploadserver.password=distman
+uploadserver.httpport=80
+
+uploadserver.sandbox.name=TRUNK
+uploadserver.sandbox.dir=/var/www/dataserveTRUNK/data/e2ei/11
+
+uploadserver1.sandbox.name=96SP
+uploadserver1.sandbox.dir=/var/www/dataserve96SP/data/e2ei/11
+
+uploadserver2.sandbox.name=97oct2014
+uploadserver2.sandbox.dir=/var/www/dataserve97oct2014/data/e2ei/11
+
+uploadserver3.sandbox.name=98apr2015
+uploadserver3.sandbox.dir=/var/www/dataserve98apr2015/data/e2ei/11
+
+uploadserver4.sandbox.name=99oct2015
+uploadserver4.sandbox.dir=/var/www/dataserve99oct2015/data/e2ei/11

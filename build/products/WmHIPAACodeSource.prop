@@ -1,0 +1,62 @@
+group=eStd
+
+resourceBundle=com.wm.estd.WmHipaa.WmHipaaCodeSourceMessages
+resourceJars=WmHIPAAInstallMessages-ALL-Any
+
+displayName=wmHIPAACodeSource.core.displayName
+displayDescript=wmHIPAACodeSource.core.displayDesc
+displayGroup=wmHIPAACodeSource.core.displayGroup
+
+
+installDir=IntegrationServer
+
+# dependency on other webmethods prodcut for selecting and unselecting during Installation
+requiresRegexp=e2ei/11/.*/integrationServer/integrationServer,e2ei/11/.*/TradingNetworks/TNServer,e2ei/11/.*/eStd/WmHIPAA
+requiresVersionRegexp=gte9.6
+lengthGroupVersionString=0
+
+requiresInstallErrorMessage=wmHIPAACodeSource.core.installMessage
+requiresUninstallErrorMessage=wmHIPAACodeSource.core.UnInstallMessage
+
+define $wmHipaaCodeSourceJars WmHIPAAInstallMessages-ALL-Any
+define $wmHipaaCodeSourceBms BM_WmHIPAACodeSource-Any 
+
+## Windows 64 bit OS ##
+comps/WMHIPAACODE-W64-Any/jars=$wmHipaaCodeSourceJars
+comps/WMHIPAACODE-W64-Any/bms=$wmHipaaCodeSourceBms
+
+## SOLARIS SPARC ##
+comps/WMHIPAACODE-SOL-Any/jars=$wmHipaaCodeSourceJars
+comps/WMHIPAACODE-SOL-Any/bms=$wmHipaaCodeSourceBms
+
+## SOLARIS I86 ##
+comps/WMHIPAACODE-SOLAMD64-Any/jars=$wmHipaaCodeSourceJars
+comps/WMHIPAACODE-SOLAMD64-Any/bms=$wmHipaaCodeSourceBms
+
+## LINUX 64bit OS ##
+comps/WMHIPAACODE-LNXAMD64-Any/jars=$wmHipaaCodeSourceJars
+comps/WMHIPAACODE-LNXAMD64-Any/bms=$wmHipaaCodeSourceBms
+
+## LNX ##
+comps/WMHIPAACODE-LNX-Any/jars=$wmHipaaCodeSourceJars
+comps/WMHIPAACODE-LNX-Any/bms=$wmHipaaCodeSourceBms
+
+## OSX ##
+comps/WMHIPAACODE-OSX-Any/jars=$wmHipaaCodeSourceJars
+comps/WMHIPAACODE-OSX-Any/bms=$wmHipaaCodeSourceBms
+
+## HP-UX ##
+comps/WMHIPAACODE-HP11-Any/jars=$wmHipaaCodeSourceJars
+comps/WMHIPAACODE-HP11-Any/bms=$wmHipaaCodeSourceBms
+
+## HP-UX ITANIUM ##
+comps/WMHIPAACODE-HP11IT-Any/jars=$wmHipaaCodeSourceJars
+comps/WMHIPAACODE-HP11IT-Any/bms=$wmHipaaCodeSourceBms
+
+## AIX ##
+comps/WMHIPAACODE-AIX-Any/jars=$wmHipaaCodeSourceJars
+comps/WMHIPAACODE-AIX-Any/bms=$wmHipaaCodeSourceBms
+
+## AS400 ##
+comps/WMHIPAACODE-AS400-Any/jars=$wmHipaaCodeSourceJars
+comps/WMHIPAACODE-AS400-Any/bms=$wmHipaaCodeSourceBms

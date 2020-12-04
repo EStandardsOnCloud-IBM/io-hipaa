@@ -1,0 +1,287 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<!--
+ * Build Script for webMethods HIPAA Module 9.6
+
+ * Copyright © 2015 Software AG, Darmstadt, Germany and/or 
+ * Software AG USA, Inc., Reston, VA, United States of America, and/or 
+ * their suppliers. 
+ * 
+ * All rights reserved.
+
+ -->
+<project default="usage" basedir="." name="webMethods HIPAA Module">
+	<property file="build.number" />
+	<property file="build.prop" />
+	<property file="deployment.prop"/>
+
+
+	<taskdef name="buildmodulecreator" classname="ant.BuildModuleCreatorTask" classpath="${build.lib.dir}\BMCreator.jar" />
+
+	<path id="WmHIPAA.classpath">
+		<pathelement location="${depend.dir}\gf.javax.mail.jar" />
+		<pathelement location="${depend.dir}\wm-isclient.jar" />
+		<pathelement location="${depend.dir}\wm-isserver.jar" />
+		<pathelement location="${depend.dir}\wm-g11nutils.jar" />
+		<pathelement location="${depend.dir}\jaxb-xjc.jar" />
+		<pathelement location="${depend.dir}\jaxb-impl.jar" />
+		<pathelement location="${depend.dir}\jaxb-api.jar" />
+		<pathelement location="${depend.dir}\tncore.jar" />
+		<pathelement location="${depend.dir}\slf4j-api.jar" />
+		<pathelement location="${depend.dir}\icu4j.jar" />	
+		<pathelement location="${depend.dir}\wm-g11nutils.jar"/>
+		<pathelement location="${depend.dir}\wm-scg-audit.jar"/>
+		<pathelement location="${depend.dir}\wm-scg-core.jar"/>
+		<pathelement location="${depend.dir}\terracotta-toolkit-runtime-ee.jar"/>
+		<pathelement location="${depend.dir}\ehcache-core-ee.jar"/>
+		<pathelement location="${depend.dir}\ehcache-terracotta-ee.jar"/>
+		<pathelement location="${depend.dir}\ehcache-ee-terracotta-client-all.jar"/>
+		<pathelement location="${depend.dir}\SoftwareAGInstaller96_172.jar"/>
+		<pathelement location="${depend.dir}\modnodeutil.jar"/>
+	</path>
+
+	<path id="resource.bundle.lib.path">
+		<pathelement location="${depend.dir}\SoftwareAGInstaller96_172.jar" /> 
+	</path>
+
+	<path id="svnant.classpath">
+		<pathelement location="${depend.dir}\svnant.jar" />
+		<pathelement location="${depend.dir}\svnClientAdapter.jar" />
+		<pathelement location="${depend.dir}\svnjavahl.jar" />
+		<pathelement location="${depend.dir}\svnkit.jar" />
+	</path>  
+
+	<typedef resource="org/tigris/subversion/svnant/svnantlib.xml" classpathref="svnant.classpath" />
+
+	<!-- WmHIPAA package compile -->
+	<target name="WmHIPAA.compile" description="Compile WmHIPAA package">
+		<echo>Compiling the HIPAA sources</echo>
+		<mkdir dir="${base.dir}\WmHipaa\code\classes" />
+		<javac srcdir="${base.dir}\WmHipaa\code\source" debug="on" destdir="${base.dir}\WmHipaa\code\classes">
+			<classpath refid="WmHIPAA.classpath" />
+		</javac>
+	</target>
+
+	<target name="WmHIPAA.prepare.workspace">
+		<echo>Preparing the workspace</echo>
+		<mkdir dir="${build.temp.dir}" />
+		<mkdir dir="${build.temp.copy.dir}" />
+		<mkdir dir="${build.temp.upload.dir}" />
+		<mkdir dir="${build.temp.status.dir}" />
+	</target>
+
+	<target name="WmHIPAA.clean">
+		<echo>CLEANING...</echo>
+		<delete dir="${build.temp.copy.dir}" quiet="true" />
+		<delete dir="${build.temp.upload.dir}" quiet="true" />
+		<delete dir="${build.temp.status.dir}" quiet="true" />
+		<delete dir="${build.temp.dir}" quiet="true" />
+		<delete dir="${base.dir}\WmHipaa\code\classes" quiet="true" />
+		<delete dir="${messages.source.dir}\classes" quiet="true" />
+		<delete dir="${messages.source.dir}\jars" quiet="true" />
+
+	</target>
+
+	<!-- Complete SVN update for the -->
+	<target name="WmHIPAA.source.sync" unless="nosync">
+		<echo>Taking SVN update for the Hipaa source</echo>
+		<tstamp>
+			<format property="now" pattern="d MMMM yyyy hh:mm aa" />
+		</tstamp>
+		<echo message="Time of sync ${svnant.destPath}: ${now}"/>
+
+		<svn username="${svnant.repository.user}" password="${svnant.repository.passwd}" failonerror="true">
+			<update dir="${svnant.destPath}" recurse="true" revision="${svnant.revision}"/>
+		</svn>
+	</target>
+
+
+	<target name="WmHIPAA.create.frag.files">
+		<echo>Fragging..</echo>
+		<antcall target="frag.package.files">
+			<param name="pkgName" value="WmHIPAA" />
+			<param name="start.dir" value="${main.dir}" />
+		</antcall>
+
+
+	</target>
+
+	<target name="WmHIPAA.prepare.assemble">
+		<echo>Assembling..</echo>
+		<!--<delete includeemptydirs="true"> 
+			<fileset dir="${base.dir}\WmHIPAA\resources" />
+		</delete>-->
+		<copy todir="${build.temp.copy.dir}" includeemptydirs="true">
+			<fileset dir="${base.dir}">
+				<exclude name="**/*.java" />
+				<exclude name="**/*.frag" />
+				<exclude name="**/build_IS_9_6.xml" />
+			</fileset>
+		</copy>
+		<copy todir="${build.temp.copy.dir}\Licenses\3rdparty">
+			<fileset dir="${main.dir}\build\3rdparty\License">
+				<include name="**/*.pdf" />
+			</fileset>
+		</copy> 
+	</target>
+
+	<target name="WmHIPAA.createBMs">
+		<echo>Creating the BMs</echo>
+		<mkdir dir="${build.temp.upload.dir}\bms" />
+		<antcall target="createBuildModule">
+			<param name="sourceRootDirectory" value="${build.temp.copy.dir}/Licenses"/>
+			<param name="buildModuleName" value="BM_WmHIPAA96License-ALL-Any.zip"/>
+			<param name="destinationDirectory.dir" value="${build.temp.upload.dir}/bms"/>
+			<param name="completeVersion" value="${buildModule.version}.${build.number}"/>
+			<param name="prefixSearchString.path" value="${build.temp.copy.dir}/3rdparty"/>
+			<param name="prefixReplaceString.path" value="Licenses/3rdparty"/>
+		</antcall>
+		<delete dir="${build.temp.copy.dir}/Licenses"/>
+		<!-- Script for ProgramFiles -->	
+		<antcall target="createBuildModule">
+			<param name="sourceRootDirectory" value="${build.temp.copy.dir}" />
+			<param name="buildModuleName" value="BM_WmHIPAA-Any.zip" />
+			<param name="destinationDirectory.dir" value="${build.temp.upload.dir}\bms" />
+			<param name="completeVersion" value="${buildModule.version}.${build.number}" />
+			<param name="prefixSearchString.path" value="${build.temp.copy.dir}" />
+			<param name="prefixReplaceString.path" value="IntegrationServer/packages" />
+
+		</antcall>
+	</target>
+
+	<target name="WmHIPAA.createPropAndMessages">
+		<echo>createPropAndMessages</echo>
+		<mkdir dir="${build.temp.upload.dir}\jars" />
+		<mkdir dir="${build.temp.upload.dir}\products" />
+
+		<copy toDir="${build.temp.upload.dir}\products">
+			<fileset dir="${products.dir}">
+				<include name="*.prop" />
+			</fileset>
+		</copy>
+		<antcall target="compile.messages" />
+		<copy toDir="${build.temp.upload.dir}\jars">
+			<fileset dir="${messages.source.dir}\jars">
+				<include name="*.jar" />
+			</fileset>
+		</copy>
+	</target>
+
+	<target name="compile.messages">
+		<echo>Compiling Messages ... </echo>
+		<mkdir dir="${messages.source.dir}\classes" />
+		<mkdir dir="${messages.source.dir}\jars" />
+		<attrib readonly="false">
+			<fileset dir="${messages.source.dir}" />
+		</attrib>
+
+		<javac srcdir="${messages.source.dir}/source" debug="on" destdir="${messages.source.dir}\classes" verbose="true">
+			<classpath refid="resource.bundle.lib.path" />
+		</javac>
+
+		<jar jarfile="${messages.source.dir}\jars\${message.jar.name}" basedir="${messages.source.dir}\classes">
+			<manifest>
+				<attribute name="Created-By" value="ANT Build process - WmHIPAA" />
+			</manifest>
+		</jar>
+	</target>
+
+	<target name="createBuildModule">
+		<echo>Creating Build Module: ${buildModuleName}</echo>
+		<delete file="${sourceRootDirectory}/${comment.block}" />
+		<buildmodulecreator buildModuleName="${buildModuleName}" 
+			destinationDirectory="${destinationDirectory.dir}" 
+			prefixSearchString="${prefixSearchString.path}" 
+			prefixReplaceString="${prefixReplaceString.path}" 
+			sourceRootDirectory="${sourceRootDirectory}" 
+			versionString="${completeVersion}" />
+	</target>
+
+	<target name="frag.package.files">
+		<echo>startDir :${start.dir}</echo>
+		<java fork="true" classname="com.wm.app.b2b.server.ModNodeUtil" classpathref="WmHIPAA.classpath">
+			<sysproperty key="file.encoding" value="8859_1" />
+			<sysproperty key="watt.server.compile" value="javac -g -classpath {0} -d {1} {2}" />
+			<!-- integration server root directory in source tree -->
+			<arg value="${start.dir}" />
+			<!-- update all packages -->
+			<arg value="fragall" />
+			<arg value="${pkgName}" />
+		</java>
+	</target>
+
+	<!-- Deployment/Upload to sandbox -->
+	<target name="uploadToAquarius" unless="noUpload">
+		<ant antfile="build_upload.xml" dir="." target="uploadToSPDeploymentServer" 
+			output="${build.temp.status.dir}\UploadServer.log" inheritall="false">
+			<property name="upload.dir" value="${build.temp.upload.dir}" />
+			<property name="buildModule.abbr" value="${buildModule.abbr}" />
+			<property name="full.version" value="${buildModule.version}.${build.number}" />
+			<property name="status.dir" value="${build.temp.status.dir}" />
+		</ant>
+
+		<antcall target="mailNotification"/>
+
+		<propertyfile file="build.number">
+			<entry key="build.number" type="int" operation="+" value="1" />
+		</propertyfile>
+	</target>
+
+	<target name="WmHIPAA.prepare.manifest" unless="noManifestUpdate">
+		<echo>Preparing the manifest</echo>
+		<copy file="templates/manifest.v3.template" tofile="${build.temp.copy.dir}\WmHipaa\manifest.v3" overwrite="true"/>
+		<replace file="${build.temp.copy.dir}\WmHipaa\manifest.v3" propertyFile="build.prop">
+			<replacefilter token="@@@template.product.name@@@" property="WmHIPAA.pkg.name"/>
+			<replacefilter token="@@@template.product.description@@@" property="WmHIPAA.pkg.description"/>
+			<replacefilter token="@@@template.product.version@@@" value="${buildModule.version}.${build.number}"/>
+			<replacefilter token="@@@template.build.number@@@" value="${build.number}"/>
+			<replacefilter token="@@@template.service.startup@@@" property="WmHIPAA.pkg.service.startup"/>
+			<replacefilter token="@@@template.service.shutdown@@@" property="WmHIPAA.pkg.service.shutdown"/>
+		</replace>
+	</target>
+
+	<target name="mailNotification" unless="nomail">
+		<mail subject="[HIPAA Module] Build #${build.number} Success" mailhost="${mail.host}"
+			messagefile="templates/mail.template" tolist="${mail.tolist}">
+			<from address="${mail.from}"/>
+			<replyto address="${mail.replyto}"/> 
+		</mail>
+	</target>	
+
+	<target name="msgdb.build" >
+		<ant dir="./PLP" antfile="build.xml"/>
+	</target>
+
+	<target name="all">
+		<echo message="WmHIPAA Module Build: ${now}"/>
+
+		<antcall target="WmHIPAA.clean" />
+
+		<antcall target="WmHIPAA.prepare.workspace" /> 
+
+		<antcall target="WmHIPAA.source.sync"/> 
+
+		<antcall target="WmHIPAA.compile" />
+
+		<antcall target="WmHIPAA.create.frag.files" />
+
+		<antcall target="WmHIPAA.prepare.assemble" />
+
+		<antcall target="WmHIPAA.prepare.manifest"/>
+
+		<antcall target="WmHIPAA.createBMs" />
+
+		<antcall target="WmHIPAA.createPropAndMessages" />
+
+		<antcall target="uploadToAquarius"/>
+	</target>		
+
+	
+
+	<target name="usage">
+		<echo>Usage : ant ${task} where ${task} can be replaced by one of the following values</echo>
+		<echo>all -> Packages WmHIPAA; available in the installer</echo>
+</target>
+
+
+
+</project>

@@ -1,0 +1,12 @@
+
+${WmHIPAA.pkg.description} ${buildModule.version} (Build #${build.number}) is created and successfully uploaded.
+
+You can install the build from any of the following sandboxes:
+  ${uploadserver.name}:${uploadserver.sandbox.name}
+  ${uploadserver.name}:${uploadserver1.sandbox.name}
+  ${uploadserver.name}:${uploadserver2.sandbox.name}
+  ${uploadserver.name}:${uploadserver3.sandbox.name}
+
+
+You can find the list of recent changes at:
+${svn.viewvc.url}

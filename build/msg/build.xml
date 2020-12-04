@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<project name="Language pack/PELP build script" default="build" basedir=".">
+
+	<property file="${basedir}/dev-build.properties" />
+	<property file="${basedir}/build.properties" />
+	<property file="${g11n.product.properties}" />
+
+	<taskdef resource="net/sf/antcontrib/antlib.xml">
+		<classpath>
+			<pathelement location="${g11n.tools.dir}/lib/ant-contrib-1.0b3.jar"/>
+	  	</classpath>
+	</taskdef>
+	
+	<if>
+		<available file="${g11n.cbms.properties}" />
+		<then>
+			<property file="${g11n.cbms.properties}" />
+		</then>
+	</if>
+	<!-- =================================================================== -->
+	<!-- == Target == -->
+	<!-- =================================================================== -->
+
+	<target name="build">
+		<if>
+			<isset property="user.name"/> <!-- is defined in Eclipse environment or CBMS build -->
+			<then>
+				<property name="g11n.lfw.userID" value="${user.name}" />
+			</then>
+		</if>
+		<if>
+			<isset property="working.build.number" />
+			<then>		
+				<property name="build.number" value="${working.build.number}" />
+			</then>
+			<else>
+				<property name="build.number" value="0" />
+			</else>
+		</if>
+		<echo>Version: ${component.full.version} - Build Number: ${build.number} - Build User: ${g11n.lfw.userID}</echo>  
+		<!-- checkout build environment -->
+		<get src="${g11n.lfw.databaseURL}/ino:dav/ino:dav/LFW/checkoutFiles.xml"
+			dest="${g11n.nls.dir}/LFW/checkoutFiles.xml"
+			usetimestamp="true">
+		</get>
+		<ant antfile="${g11n.nls.dir}/LFW/checkoutFiles.xml" />
+		<!-- build resources for requested packages and zips -->
+    	<ant antfile="${g11n.build.dir}/lfw/build-lp.xml" target="Build-Model-1" >
+	  	</ant>
+	</target>
+
+	<target name="cleanBeforeCheckin" >
+		<!-- before checking in changes to the scripts run this target to delete the temporary files -->
+		<property file="${basedir}/build.properties" />
+		<delete dir="${g11n.nls.dir}/WK" />
+		<delete dir="${g11n.lp.deploy.dir}" />
+		<delete dir="${g11n.build.dir}" />
+		<delete dir="${g11n.tools.dir}/lfw" />
+		<delete file="${g11n.nls.dir}/LFW/antload.xml" />
+		<delete file="${g11n.nls.dir}/LFW/checkoutFiles.xml" />
+	</target>
+	<!-- =================================================================== -->
+</project>
