@@ -1,5 +1,0 @@
-Description = Health Industry Number
-TableName   = WMHIPAA_CODE_SET_121
-CodeSetFile = test\\junits\\packages\\WmHipaaCodeSource\\resources\\codesources\\version1\\codesource_121\\121.txt
-Delimiter = ,
-CodeColumnNumber = 1

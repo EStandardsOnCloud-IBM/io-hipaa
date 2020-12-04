@@ -1,0 +1,43 @@
+description = 'Software AG Hipaa'
+/*
+ * Root-project only configuration
+ */
+apply from: 'settings/dependencies.gradle'
+apply from: 'settings/groups.gradle'
+apply from: 'settings/ide-eclipse.gradle'
+apply from: 'settings/ide-idea.gradle'
+apply from: 'settings/sonar.gradle'
+/*
+ * Common configuration for all projects
+ */
+allprojects {
+	defaultTasks 'build'
+}
+/* 
+ * Build requirements
+ */
+buildscript {
+	ext {
+		bas = [
+			version : 'latest.milestone',
+		]
+	    is = [
+			version: 'latest.milestone',
+		]
+	}
+	dependencies {
+		classpath (
+			"com.softwareag.bas:bas-plugins-ide:$bas.version",
+			"com.softwareag.bas:bas-plugins-is:$bas.version",
+			"com.softwareag.bas:bas-plugins-cc:$bas.version",
+			"com.softwareag.bas:bas-plugins-l10n:$bas.version",
+            "com.softwareag.bas:bas-plugins-assembly:$bas.version",
+            "com.softwareag.bas:bas-plugins-sonar:$bas.version",
+		)
+	}
+	configurations.classpath.resolutionStrategy.failOnVersionConflict()
+}
+
+enforceReleaseConstraints {
+	failOnNewerInternalDependencies=false	
+}

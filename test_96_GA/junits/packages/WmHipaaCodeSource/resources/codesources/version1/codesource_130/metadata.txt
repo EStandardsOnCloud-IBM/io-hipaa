@@ -1,3 +1,0 @@
-Description = Healthcare Common Procedure Coding system
-CodeSetHandler  = com.softwareag.estd.hipaa.codesource.extractors.HCPCSHandler
-TableName   = WMHIPAA_CODE_SET_130

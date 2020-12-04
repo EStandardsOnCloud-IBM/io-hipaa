@@ -1,3 +1,0 @@
-Specific Injury%%01%%No Physical Injury %%i.e., Glasses, Contact Lenses, Artificial Appliance, Replacement of Artificial Appliance 
-Specific Injury%%02%%Amputation %%Cut Off Extremity, Digit, Protruding Part of Body, usually by Surgery, i.e., Leg, Arm 
-Specific Injury%%PTSAUSAAXXX%%SHORTD%%LONGD

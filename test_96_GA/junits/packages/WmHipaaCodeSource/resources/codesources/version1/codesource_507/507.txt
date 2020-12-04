@@ -1,3 +1,0 @@
-P3,shortDsc,longDsc
-F0,shortDsc,longDsc
-F2,shortDsc,longDsc
