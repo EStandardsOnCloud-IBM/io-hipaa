@@ -35,9 +35,7 @@ dependencies {
 	providedCompile(group: 'com.softwareag.g11n', name: 'g11n-utils', version: "$is.version", transitive: false)
 	providedCompile(group: 'javax.mail', name: 'mail', version: 'latest.release', transitive: false)
 	providedCompile(group: 'net.sf.ehcache', name: 'ehcache-core', version: 'latest.release')
-	providedCompile files('../../build/depend/activation.jar')
-	providedCompile files('../../build/depend/wm-scg-core.jar')
-	providedCompile files('../../build/depend/wm-scg-cluster.jar')
+	providedCompile files('../../build/depend_9_8/wm-scg-core.jar')
 }
 
 task jarHipaa(type: Jar) {
