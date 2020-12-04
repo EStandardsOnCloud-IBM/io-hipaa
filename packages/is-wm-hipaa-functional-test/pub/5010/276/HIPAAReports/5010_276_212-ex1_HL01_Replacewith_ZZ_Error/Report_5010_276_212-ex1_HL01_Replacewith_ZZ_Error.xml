@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?><HIPAAMessageValidationInfo NumberOfErrors="3"><ValidationResult>Failed</ValidationResult><Interchange InterchangeErrors="3" Version="00501" IDentifier="000031033"><Group GroupErrors="3" Version="005010X212" IDentifier="123456"><Transaction TransactionErrors="3" Version="005010X212" IDentifier="0001"><Error><ErrorCode>ERROR_HIPAA_REQUIRED</ErrorCode><ErrorMessage>Missing Mandatory Loop: ns:Loop_2000A. Expected a ns:HL_InformationSourceLevel_2000A Segement with Hierarchical Level Code as 20.</ErrorMessage><SegmentName>ns:Loop_2000A</SegmentName><Position>2</Position></Error><Error><ErrorCode>ERROR_HIPAA_REQUIRED</ErrorCode><ErrorMessage>Missing Mandatory segment/Loop: ns:SE_TransactionSetTrailer</ErrorMessage><SegmentName>ns:SE_TransactionSetTrailer</SegmentName><Position>2</Position></Error><Segment SegmentErrors="1" IDentifier="3"><Error><ErrorCode>ERROR_HIPAA_UnidentifiedData</ErrorCode><ErrorMessage>Unidentified data found</ErrorMessage><FieldData>
+ZZ*1**20*1
+NM1*PR*2*ABC INSURANCE*****PI*12345
+HL*2*1*21*1
+NM1*41*2*XYZ SERVICE*****46*X67E
+HL*3*2*19*1
+NM1*1P*2*HOME HOSPITAL*****XX*1666666668
+HL*4*3*22*0
+DMG*D8*19301210*M
+NM1*IL*1*SMITH*FRED****MI*123456789A
+TRN*1*ABCXYZ1
+REF*BLT*111
+REF*EJ*SM123456
+AMT*T3*8513.88
+DTP*472*RD8*20050831-20050906
+HL*5*3*22*0
+DMG*D8*19301115*F
+NM1*IL*1*JONES*MARY****MI*234567890A
+TRN*1*ABCXYZ2
+REF*BLT*111
+REF*EJ*JO234567
+AMT*T3*7599
+DTP*472*RD8*20050731-20050809
+HL*6*2*19*1
+NM1*1P*2*HOME HOSPITAL PHYSICIANS*****XX*1666666668
+HL*7*6*22*1
+NM1*IL*1*MANN*JOHN****MI*345678901
+HL*8*7*23
+DMG*D8*19951101*M
+NM1*QC*1*MANN*JOSEPH
+TRN*1*ABCXYZ3
+REF*EJ*MA345678
+SVC*HC:99203*150*****1
+DTP*472*D8*20050501
+SE*36*0001</FieldData></Error></Segment></Transaction></Group></Interchange></HIPAAMessageValidationInfo>

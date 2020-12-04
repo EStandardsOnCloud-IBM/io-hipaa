@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Values version="2.0">
+  <value name="name">validateTransaction</value>
+  <array name="sig" type="value" depth="1">
+    <value>[i] field:0:required requestType</value>
+    <value>[i] field:0:required responseType</value>
+    <value>[i] field:0:required requestUserStatus</value>
+    <value>[i] field:0:required responseUserStatus</value>
+    <value>[i] record:1:required results</value>
+    <value>[o] field:0:required status</value>
+    <value>[o] field:0:required requestDocId</value>
+    <value>[o] field:0:required responseDocId</value>
+  </array>
+  <value name="sigtype">java 3.5</value>
+  <value name="encodeutf8">true</value>
+  <value name="body">U3RyaW5nIHJlc3VsdCA9ICJQQVNTIjsNClN0cmluZyByZXF1ZXN0VHlwZSA9IChTdHJpbmcpIFZh
+bHVlc0VtdWxhdG9yLmdldChwaXBlbGluZSwgInJlcXVlc3RUeXBlIik7DQpTdHJpbmcgcmVzcG9u
+c2VUeXBlID0gKFN0cmluZykgVmFsdWVzRW11bGF0b3IuZ2V0KHBpcGVsaW5lLCAicmVzcG9uc2VU
+eXBlIik7DQpTdHJpbmcgcmVxdWVzdFVzZXJTdGF0dXMgPSAoU3RyaW5nKSBWYWx1ZXNFbXVsYXRv
+ci5nZXQocGlwZWxpbmUsICJyZXF1ZXN0VXNlclN0YXR1cyIpOw0KU3RyaW5nIHJlc3BvbnNlVXNl
+clN0YXR1cyA9IChTdHJpbmcpIFZhbHVlc0VtdWxhdG9yLmdldChwaXBlbGluZSwgInJlc3BvbnNl
+VXNlclN0YXR1cyIpOw0KSURhdGFbXSBkYXRhID0gKElEYXRhW10pIFZhbHVlc0VtdWxhdG9yLmdl
+dChwaXBlbGluZSwgInJlc3VsdHMiKTsNCmlmIChkYXRhICE9IG51bGwgJiYgZGF0YS5sZW5ndGgg
+PT0gMikgew0KCQ0KCVN0cmluZyBhY3R1YWxSZXNwb25zZURvY1R5cGUgPSAoU3RyaW5nKSBWYWx1
+ZXNFbXVsYXRvci5nZXQoZGF0YVswXSwgIlR5cGVOYW1lIik7DQoJU3RyaW5nIGFjdHVhbFJlcXVl
+c3REb2NUeXBlID0gKFN0cmluZykgVmFsdWVzRW11bGF0b3IuZ2V0KGRhdGFbMV0sICJUeXBlTmFt
+ZSIpOw0KCVN0cmluZyBhY3R1YWxSZXNwb25zZVVzZXJTdGF0dXMgPSAoU3RyaW5nKSBWYWx1ZXNF
+bXVsYXRvci5nZXQoZGF0YVswXSwgIlVzZXJTdGF0dXMiKTsNCglTdHJpbmcgYWN0dWFsUmVxdWVz
+dFVzZXJTdGF0dXMgPSAoU3RyaW5nKSBWYWx1ZXNFbXVsYXRvci5nZXQoZGF0YVsxXSwgIlVzZXJT
+dGF0dXMiKTsNCglTeXN0ZW0ub3V0LnByaW50bG4oInJlcXVlc3RUeXBlICIgKyByZXF1ZXN0VHlw
+ZSArICIgcmVzcG9uc2VUeXBlICIgKyByZXNwb25zZVR5cGUgKyAiIHJlcXVlc3RVc2VyU3RhdHVz
+ICIgKyByZXF1ZXN0VXNlclN0YXR1cyArICIgcmVzcG9uc2VVc2VyU3RhdHVzICIgKyByZXNwb25z
+ZVVzZXJTdGF0dXMpOw0KCVN5c3RlbS5vdXQucHJpbnRsbigiYWN0dWFsUmVxdWVzdERvY1R5cGUg
+IiArIGFjdHVhbFJlcXVlc3REb2NUeXBlICsgIiBhY3R1YWxSZXNwb25zZURvY1R5cGUgIiArIGFj
+dHVhbFJlc3BvbnNlRG9jVHlwZSArICIgYWN0dWFsUmVxdWVzdFVzZXJTdGF0dXMgIiArIGFjdHVh
+bFJlcXVlc3RVc2VyU3RhdHVzICsgIiBhY3R1YWxSZXNwb25zZVVzZXJTdGF0dXMgIiArIGFjdHVh
+bFJlc3BvbnNlVXNlclN0YXR1cyk7DQoJaWYgKCFyZXF1ZXN0VHlwZS5lcXVhbHMoYWN0dWFsUmVx
+dWVzdERvY1R5cGUpIHx8ICFyZXNwb25zZVR5cGUuZXF1YWxzKGFjdHVhbFJlc3BvbnNlRG9jVHlw
+ZSkNCgkgfHwgIWFjdHVhbFJlcXVlc3RVc2VyU3RhdHVzLmVxdWFscyhyZXF1ZXN0VXNlclN0YXR1
+cykgfHwgIWFjdHVhbFJlc3BvbnNlVXNlclN0YXR1cy5lcXVhbHMocmVzcG9uc2VVc2VyU3RhdHVz
+KSkgew0KCQlyZXN1bHQgPSAiRkFJTCI7DQoJfQ0KfQ0KDQpWYWx1ZXNFbXVsYXRvci5wdXQocGlw
+ZWxpbmUsICJzdGF0dXMiLCByZXN1bHQpOw0KVmFsdWVzRW11bGF0b3IucHV0KHBpcGVsaW5lLCAi
+cmVxdWVzdERvY0lkIiwgKFN0cmluZykgVmFsdWVzRW11bGF0b3IuZ2V0KGRhdGFbMV0sICJEb2NJ
+RCIpKTsNClZhbHVlc0VtdWxhdG9yLnB1dChwaXBlbGluZSwgInJlc3BvbnNlRG9jSWQiLCAoU3Ry
+aW5nKSBWYWx1ZXNFbXVsYXRvci5nZXQoZGF0YVswXSwgIkRvY0lEIikpOw0KDQo=</value>
+</Values>

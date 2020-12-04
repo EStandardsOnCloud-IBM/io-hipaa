@@ -1,0 +1,40 @@
+apply from: "$project.rootDir/settings/groovy.gradle"
+label = "$project.rootProject.name $project.name IS package"
+description = project.label
+ext {
+    is = [
+        version: 'latest.milestone',
+    ]
+}
+
+def dependentsVersion = project.getProperty("dependents.version")
+//sourceSets.main.java.srcDirs = ['code/source']
+pkg {
+	baseName = "WmHipaaFunctionalTests"
+	manifest.values(
+		'jvm_version': targetCompatibility.toString(),
+		'system_package' : 'yes',
+		'version' : '${build.version.major}.${build.version.minor}',
+		'listACL' : 'Default',
+	)
+	duplicatesStrategy org.gradle.api.file.DuplicatesStrategy.INCLUDE
+        include 'pub/**','templates/**','resources/**','config/**','lib/**','ns/**', 'doc/**'
+        exclude 'ns/**/node.idf'
+}
+
+dependencies{
+
+	providedCompile(group: 'com.softwareag.mom.is', name: 'is-client', version: "${dependentsVersion}", transitive: false)        
+    providedCompile(group: 'com.softwareag.mom.is', name: 'is-server', version: "${dependentsVersion}", transitive: false)
+	
+	providedCompile(group: 'com.softwareag.b2b.tn', name: 'tn-core', version: "${dependentsVersion}", transitive: false)
+	providedCompile(group: 'com.softwareag.g11n', name: 'g11n-utils', version: "${dependentsVersion}", transitive: false)
+	providedCompile(group: 'javax.mail', name: 'mail', version: 'latest.release', transitive: false)
+
+	providedCompile(group: 'net.sf.ehcache', name: 'ehcache-core', version: 'latest.release')
+	providedCompile(group: 'net.sf.ehcache', name: 'ehcache-terracotta', version: 'latest.release')
+
+	//testCompile group: 'org.junit', name: 'junit', version: '4.10.0'
+
+	//compile project(":packages:is-$rootProject.name-wm-hipaa")
+}
