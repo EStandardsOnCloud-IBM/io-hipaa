@@ -1,0 +1,41 @@
+------=_Part_1_1202769413.1454400690582
+Content-Disposition: form-data; name="PayloadType"
+
+X12_271_Response_005010X279A1
+------=_Part_1_1202769413.1454400690582
+Content-Disposition: form-data; name="ProcessingMode"
+
+RealTime
+------=_Part_1_1202769413.1454400690582
+Content-Disposition: form-data; name="PayloadID"
+
+261fd66a-7712-4ad3-8c49-b7f27e86fe37
+------=_Part_1_1202769413.1454400690582
+Content-Disposition: form-data; name="TimeStamp"
+
+2016-02-02T08:11:30Z
+------=_Part_1_1202769413.1454400690582
+Content-Disposition: form-data; name="SenderID"
+
+987654321
+------=_Part_1_1202769413.1454400690582
+Content-Disposition: form-data; name="ReceiverID"
+
+123456789
+------=_Part_1_1202769413.1454400690582
+Content-Disposition: form-data; name="CORERuleVersion"
+
+2.2.0
+------=_Part_1_1202769413.1454400690582
+Content-Disposition: form-data; name="ErrorCode"
+
+Success
+------=_Part_1_1202769413.1454400690582
+Content-Disposition: form-data; name="ErrorMessage"
+
+None
+------=_Part_1_1202769413.1454400690582
+Content-Disposition: form-data; name="Payload"
+
+271 HIPAA Core Response message
+------=_Part_1_1202769413.1454400690582--

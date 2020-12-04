@@ -1,0 +1,7 @@
+Description = NAIC STATUS CODE
+TableName = WMHIPAA_CODE_SET_245
+CodeSetFile = test\\junits\\packages\\WmHipaaCodeSource\\resources\\codesources\\version1\\codesource_245\\245.txt
+Delimiter = ,
+CodeColumnNumber = 1
+ShortDescriptionColumnNumber = 2
+

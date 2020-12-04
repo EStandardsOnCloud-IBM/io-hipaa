@@ -1,0 +1,68 @@
+//apply from: "$project.rootDir/settings/groovy.gradle"
+apply from: "$project.rootDir/settings/java.gradle"
+label = "$project.rootProject.name $project.name IS package"
+description = project.label
+//sourceSets.main.java.srcDirs = ['src/test/java'] //TODO :: Remove this after moving to convention based layout
+//compiled.classes = ['staging/classes/java/main']
+ext {
+    is = [
+        version: 'latest.milestone',
+    ]
+}
+
+def dependentsVersion = project.getProperty("dependents.version")
+
+sourceSets {
+    main {
+        java {
+            srcDirs = ['code/source']
+        }
+        resources {
+            srcDirs = ['code/source']
+        }
+    }
+	test {
+		java {
+            srcDirs = ['code/source']
+        }
+	}
+}
+
+pkg {
+	baseName = "WmHIPAAJUnitTest"
+	manifest.values(
+		'jvm_version': targetCompatibility.toString(),
+		'system_package' : 'yes',
+		'version' : '${build.version.major}.${build.version.minor}',
+		'listACL' : 'Default',
+		'requires': [
+			'WmTN': '*.*',
+			'WmHipaa': '*.*',
+		]
+	)
+	duplicatesStrategy org.gradle.api.file.DuplicatesStrategy.INCLUDE
+	include 'pub/**','templates/**','resources/**','config/**','lib/**','ns/**', 'doc/**'
+    exclude 'ns/**/node.idf'
+}
+
+dependencies {
+
+	providedCompile(group: 'com.softwareag.mom.is', name: 'is-client', version: "$is.version", transitive: false)        
+	providedCompile(group: 'com.softwareag.mom.is', name: 'is-server', version: "$is.version", transitive: false)
+	providedCompile(group: 'com.softwareag.b2b.tn', name: 'tn-core', version: "${dependentsVersion}", transitive: false)
+	providedCompile(group: 'com.softwareag.g11n', name: 'g11n-utils', version: "$is.version", transitive: false)
+	providedCompile(group: 'javax.mail', name: 'mail', version: 'latest.release', transitive: false)
+
+	providedCompile( group: 'org.jmockit', name: 'jmockit', version: 'latest.release')
+	providedCompile(group: 'org.junit', name: 'junit', version: '4.10.0')
+	compile project(":packages:is-$rootProject.name-wm-hipaa")
+	//testRuntime project(":packages:is-$rootProject.name-wm-hipaa")
+	//testImplementation(testFixtures(project(":packages:is-$rootProject.name-wm-hipaa")))
+	//testCompile project(path: ":packages:is-$rootProject.name-wm-hipaa", configuration: 'runtime')
+	testRuntime project(path: ":packages:is-$rootProject.name-wm-hipaa", configuration: 'runtime')
+	testCompile(group: 'org.junit', name: 'junit', version: '4.10.0')
+}
+
+test {
+  test.onlyIf { !project.hasProperty('prod') }
+}
