@@ -334,7 +334,7 @@ public class TestHipaaITrac_300To350 extends HIPAABaseTest {
 		assertEquals(0, validationInfo.getTotalNumberOfErrors());
 	
 		validationInfo = validateMessageAndGetValidationInfo(itracWMH307_1);
-		assertEquals(583, validationInfo.getTotalNumberOfErrors());
+		assertEquals(553, validationInfo.getTotalNumberOfErrors());
 	}
 	
 	public void testItracWMH307_2() throws Exception {
