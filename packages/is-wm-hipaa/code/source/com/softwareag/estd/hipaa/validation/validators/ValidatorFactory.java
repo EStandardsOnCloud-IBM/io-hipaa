@@ -27,6 +27,8 @@ import com.softwareag.estd.hipaa.validation.validators.HIPAA.segment.HIPAANonSpe
 import com.softwareag.estd.hipaa.validation.validators.HIPAA.segment.HIPAASegmentCodeSourceValidator;
 import com.softwareag.estd.hipaa.validation.validators.HIPAA.segment.HIPAASegmentDateValidator;
 import com.softwareag.estd.hipaa.validation.validators.HIPAA.segment.HIPAASegmentIncrementalValidator;
+import com.softwareag.estd.hipaa.validation.validators.HIPAA.segment.HIPAASegmentUniqueValueValidator;
+import com.softwareag.estd.hipaa.validation.validators.HIPAA.segment.HIPAASerialOccurenceValidator;
 import com.softwareag.estd.hipaa.validation.validators.HIPAA.segment.HIPAASituationalFixedValueValidator;
 import com.softwareag.estd.hipaa.validation.validators.HIPAA.segment.HIPAASituationalRequiredValidator;
 import com.softwareag.estd.hipaa.validation.validators.HIPAA.segment.HIPAATransactionValidator;
@@ -80,6 +82,8 @@ public class ValidatorFactory {
 		segmentValidatorInstanceMap.put(HIPAAConstants.VALIDATOR_RULE_INCREMENTAL, new HIPAASegmentIncrementalValidator());
 		segmentValidatorInstanceMap.put(HIPAAConstants.VALIDATOR_HIPAA_IDENTIFICATION_NUMBER, new HIPAAIDNumberFormatValidator());
 		segmentValidatorInstanceMap.put(HIPAAConstants.VALIDATOR_RULE_NONSPECIFIC_SEGMENT_DESC , new HIPAANonSpecificProcedureCodeValidator());
+		segmentValidatorInstanceMap.put(HIPAAConstants.VALIDATOR_RULE_SITUATIONAL_UNIQUEVALUE , new HIPAASegmentUniqueValueValidator());
+		segmentValidatorInstanceMap.put(HIPAAConstants.VALIDATOR_RULE_SERIAL_OCCURENCE , new HIPAASerialOccurenceValidator());
 		
 		
 		

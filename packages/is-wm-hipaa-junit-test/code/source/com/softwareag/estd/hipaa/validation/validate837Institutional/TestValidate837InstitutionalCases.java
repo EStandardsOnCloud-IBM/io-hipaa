@@ -607,18 +607,20 @@ public class TestValidate837InstitutionalCases extends HIPAABaseTest {
 		IData validateOutput = IDataFactory.create();
 		HipaaService.getInstance().validate(getMessage(_2420A_REF01_0B_REF04_Present_error),null,validateOutput);
 		String xmlReport = ValuesEmulator.getString(validateOutput, "XML_Report");
-		//System.out.println(xmlReport);
+		System.out.println(xmlReport);
 		String[] _999 = ValuesEmulator.getStringArray(validateOutput, "999");
 		HIPAAMessageValidationInfo validationInfo = HIPAAReportProcessor.getValidationInfo(xmlReport);
-		assertEquals(1, validationInfo.getTotalNumberOfErrors());
+		// Updated for the changes done as part of issue WMH-542 issue 7
+		assertEquals(2, validationInfo.getTotalNumberOfErrors());
 		
 		HIPAAInterchangeValidationInfo interchangeValidationInfo = validationInfo.getInterchangeInfoList().iterator().next();
 		HIPAAGroupValidationInfo groupValidationInfo = interchangeValidationInfo.getGroupInfoList().iterator().next();
 		HIPAATransactionValidationInfo transactionValidationInfo = groupValidationInfo.getTransactionInfoList().iterator().next();
 		List<HIPAASegmentValidationInfo> segmentInfoList = transactionValidationInfo.getSegmentInfoList();
-		assertEquals(1, segmentInfoList.size());
+		// Updated for the changes done as part of issue WMH-542 issue 7
+		assertEquals(2, segmentInfoList.size());
 		
-		HIPAADataElementValidationInfo hipaaDataElementValidationInfo = segmentInfoList.get(0).getDataElementInfoList().iterator().next();
+		HIPAADataElementValidationInfo hipaaDataElementValidationInfo = segmentInfoList.get(1).getDataElementInfoList().iterator().next();
 		HipaaError hipaaError = hipaaDataElementValidationInfo.getErrors().iterator().next();
 		assertEquals(HIPAAErrorCodes.ERROR_HIPAA_SITUATIONAL_REQUIRED, hipaaError.getErrorCode());
 		assertEquals("If field REF01__ReferenceIdentificationQualifier is 0B/1G, then field REF04_ReferenceIdentifier_2420A should not be present.", hipaaError.getErrorMsg());
@@ -632,7 +634,8 @@ public class TestValidate837InstitutionalCases extends HIPAABaseTest {
 		// Verifying 999
 		String[]  ia = (String[])ValuesEmulator.get(validateOutput, "999");
 		String iaSegments = ia[0].substring(ia[0].indexOf("ST*"),ia[0].indexOf("GE*"));
-		assertEquals("ST*999*0001*005010X231A1~AK1*HC*20213*005010X223A2~AK2*837*987654*005010X223A2~IK3*REF*41*2420*8~CTX*CLM01:756048Q~IK4*4**I13~CTX*SITUATIONAL TRIGGER*REF*41*2420*1*128~IK5*R*I5~AK9*R*1*1*0~SE*10*0001~", iaSegments);
+		// Updated for the changes done as part of issue WMH-542 issue 7
+		assertEquals("ST*999*0001*005010X231A1~AK1*HC*20213*005010X223A2~AK2*837*987654*005010X223A2~IK3*NM1*40*2420*8~CTX*CLM01:756048Q~IK4*4*1036*I9~CTX*SITUATIONAL TRIGGER*NM1*40*2420*2*1065~IK3*REF*41*2420*8~CTX*CLM01:756048Q~IK4*4**I13~CTX*SITUATIONAL TRIGGER*REF*41*2420*1*128~IK5*R*I5~AK9*R*1*1*0~SE*14*0001~", iaSegments);
 	}
 	
 	public void test_2400_SV205_MaxLen_error() throws Exception {

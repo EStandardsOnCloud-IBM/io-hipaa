@@ -146,5 +146,8 @@ public class HipaaValidationMsgRes extends ListResourceBundle {
 		{"9072", "If field {0} is not equal to one of the value of {1}, then field {2} should not be present."},
 		{"5003", "Control number for transaction set {0} is not found"},
 		{"9070", "Sub-element {0} is missing. It is required when procedure code is non-specific ({1} is {2})."},
+		{"9081", "Value of element {0} has been already used."},
+		{"9082", "Field {0} is present. It is not expected to be used when {1} is not used."},
+		{"9083", "Segment {0} contains ICD-10-CM codes. It is necessary to report a series of 3 external cause of injury codes to fully describe an injury."},
     };
 }

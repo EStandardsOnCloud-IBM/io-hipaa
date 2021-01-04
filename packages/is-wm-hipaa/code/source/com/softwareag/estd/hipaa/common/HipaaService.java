@@ -337,10 +337,14 @@ public final class HipaaService	implements HIPAAConstants{
 			HipaaTA1 ta1Ack = new HipaaTA1(iinterchangeValidationInfo,errorCode);
 			String ta1Message = ta1Ack.getTA1Message();
 			
-			String controlVersion = iinterchangeValidationInfo.getEnvelopeWrapper().getIsaSegment().getControlVersionNumberISA12();
-			String senderID = iinterchangeValidationInfo.getEnvelopeWrapper().getIsaSegment().getSenderIDISA06(); 
-			String receiverID = iinterchangeValidationInfo.getEnvelopeWrapper().getIsaSegment().getReceiverIDISA08();
-			TPAInterchangeInfo tpaInterchangeInfo = TPAHandler.getInstance().getTPAInterchangeInfo(senderID, receiverID, controlVersion);
+			String controlVersion = iinterchangeValidationInfo.getEnvelopeWrapper().getIsaSegment().getControlVersionNumberISA12(); 
+			String senderQualifierID = iinterchangeValidationInfo.getEnvelopeWrapper().getIsaSegment().getIDQualifierISA05(); //IDType value
+			String senderID = iinterchangeValidationInfo.getEnvelopeWrapper().getIsaSegment().getSenderIDISA06(); //Sender externalID
+			String receiverQualifierID = iinterchangeValidationInfo.getEnvelopeWrapper().getIsaSegment().getIDQualifierISA07(); //IDType value
+			String receiverID = iinterchangeValidationInfo.getEnvelopeWrapper().getIsaSegment().getReceiverIDISA08(); //receiver externalID
+			String senderInternalID = HIPAAUtils.getPartnerInternalID(senderQualifierID, senderID); //InternalID of sender partner
+			String receiverInternalID = HIPAAUtils.getPartnerInternalID(receiverQualifierID, receiverID); //InternalID of receiver partner
+			TPAInterchangeInfo tpaInterchangeInfo = TPAHandler.getInstance().getTPAInterchangeInfo(senderInternalID, receiverInternalID, controlVersion);
 			
 			boolean ta1Add = isTA1Required(senderID, receiverID, controlVersion, !"000".equals(errorCode));
 			logger.logDebug("isTA1Required ? " + ta1Add);

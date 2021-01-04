@@ -665,7 +665,10 @@ public class TestHipaaITrac_51To189 extends HIPAABaseTest {
 		HIPAAInterchangeValidationInfo interchangeValidationInfo = validationInfo.getInterchangeInfoList().iterator().next();
 		HIPAAGroupValidationInfo groupValidationInfo = interchangeValidationInfo.getGroupInfoList().iterator().next();
 		HIPAATransactionValidationInfo transactionValidationInfo = groupValidationInfo.getTransactionInfoList().iterator().next();
-		HIPAASegmentValidationInfo segmentValidationInfo = transactionValidationInfo.getSegmentInfoList().iterator().next();
+		Iterator<HIPAASegmentValidationInfo> segmentInfoItr = transactionValidationInfo.getSegmentInfoList().iterator();
+		//HIPAASegmentValidationInfo segmentValidationInfo = transactionValidationInfo.getSegmentInfoList().iterator().next();
+		segmentInfoItr.next();
+		HIPAASegmentValidationInfo segmentValidationInfo = segmentInfoItr.next();
 		HIPAADataElementValidationInfo dataElementValidationInfo = segmentValidationInfo.getDataElementInfoList().iterator().next();
 		Set<HipaaError> errors = dataElementValidationInfo.getErrors();
 		assertEquals(1, errors.size());
@@ -699,6 +702,8 @@ public class TestHipaaITrac_51To189 extends HIPAABaseTest {
 		HIPAAGroupValidationInfo groupValidationInfo = interchangeValidationInfo.getGroupInfoList().iterator().next();
 		HIPAATransactionValidationInfo transactionValidationInfo = groupValidationInfo.getTransactionInfoList().iterator().next();
 		Iterator<HIPAASegmentValidationInfo> segItr = transactionValidationInfo.getSegmentInfoList().iterator();
+		segItr.next();
+		segItr.next();
 		segItr.next();
 		HIPAASegmentValidationInfo segmentValidationInfo = segItr.next();
 		HIPAADataElementValidationInfo dataElementValidationInfo = segmentValidationInfo.getDataElementInfoList().iterator().next();

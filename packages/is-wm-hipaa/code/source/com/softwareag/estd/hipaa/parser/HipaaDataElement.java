@@ -4,7 +4,6 @@
  */
 package com.softwareag.estd.hipaa.parser;
 
-import java.util.LinkedHashMap;
 import java.util.Map;
 
 public class HipaaDataElement {

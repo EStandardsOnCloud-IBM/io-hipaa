@@ -160,7 +160,12 @@ public class HipaaImplementationAck extends HipaaAckProcessor {
 		if(position == null) {
 			position = dataElementValidationInfo.getIdentifier();
 		}
-		logger.logDebug(8015,IK401, position);	
+		
+		logger.logDebug(8015,IK401, position);
+		
+		// If position is not identified then skip adding IK4 segment.
+		if ("0".equals(position)) 
+			return null;
 		// Updated field value to suppress prefix 0 in postion.
 		if (!HipaaStringUtils.isEmpty(position)) 
 			ik4Segment.setDataElement(new HipaaDataElement(IK401,""+Integer.parseInt(position)));

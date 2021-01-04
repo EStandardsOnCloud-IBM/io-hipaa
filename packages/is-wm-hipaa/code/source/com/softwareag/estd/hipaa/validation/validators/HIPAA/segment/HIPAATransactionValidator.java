@@ -9,6 +9,7 @@ import java.util.Map;
 import com.softwareag.estd.hipaa.caching.HIPAAXSDCacheManager;
 import com.softwareag.estd.hipaa.common.HIPAAConstants;
 import com.softwareag.estd.hipaa.common.HipaaStringUtils;
+import com.softwareag.estd.hipaa.common.utils.HIPAAUtils;
 import com.softwareag.estd.hipaa.envelopes.ISASegment;
 import com.softwareag.estd.hipaa.envelopes.SE_Segment;
 import com.softwareag.estd.hipaa.envelopes.ST_Segment;
@@ -46,8 +47,12 @@ public class HIPAATransactionValidator {
 		HIPAAEnvelopeWrapper envelopeWrapper = iinterchangeValidationInfo.getEnvelopeWrapper();
 		String controlVersion =
 		        envelopeWrapper.getIsaSegment().getControlVersionNumberISA12();
+		String senderQualifierID = envelopeWrapper.getIsaSegment().getIDQualifierISA05(); //IDType value
 		String senderID = envelopeWrapper.getIsaSegment().getSenderIDISA06();
+		String receiverQualifierID = envelopeWrapper.getIsaSegment().getIDQualifierISA07(); //IDType value
 		String receiverID = envelopeWrapper.getIsaSegment().getReceiverIDISA08();
+		String senderInternalID = HIPAAUtils.getPartnerInternalID(senderQualifierID, senderID); //InternalID of sender partner
+		String receiverInternalID = HIPAAUtils.getPartnerInternalID(receiverQualifierID, receiverID); //InternalID of receiver partner
 		String transactionVersion = groupValidationInfo.getGroupWrapper().getGs_Segment().getVersion_GS08();
 		String groupId = groupValidationInfo.getGroupWrapper().getGs_Segment().getFunctionalID_GS01();
 		String groupIdentifier = groupValidationInfo.getIdentifier();
@@ -118,7 +123,7 @@ public class HIPAATransactionValidator {
 			}
 			String transactionID = transactionWrapper.getST_Segment().getTxnSetIDCode_ST01();
 			TPATransactionInfo transaction =
-					TPAHandler.getInstance().getTPATransactionInfo(senderID, receiverID, controlVersion,
+					TPAHandler.getInstance().getTPATransactionInfo(senderInternalID, receiverInternalID, controlVersion,
 							transactionVersion, transactionID+transactionWrapper.getMessageReader().get278ReqRes());
 			transactionValidationInfo.setTpaTransactionInfo(transaction);
 			String schemaPath = transaction.getSchemaPath();
@@ -263,14 +268,18 @@ public class HIPAATransactionValidator {
 		String documentType = null;
 		try {
 			ISASegment isaSegment = transactionWrapper.getGroupWrapper().getEnvelopeWrapper().getIsaSegment();
+			String senderQualifierID = isaSegment.getIDQualifierISA05(); //IDType value
 			String senderID = isaSegment.getSenderIDISA06();
+			String receiverQualifierID = isaSegment.getIDQualifierISA07(); //IDType value
 			String receiverID = isaSegment.getReceiverIDISA08();
+			String senderInternalID = HIPAAUtils.getPartnerInternalID(senderQualifierID, senderID); //InternalID of sender partner
+			String receiverInternalID = HIPAAUtils.getPartnerInternalID(receiverQualifierID, receiverID); //InternalID of receiver partner
 			String controlVersion = isaSegment.getControlVersionNumberISA12();
 			String groupVersion = transactionWrapper.getGroupWrapper().getGs_Segment().getVersion_GS08();
 			String transactionID = transactionWrapper.getST_Segment().getTxnSetIDCode_ST01();
 			IData transactionData = transactionWrapper.getTransactionIData();
 			TPATransactionInfo tpaTransactionInfo =
-			        TPAHandler.getInstance().getTPATransactionInfo(senderID, receiverID, controlVersion, groupVersion,
+			        TPAHandler.getInstance().getTPATransactionInfo(senderInternalID, receiverInternalID, controlVersion, groupVersion,
 			                transactionID+transactionWrapper.getMessageReader().get278ReqRes());
 			documentType = tpaTransactionInfo.getISDocPath();
 		} catch (HipaaException hpe) {

@@ -23,6 +23,7 @@ import com.softwareag.estd.hipaa.parser.HipaaMessage;
 import com.softwareag.estd.hipaa.parser.HipaaMessageDelimiters;
 import com.softwareag.estd.hipaa.parser.OutboundParser;
 import com.softwareag.estd.hipaa.validation.data.BalanceValidObj;
+import com.softwareag.estd.hipaa.validation.data.FieldInfo;
 import com.softwareag.estd.hipaa.validation.data.HIPAABalanceValidationInfo;
 import com.softwareag.estd.hipaa.validation.data.HIPAAErrorListInfo;
 import com.softwareag.estd.hipaa.validation.data.HIPAARuleInfo;
@@ -475,7 +476,7 @@ public class HipaaValidationProcessor {
 		HIPAAXSDValidationInfo hipaaValidationInfo = schemaValidationMap.get(segmentName);
 		HIPAASegmentRules segmentRules = hipaaValidationInfo.getSegmentRules();
 		
-		if(segmentRules == null || segmentRules.getRules().size()==0) {
+		if(segmentRules == null || (segmentRules.getRules().size()==0 && segmentRules.getFieldInfoRules().size() == 0)) {
 			return;
 		}
 
@@ -493,6 +494,7 @@ public class HipaaValidationProcessor {
 			}
 			HIPAASegmentValidator segmentValidator = getRuleValidator(category);
 			segmentValidator.setMessageDelimiters(hipaaMsgDelimiters);
+			segmentValidator.setHIPAASegmentValidationInfo(segmentInfo);
 			HipaaError error = segmentValidator.validate(data, ruleInfo,hipaaValidationInfo);
 			if(error!=null) {
 				String convertedHipaaData = convertToHipaa(data,segmentName,hipaaMsgDelimiters);
@@ -522,6 +524,34 @@ public class HipaaValidationProcessor {
 			}			
 		}
 		
+		// validate field spcecific rules
+		
+		validateFieldInfoRules(data, hipaaValidationInfo, segmentInfo, segmentName);
+		
+	}
+
+	private void validateFieldInfoRules(IData data, HIPAAXSDValidationInfo hipaaValidationInfo, HIPAASegmentValidationInfo segmentInfo, String segmentName) {
+		// Validating field specific rules at segment level
+		HIPAASegmentRules segmentRules = hipaaValidationInfo.getSegmentRules();
+		if (segmentRules == null || segmentRules.getFieldInfoRules().size() == 0) 
+			return;
+		List<FieldInfo> filedInfoRules = segmentRules.getFieldInfoRules();
+		for (int i = 0; i < filedInfoRules.size(); i++) {
+			FieldInfo ruleInfo = filedInfoRules.get(i);
+			String snipLevel = ruleInfo.getSNIPLevel();
+			if (!HipaaStringUtils.isEmpty(snipLevel) && ignoredSeverityLevelList!= null && ignoredSeverityLevelList.contains(snipLevel)) {
+				continue;
+			}
+			String category = ruleInfo.getCategory();
+			if(category == null) {
+				throw new HipaaException("Catagory is mandatory for rule info for the element " + hipaaValidationInfo.getSchemaNode());
+			}
+			HIPAASegmentValidator segmentValidator = getRuleValidator(category);
+			segmentValidator.setMessageDelimiters(hipaaMsgDelimiters);
+			segmentValidator.setHIPAASegmentValidationInfo(segmentInfo);
+			segmentInfo.setSegmentName(segmentName);
+			segmentValidator.validate(data, ruleInfo,hipaaValidationInfo);
+		}
 	}
 
 	private void validateLoopRules(String segmentName, IData data, HIPAASegmentValidationInfo segmentInfo) {

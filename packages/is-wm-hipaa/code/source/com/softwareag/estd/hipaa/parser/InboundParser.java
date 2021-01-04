@@ -3,9 +3,11 @@ package com.softwareag.estd.hipaa.parser;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;
+import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Map.Entry;
 import java.util.Set;
 import java.util.regex.Pattern;
 
@@ -19,6 +21,7 @@ import com.softwareag.estd.hipaa.validation.data.HIPAAErrorListInfo;
 import com.softwareag.estd.hipaa.validation.data.HIPAARuleInfo;
 import com.softwareag.estd.hipaa.validation.data.HIPAAXSDValidationInfo;
 import com.softwareag.estd.hipaa.validation.data.IfInfo;
+import com.softwareag.estd.hipaa.validation.data.LXCounterFormatInfo;
 import com.softwareag.estd.hipaa.validation.data.ThenInfo;
 import com.softwareag.estd.hipaa.validation.error.HIPAAErrorCodes;
 import com.softwareag.estd.hipaa.validation.error.HIPAAErrorUtils;
@@ -43,7 +46,8 @@ public class InboundParser {
 	
 	private int matchedSegmentPos = 0;
 	private List<String> alreadyVisitedSegment = new ArrayList<String>();
-	
+	private Map<String, HipaaNode> requiredSegmentInLoopMap = new LinkedHashMap<String, HipaaNode>();
+		
 	// WMH-452 : Adding map to capture the unordered loop information which can occur unordered as per impl guide.
 	private Map<String, Map<String, HipaaNode>> missingLoopMap = new LinkedHashMap<String, Map<String, HipaaNode>>();
 	
@@ -56,6 +60,11 @@ public class InboundParser {
 	private Integer segmentCounter = Integer.valueOf(0);
 
 	private int HLCounter = 1;
+	private int LXCounter = 0;
+	
+	private String counterFormat = null;
+	private String counterResetLoop = null;
+	private Set<String> lxUniqueCounterNumberSet = new HashSet<String>();
 
 	public InboundParser(HipaaMessageReader messageReader, HipaaNode hipaaNode, HIPAATransactionValidationInfo info) {
 		if(hipaaNode == null) {
@@ -70,7 +79,6 @@ public class InboundParser {
 	        HIPAATransactionValidationInfo transactionValidationInfo, Map<String, HIPAAXSDValidationInfo> xsdInfo) {
 		this(resetAndGetMessageReader, hipaaNode2, transactionValidationInfo);
 		this.xsdInfo = xsdInfo;
-		
     }
 
 	public HIPAATransactionValidationInfo getValidationInfo() {
@@ -104,6 +112,16 @@ public class InboundParser {
 		// get the list of all the records/Segments from schema
 		List<HipaaNode> segmentsPart = hipaaNode.getChildNodes();
 
+		
+		// Fetch line counter information from xsd validation info
+		if (segmentsPart.get(0).getfullName().startsWith("ns:ST")) {
+			HIPAAXSDValidationInfo validationInfo = getXSDValidationInfo(segmentsPart.get(0));
+			if (validationInfo != null) {
+				LXCounterFormatInfo lxCounterFormatInfo = validationInfo.getLXCounterFormatInfo();
+				counterFormat = lxCounterFormatInfo !=  null ? lxCounterFormatInfo.getCounterFormat() : null;
+				counterResetLoop = lxCounterFormatInfo !=  null ? lxCounterFormatInfo.getCounterResetSegment() : null;
+			}
+		}
 		for (int i = 0; i < segmentsPart.size(); i++) {
 			
 			boolean found = false;
@@ -214,6 +232,13 @@ public class InboundParser {
 					}
 				}
 
+				// Checking if the current segment is LX counter.
+				HipaaSegment thisSegment = messageReader.getCurrentHipaaSegment();
+				if (counterResetLoop != null && counterResetLoop.equals(thisSegment.getSegmentName())) {
+					LXCounter = 1;
+					lxUniqueCounterNumberSet.clear();
+				}
+				
 				// check if the HLCode matches, other wise skip processing
 				if ("HL".equals(segment.getSimpleName())) {
 					if (isHLSegmentFound()) {
@@ -342,7 +367,8 @@ public class InboundParser {
 				}
 				
 				// Generating error for missing loop which is required
-				if (!alreadyVisitedSegment.contains(segment.getPath())) {
+				//if (!alreadyVisitedSegment.contains(segment.getPath())) { alreadyVisitedSegment.add(otherSegment.getPath()+"->"+otherSegment.getName());
+				if (!alreadyVisitedSegment.contains(segment.getPath()+"->"+segment.getName())) { 
 					if (segment.isRequired() && !loopFound) {
 						setLoop_SegmentErrors(segment, "2");
 						// WMH-452
@@ -361,6 +387,18 @@ public class InboundParser {
 					}
 				}
 			}
+		}
+		
+		// WMH-542 Fixed issue related to required segments missing in loop found while fixing customer issue
+		if (!requiredSegmentInLoopMap.isEmpty()) {
+			Set<String> keys = requiredSegmentInLoopMap.keySet();
+			for (String key : keys) {
+				HipaaNode node = requiredSegmentInLoopMap.get(key);
+				//if (!alreadyVisitedSegment.contains(node.getPath())) 
+				if (!alreadyVisitedSegment.contains(node.getPath()+"->"+node.getName()))
+					setLoop_SegmentErrors(node.getParent(), node, "2", key);
+			}
+			requiredSegmentInLoopMap.clear();
 		}
 
 		return loopFound;
@@ -414,19 +452,25 @@ public class InboundParser {
 	}
 
 	private boolean checkIfLoopRequired(HipaaNode loop) {
-		String lookupKey = loop.getfullName();
+		/*String lookupKey = loop.getfullName();
 		lookupKey = lookupKey.substring(lookupKey.indexOf(":") + 1);
-		if (xsdInfo != null) {
-			HIPAAXSDValidationInfo validationInfo = xsdInfo.get(lookupKey);
+		if (xsdInfo != null) {*/
+			HIPAAXSDValidationInfo validationInfo = getXSDValidationInfo(loop);
 			if (validationInfo != null) {
 				HIPAARuleInfo ruleInfo= validationInfo.getRuleInfo();
 				if (ruleInfo != null) {
 					return checkLoopLevelRuleInfo(ruleInfo, loop.getChildNodes());
 				}
 			}
-		}
-		
+/*		}
+		*/
 		return true;
+	}
+	
+	private HIPAAXSDValidationInfo getXSDValidationInfo(HipaaNode loop) {
+		String lookupKey = loop.getfullName();
+		lookupKey = lookupKey.substring(lookupKey.indexOf(":") + 1);
+		return xsdInfo != null ? xsdInfo.get(lookupKey) : null;
 	}
 
 	private boolean checkLoopLevelRuleInfo(HIPAARuleInfo ruleInfo, List<HipaaNode> segmentsPart) {
@@ -474,8 +518,7 @@ public class InboundParser {
 						validationInfo.addSegmentInfo(info);
 	
 						nextDataRecord = messageReader.fetchNextInputSegment(); // now fetch the data from the input message
-						String[] dataRecordsFields = nextDataRecord.getFields(delimiters.getDataElementDelimiter());
-						
+						String[] dataRecordsFields = nextDataRecord.getFields(delimiters.getDataElementDelimiter());						
 
 						// get all the fields in this segment and pass it to dataElement deserializer.
 						List<HipaaNode> segmentFieldsExpected = (segmentPos == matchedSegmentPos || matchedSegmentPos == -1)
@@ -556,6 +599,12 @@ public class InboundParser {
 
 										setDataElementErrors(nextDataRecord, segmentFieldExpected,info);
 									}
+									
+									// Check LX01 value with current counter 
+									if (dataElementFound && "LX01".equals(segmentFieldExpected.getSimpleName()) && !checkLXCounterFormat(dataRecordsFields)) {
+										// Generate error for LX01 field as its not incremental or doesn't start with 1 within this claim.
+										setInvalidLXAssignedNumberError(dataRecordsFields[1], nextDataRecord, segmentFieldExpected,info);
+									}
 							
 						}
 					// Check if its not the first element in the loop and is a required segment
@@ -571,6 +620,43 @@ public class InboundParser {
 				}
 		}
 		return segmentFound;
+	}
+
+	private void setInvalidLXAssignedNumberError(String fieldData, HipaaSegment segment,
+			HipaaNode segmentFieldExpected,HIPAASegmentValidationInfo hipaaSegmentValidationInfo) {
+		
+		LoggerFactory.getParsingLogger().logInfo(3011, segmentFieldExpected
+				.getfullName());
+		String snipLevel =
+		        getSNIPLevel(segmentFieldExpected.getfullName(), segmentFieldExpected.getParent().getfullName(),
+		                HIPAAErrorCodes.ERROR_INVALID_LX_LINE_COUNTER);
+		String errorMsg =
+		        LoggerFactory.getParsingLogger().getMessage(3011, segmentFieldExpected.getfullName());
+		String fieldPosition = HIPAAValidationUtils.getFieldPosition(segmentFieldExpected.getfullName());
+		HipaaError error =
+		        HIPAAErrorUtils
+		                .createError(validationInfo, HIPAAErrorCodes.ERROR_INVALID_LX_LINE_COUNTER, snipLevel, errorMsg,
+		                		fieldData, segment.getSegmentData().trim(), segmentFieldExpected.getParent().getfullName(),
+		                        fieldPosition);
+		setXsdInfo(segmentFieldExpected.getfullName(), segmentFieldExpected.getParent().getfullName(), error);
+		// Modified to avoid appending 1 as suffix while fixing issue for fix11
+		HIPAADataElementValidationInfo dataInfo = new HIPAADataElementValidationInfo(fieldPosition);
+		dataInfo.getErrors().add(error);
+		// todo add count of data element name to the constructor.
+		hipaaSegmentValidationInfo.getDataElementInfoList().add(dataInfo);
+		
+	}
+
+	private boolean checkLXCounterFormat(String[] dataRecordsFields) {
+		if (dataRecordsFields != null && dataRecordsFields.length > 1
+				&& HipaaStringUtils.isNumeric(dataRecordsFields[1])) {
+			if (HIPAAConstants.LX_LINE_COUNTER_FORMAT_INCREMENTAL.equals(counterFormat) && Integer.parseInt(dataRecordsFields[1]) != LXCounter++)
+				return false;
+			else if (HIPAAConstants.LX_LINE_COUNTER_FORMAT_UNIQUE.equals(counterFormat)){
+				return lxUniqueCounterNumberSet.add(dataRecordsFields[1]);
+			}
+		}
+		return true;
 	}
 
 	private boolean isFirstChild(HipaaNode segment) {
@@ -714,7 +800,8 @@ public class InboundParser {
 							if (i != matchedSegmentPos && matchedSegmentPos != -1) {
 								HipaaNode otherSegment = segment.getParent().getChildNodes().get(matchedSegmentPos);
 								segmentName = otherSegment.getfullName();
-								alreadyVisitedSegment.add(otherSegment.getPath());
+								//alreadyVisitedSegment.add(otherSegment.getPath());
+								alreadyVisitedSegment.add(otherSegment.getPath()+"->"+otherSegment.getName());
 							}
 							recordCursor.insertAfter(segmentName, tempSegmentIData);
 							matchedSegmentPos = -1;
@@ -745,7 +832,11 @@ public class InboundParser {
 				if (i != matchedSegmentPos && matchedSegmentPos != -1) {
 					HipaaNode otherSegment = segment.getParent().getChildNodes().get(matchedSegmentPos);
 					segmentName = otherSegment.getfullName();
-					alreadyVisitedSegment.add(otherSegment.getPath());
+					//alreadyVisitedSegment.add(otherSegment.getPath());
+					alreadyVisitedSegment.add(otherSegment.getPath()+"->"+otherSegment.getName());
+					if (segment.isRequired()) {
+						requiredSegmentInLoopMap.put(segmentCounter+1 +"", segment);
+					}
 				}
 				recordCursor.insertAfter(segmentName, segmentData);
 				matchedSegmentPos = -1;
@@ -858,15 +949,25 @@ public class InboundParser {
 		if((segment.getParent().isLoop()) && (i == 0) ){ // for a loop's first child the Qualifier is required.
 			return segment.getSegmentQualifierValueList(fieldPosition);
 		}
-	
-		if (!(i + 1 >= segmentsPart.size()) && segment.getSimpleName().equals(segmentsPart.get(i + 1).getSimpleName())) { // no need to worry about the qualifier if there is no more segment for this loop.
-				// this means the next segment is also same as this one in schema, so we need to check the identifying enumeration values
+		
+		if (!(i + 1 >= segmentsPart.size()) && (segment.getSimpleName().equals(segmentsPart.get(i + 1).getSimpleName()))) { // no need to worry about the qualifier if there is no more segment for this loop.
+				
+			// this means the next segment is also same as this one in schema, so we need to check the identifying enumeration values
 				// to map the data correctly. for Eg REF
 	
 				// get the identifying/Qualifier enumeration value for
 				// this segment in schema, which we assume is always the
 				// first child.
 				SegmentQualifier = segment.getSegmentQualifierValueList(fieldPosition);
+		}
+		
+		if (!requiredSegmentInLoopMap.isEmpty()) {
+			Iterator<String> keys = requiredSegmentInLoopMap.keySet().iterator();
+			while (keys.hasNext()) {
+				HipaaNode node = requiredSegmentInLoopMap.get(keys.next());
+				if (node.getSimpleName().equals(segment.getSimpleName()))
+					SegmentQualifier = segment.getSegmentQualifierValueList(fieldPosition);
+			}
 		}
 		
 		return SegmentQualifier;
@@ -962,8 +1063,12 @@ public class InboundParser {
 			}
 	
 			return false;
+		} /*else {
+			String qualifierField = nextDataRecord.getFields(messageReader
+					.getDelimiters().getDataElementDelimiter())[getQualifierFieldPosition(segmentInfo)].trim();
+			matchQualifierInAllPossibleSegment(segmentPos, qualifierField, nextDataRecord, segmentInfo);
 		}
-	
+	*/
 		return true; // since expectedSegmentQualifier is null so return true as
 		// there is nothing to match
 	}
@@ -991,6 +1096,7 @@ public class InboundParser {
 					match = fieldQualifierMatch(field, prevSegment.getSegmentQualifierValueList());
 					if (match) {
 						matchedSegmentPos = segmentPos -cntr;
+						clearRequiredSegmentMap(prevSegment);
 						return match;
 					}
 				} else {
@@ -1006,6 +1112,7 @@ public class InboundParser {
 					match = fieldQualifierMatch(field, prevSegment.getSegmentQualifierValueList());
 					if (match) {
 						matchedSegmentPos = segmentPos + cntr;
+						clearRequiredSegmentMap(prevSegment);
 						return match;
 					}
 				} else {
@@ -1017,6 +1124,17 @@ public class InboundParser {
 		return match;
 	}
 	
+
+	private void clearRequiredSegmentMap(HipaaNode prevSegment) {
+		Iterator<Entry<String, HipaaNode>> 
+        iterator = requiredSegmentInLoopMap.entrySet().iterator(); 
+	    while (iterator.hasNext()) { 
+	        Entry<String, HipaaNode> entry = iterator.next(); 
+	        if (prevSegment.getfullName().equals(entry.getValue().getfullName())) { 
+	            iterator.remove(); 
+	        } 
+	    }
+	}
 
 	private int getQualifierFieldPosition(HipaaNode segmentInfo) {
 		String lookupKey = segmentInfo.getfullName();
@@ -1517,6 +1635,20 @@ public class InboundParser {
 		                .createError(validationInfo, HIPAAErrorCodes.ERROR_HIPAA_REQUIRED, sniplevel, errorMsg, errorFieldData, null, segment
 		                        .getfullName(), segmentCounter.toString());
 		HIPAASegmentValidationInfo hipaaSegmentValidationInfo = new HIPAASegmentValidationInfo("" + (segmentCounter + 1));
+		hipaaSegmentValidationInfo.getErrors().add(error);
+		validationInfo.addSegmentInfo(hipaaSegmentValidationInfo);
+
+	}
+	
+	private void setLoop_SegmentErrors(HipaaNode parent, HipaaNode segment,String sniplevel , String pos) {
+		LoggerFactory.getParsingLogger().logInfo(3000, new String[] { "segment/Loop", segment.getfullName() });
+		String errorMsg = LoggerFactory.getParsingLogger().getMessage(3000, new Object[] { "segment/Loop", segment.getfullName() });
+		String errorFieldData = HIPAAUtils.processNamePrefix(parent.getName());
+		HipaaError error =
+		        HIPAAErrorUtils
+		                .createError(validationInfo, HIPAAErrorCodes.ERROR_HIPAA_REQUIRED, sniplevel, errorMsg, errorFieldData, null, segment
+		                        .getfullName(), pos);
+		HIPAASegmentValidationInfo hipaaSegmentValidationInfo = new HIPAASegmentValidationInfo(pos);
 		hipaaSegmentValidationInfo.getErrors().add(error);
 		validationInfo.addSegmentInfo(hipaaSegmentValidationInfo);
 

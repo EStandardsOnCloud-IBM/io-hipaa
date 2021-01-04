@@ -7,6 +7,7 @@ import java.util.Map;
 import com.softwareag.estd.hipaa.common.HipaaStringUtils;
 import com.softwareag.estd.hipaa.exception.HipaaException;
 import com.softwareag.estd.hipaa.logging.LoggerFactory;
+import com.softwareag.estd.hipaa.parser.HipaaMessageDelimiters;
 import com.softwareag.estd.hipaa.validation.HipaaValidationProcessor;
 import com.softwareag.estd.hipaa.validation.data.AndIfInfo;
 import com.softwareag.estd.hipaa.validation.data.ConditionInfo;
@@ -193,6 +194,7 @@ public class HIPAASituationalRequiredValidator extends HIPAASegmentValidator{
 					hipaaError.setPosition(HIPAAValidationUtils.getFieldPosition(thenFieldIDataKey));
 					hipaaError.setSegmentName(thenFieldIDataKey);
 					// Set the errorFieldData
+					HipaaMessageDelimiters hipaaMsgDelimiters = getHipaaMessageDelimiters();
 					if (hipaaMsgDelimiters != null) {
 						String convertedHipaaData = HipaaValidationProcessor.convertToHipaa(data, hipaaValidationInfo.getElementName(),
 								hipaaMsgDelimiters);

@@ -29,6 +29,8 @@ import com.wm.app.b2b.server.Service;
 import com.wm.app.tn.db.BizDocTypeStore;
 import com.wm.app.tn.doc.BizDocType;
 import com.wm.app.tn.doc.FFDocType;
+import com.wm.app.tn.profile.ProfileStore;
+import com.wm.app.tn.profile.ProfileStoreException;
 import com.wm.data.IData;
 import com.wm.data.IDataFactory;
 import com.wm.data.ValuesEmulator;
@@ -284,6 +286,20 @@ public class HIPAAUtils {
 					+ data + " pattern : " + pattern + " error : " + e.getMessage());
 		}
 		return HIPAAConstants.EMPTY_STRING;
+	}
+	
+	/*
+	 * This will return the internalID of the partner given the qualifierID and the
+	 * externalID
+	 */
+	public static String getPartnerInternalID(String qualifierID, String externalID)
+			throws ProfileStoreException, NumberFormatException {
+		// If the qualifierID value is 'ZZ', then set the qualifierID value to 99
+		// as TN sets the qualifierID value to a constant '99' for Mutually Defined type
+		if (null != qualifierID && qualifierID.equalsIgnoreCase(HIPAAConstants.IDTYPE_MUTUALLYDEFINED)) {
+			qualifierID = HIPAAConstants.IDTYPE_TN_MUTUALLYDEFINED;
+		}
+		return ProfileStore.getInternalID(externalID!=null? externalID.trim() : externalID, Integer.valueOf(qualifierID));
 	}
 	
 	/**

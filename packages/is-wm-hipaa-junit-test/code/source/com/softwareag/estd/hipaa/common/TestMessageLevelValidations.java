@@ -491,7 +491,7 @@ public class TestMessageLevelValidations extends HIPAABaseTest{
 
 	@Test
 	public void testSENumberOfSegmentsMismatch() throws Exception{
-		String hipaaFile = MessageLevelValidations+" SENumberOfSegmentsMismatch";
+		String hipaaFile = MessageLevelValidations+"SENumberOfSegmentsMismatch";
 		IData validateOutput = IDataFactory.create();
 		HipaaService.getInstance().validate(getMessage(hipaaFile),null,validateOutput);
 		String xmlReport = ValuesEmulator.getString(validateOutput, "XML_Report");

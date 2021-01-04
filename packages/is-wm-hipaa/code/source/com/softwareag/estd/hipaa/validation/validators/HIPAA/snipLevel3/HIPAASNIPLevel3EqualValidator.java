@@ -7,6 +7,7 @@ import java.util.Set;
 
 import com.softwareag.estd.hipaa.common.HIPAAConstants;
 import com.softwareag.estd.hipaa.common.HipaaStringUtils;
+import com.softwareag.estd.hipaa.logging.LoggerFactory;
 import com.softwareag.estd.hipaa.validation.info.HIPAABalanceValidationInfoElement;
 
 public class HIPAASNIPLevel3EqualValidator implements HIPAASNIPLevel3ValidatorInterface {
@@ -29,7 +30,12 @@ public class HIPAASNIPLevel3EqualValidator implements HIPAASNIPLevel3ValidatorIn
 		if (allChildNode != null) {
 			for (int i = 0; i < allChildNode.size(); i++) {
 				HIPAABalanceValidationInfoElement balInfoElem = allChildNode.get(i);
-				Double val = Double.parseDouble(balInfoElem.getValue());
+				Double val = 0D;
+				try {
+					val = Double.parseDouble(balInfoElem.getValue());
+				} catch (Exception exc) {
+					LoggerFactory.getValidationLogger().logDebug(exc.getMessage());
+				}
 				String errorMsg = HIPAASNIPLevel3LoopValidator.generateErrMsgIfNotEqual(val, finalValue, 9027,
 						balanceValidatorElem.getElementName(), balInfoElem.getElementName(),
 						hipaaSnipLevel3LoopValidator.getCurrentLoopIdentifier());

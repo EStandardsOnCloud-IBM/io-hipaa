@@ -17,6 +17,7 @@ public class HIPAAXSDValidationInfo {
 	private HIPAASegmentQualifierInfo hipaaSegmentQualifierInfo;
 	private TransactionSetControlNumberInfo txnSetCtrlNumInfo; // WMH-304
 	private HIPAAImplElementFormatInfo hipaaImplElementFormatInfo;
+	private LXCounterFormatInfo lxCounterFormatInfo;
 	
 	private String minOccurs = "1";
 	private String maxOccurs = "1";
@@ -146,5 +147,10 @@ public class HIPAAXSDValidationInfo {
 	public void setHipaaImplElementFormatInfo(HIPAAImplElementFormatInfo hipaaImplElementFormatInfo) {
 		this.hipaaImplElementFormatInfo = hipaaImplElementFormatInfo;
 	}
-
+	public LXCounterFormatInfo getLXCounterFormatInfo() {
+		return lxCounterFormatInfo;
+	}
+	public void setLXCounterFormatInfo(LXCounterFormatInfo lxCounterFormatInfo) {
+		this.lxCounterFormatInfo = lxCounterFormatInfo;
+	}
 }

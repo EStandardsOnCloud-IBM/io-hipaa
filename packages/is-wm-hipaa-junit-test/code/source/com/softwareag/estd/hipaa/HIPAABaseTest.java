@@ -34,6 +34,8 @@ import com.softwareag.estd.hipaa.validation.info.HIPAATransactionValidationInfo;
 import com.webmethods.sc.StringUtils;
 import com.wm.app.b2b.server.cache.CacheManagerUtil;
 import com.wm.app.b2b.server.ns.Namespace;
+import com.wm.app.tn.profile.ProfileStore;
+import com.wm.app.tn.profile.ProfileStoreException;
 import com.wm.data.IData;
 import com.wm.data.IDataFactory;
 import com.wm.data.ValuesEmulator;
@@ -235,6 +237,15 @@ public class HIPAABaseTest extends TestCase {
 
 	public static void mockServer()
 	{
+		new MockUp<HIPAAUtils>() {
+			
+			@Mock
+			String getPartnerInternalID(String qualifierID, String externalID)
+					throws ProfileStoreException, NumberFormatException { 
+				return "Unknown";
+			}
+		};
+		
 		new MockUp<ServerUtils>()
 		{
 			@Mock
@@ -285,7 +296,7 @@ public class HIPAABaseTest extends TestCase {
 					String codeSetFilePath = (String) props.get(MetaDataReader.METADATA_CODESET_FILE);
 					codeSetFilePath = codeSetFilePath.replaceAll("\\\\", "/");
 					String homeDirLocation = System.getProperty(HIPAA_JUNIT_IS_HOME_DIR);
-					//System.out.println("HomeDir:-" + homeDirLocation);
+					// System.out.println("HomeDir:-" + homeDirLocation);
 					if(StringUtils.isNotBlank(homeDirLocation) && codeSetFilePath.contains("/packages"))
 					{
 						String fullPath =

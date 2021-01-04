@@ -7,6 +7,7 @@ import com.softwareag.estd.hipaa.parser.HipaaMessageDelimiters;
 import com.softwareag.estd.hipaa.validation.data.HIPAARuleInfo;
 import com.softwareag.estd.hipaa.validation.data.HIPAAXSDValidationInfo;
 import com.softwareag.estd.hipaa.validation.error.HipaaError;
+import com.softwareag.estd.hipaa.validation.info.HIPAASegmentValidationInfo;
 import com.softwareag.estd.hipaa.validation.info.HIPAAValidationUtils;
 import com.softwareag.estd.hipaa.validation.validators.RuleValidator;
 import com.wm.data.IData;
@@ -14,7 +15,8 @@ import com.wm.data.IData;
 
 public abstract class HIPAASegmentValidator implements RuleValidator{
 	
-	HipaaMessageDelimiters hipaaMsgDelimiters;
+	private HipaaMessageDelimiters hipaaMsgDelimiters;
+	private HIPAASegmentValidationInfo hipaaSegmentValidationInfo;
 	
 	public abstract HipaaError validate(IData data, HIPAARuleInfo ruleInfo, HIPAAXSDValidationInfo hipaaValidationInfo);
 	
@@ -35,5 +37,16 @@ public abstract class HIPAASegmentValidator implements RuleValidator{
 	public void setMessageDelimiters(HipaaMessageDelimiters hipaaMsgDelimiters) {
 		this.hipaaMsgDelimiters = hipaaMsgDelimiters;		
 	}
-
+	
+	public HipaaMessageDelimiters getHipaaMessageDelimiters() {
+		return hipaaMsgDelimiters;
+	}
+	
+	public void setHIPAASegmentValidationInfo(HIPAASegmentValidationInfo hipaaSegmentValidationInfo) {
+		this.hipaaSegmentValidationInfo = hipaaSegmentValidationInfo;		
+	}
+	
+	public HIPAASegmentValidationInfo getHIPAASegmentValidationInfo() {
+		return hipaaSegmentValidationInfo;
+	}
 }

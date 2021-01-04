@@ -31,6 +31,7 @@ public interface HIPAAConstants {
 	public static String VALIDATOR_RULE_INCREMENTAL = "Incremental";
 	public static String VALIDATOR_HIPAA_IDENTIFICATION_NUMBER = "IDNumberFormat";	
 	public static String VALIDATOR_RULE_NONSPECIFIC_SEGMENT_DESC = "NonSpecificProcedureCode";
+	public static String VALIDATOR_RULE_SITUATIONAL_UNIQUEVALUE = "UniqueValue";
 	public static String VALIDATOR_HIPAA_IMPL_GUIDE_FIELD_FORMAT = "ElementFormat";
 	
 	
@@ -50,6 +51,8 @@ public interface HIPAAConstants {
 	public static final String FIELD_NAME_EXTRACTOR = "_";
 	
 	public static final String FIELD_NOT_USED = "No";
+	public final static String IDTYPE_MUTUALLYDEFINED = "ZZ";
+	public final static String IDTYPE_TN_MUTUALLYDEFINED = "99";
 	
 	// Unique Identification number format and abbreviations.
 	public static final String SOCIAL_SECURITY_NUMBER = "SSN";
@@ -234,9 +237,15 @@ public interface HIPAAConstants {
 			"CR2", "CR5", "CR6", "PWK", "MSG", "SV1", "SV2", "SV3", "TOO", "HCR", "BGN", "ACT", "EC", "ICM", "HLH",
 			"LUI", "DSB", "DTP", "IDC", "LX", "PLA", "COB", "LE", "TS3", "TS2", "CLP", "CAS", "MIA", "MOA", "LQ", "PLB",
 			"SBR", "PAT" };
+
+	
 	public final static String FIELD_AMT_2320_FORMULA_MAP_KEY = "Loop_2320%%AMT_CoordinationOfBenefitsCOBPayerPaidAmount_2320%%AMT02__PayerPaidAmount";
 	public final static String CAS_VALUES_2320 = "2320_CAS_VALUES";
 	public final static String CAS_VALUES_2430 = "2430_CAS_VALUES";
 	public final static String CLM02_VAL_FORMULA_KEY = "Loop_2300%%CLM_ClaimInformation_2300%%CLM02__TotalClaimChargeAmount%%Bal_CLM_Total";
 	public final static String CLM02_FIELD = "CLM_ClaimInformation_2300%%CLM02__TotalClaimChargeAmount";
+	
+	public final static String LX_LINE_COUNTER_FORMAT_INCREMENTAL = VALIDATOR_RULE_INCREMENTAL;
+	public final static String LX_LINE_COUNTER_FORMAT_UNIQUE = "Unique";
+	public final static String VALIDATOR_RULE_SERIAL_OCCURENCE = "SerialOccurence";
 }

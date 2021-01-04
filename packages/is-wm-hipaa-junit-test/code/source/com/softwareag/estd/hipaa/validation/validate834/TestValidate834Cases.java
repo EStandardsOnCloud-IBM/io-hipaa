@@ -184,7 +184,12 @@ public class TestValidate834Cases extends HIPAABaseTest {
 			HIPAAGroupValidationInfo groupValidationInfo = interchangeValidationInfo.getGroupInfoList().iterator().next();
 			HIPAATransactionValidationInfo transactionValidationInfo = groupValidationInfo.getTransactionInfoList().iterator().next();
 			List<HIPAASegmentValidationInfo> segmentInfoList = transactionValidationInfo.getSegmentInfoList();
-			assertEquals(segmentInfoList. size(), 0);
+			assertEquals(segmentInfoList. size(), 2);
+
+			/*HipaaError hipaaError = segmentInfoList.get(0).getErrors().iterator().next();
+			assertEquals(HIPAAErrorCodes.ERROR_HIPAA_MAX_COUNT_EXCEEDED, hipaaError.getErrorCode());
+			assertEquals("This segment has a maximum use of limit 2", hipaaError.getErrorMsg());
+			assertEquals("Loop_1000C%%N1_TPABrokerName_1000C", hipaaError.getSegmentName());*/
 	}
 	public void testParseValidateSituationalRequired() throws Exception {
 		HIPAAMessageValidationInfo validationInfo = validateMessageAndGetValidationInfo(hipaaFileStRequiredFail);

@@ -37,6 +37,7 @@ public class HipaaParsingRes extends ListResourceBundle {
 		{"3001", "Incorrect HierarchicalIDNumber for: {0}. HL Segment HierarchicalIDNumber should be sequential."},
 		{"1000", "Parsing the root node"},
 		{"2001", "The data element cannot be empty"},
-		{"2000", "Name of the root element cannot be empty"}
+		{"2000", "Name of the root element cannot be empty"},
+		{"3011", "Incorrect Transaction Set Line Number. LX segment AssignedNumber must be unique or begin with 1 and incremented by one for each additional line."},
     };
 }

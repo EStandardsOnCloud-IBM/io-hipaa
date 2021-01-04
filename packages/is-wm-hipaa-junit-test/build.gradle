@@ -1,9 +1,7 @@
-//apply from: "$project.rootDir/settings/groovy.gradle"
 apply from: "$project.rootDir/settings/java.gradle"
+apply plugin: 'java'
 label = "$project.rootProject.name $project.name IS package"
 description = project.label
-//sourceSets.main.java.srcDirs = ['src/test/java'] //TODO :: Remove this after moving to convention based layout
-//compiled.classes = ['staging/classes/java/main']
 ext {
     is = [
         version: 'latest.milestone',
@@ -13,17 +11,14 @@ ext {
 def dependentsVersion = project.getProperty("dependents.version")
 
 sourceSets {
-    main {
-        java {
-            srcDirs = ['code/source']
-        }
-        resources {
-            srcDirs = ['code/source']
-        }
-    }
 	test {
 		java {
+            srcDirs = ['code/source']		
+        }
+		resources {
             srcDirs = ['code/source']
+			exclude '**/.java'
+			output.resourcesDir = "$buildDir/classes/java/test"
         }
 	}
 }
@@ -45,24 +40,32 @@ pkg {
     exclude 'ns/**/node.idf'
 }
 
+processResources {
+  from ('code/source') {
+    include '**/*.*'
+  }
+}
+
 dependencies {
 
-	providedCompile(group: 'com.softwareag.mom.is', name: 'is-client', version: "$is.version", transitive: false)        
-	providedCompile(group: 'com.softwareag.mom.is', name: 'is-server', version: "$is.version", transitive: false)
+	providedCompile( group: 'org.jmockit', name: 'jmockit', version: 'latest.release')
+	
 	providedCompile(group: 'com.softwareag.b2b.tn', name: 'tn-core', version: "${dependentsVersion}", transitive: false)
 	providedCompile(group: 'com.softwareag.g11n', name: 'g11n-utils', version: "$is.version", transitive: false)
 	providedCompile(group: 'javax.mail', name: 'mail', version: 'latest.release', transitive: false)
+	providedCompile(group: 'net.sf.ehcache', name: 'ehcache-core', version: 'latest.release')
+	
+	providedCompile files('../../build/depend_9_8/wm-scg-core.jar')
+	providedCompile files('../../build/depend_9_8/wm-isclient.jar')
+	providedCompile files('../../build/depend_9_8/wm-isserver.jar')
+	providedCompile files('../../build/depend_9_8/slf4j-api.jar')
+	providedCompile files('../../packages/is-wm-hipaa/resources/schema')
 
-	providedCompile( group: 'org.jmockit', name: 'jmockit', version: 'latest.release')
+	compile project(":packages:is-$rootProject.name-wm-hipaa")	
 	providedCompile(group: 'org.junit', name: 'junit', version: '4.10.0')
-	compile project(":packages:is-$rootProject.name-wm-hipaa")
-	//testRuntime project(":packages:is-$rootProject.name-wm-hipaa")
-	//testImplementation(testFixtures(project(":packages:is-$rootProject.name-wm-hipaa")))
-	//testCompile project(path: ":packages:is-$rootProject.name-wm-hipaa", configuration: 'runtime')
-	testRuntime project(path: ":packages:is-$rootProject.name-wm-hipaa", configuration: 'runtime')
-	testCompile(group: 'org.junit', name: 'junit', version: '4.10.0')
 }
 
 test {
-  test.onlyIf { !project.hasProperty('prod') }
+	systemProperty "hipaa.junit.ISHomeDir", sourceSets.test.java.outputDir.path
+	include '**/HIPAATestSuite.class'
 }

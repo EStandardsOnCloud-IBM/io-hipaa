@@ -44,6 +44,8 @@ public class HIPAAErrorCodes {
 	public static final String ERROR_HIPAA_MISMATCH = "ERROR_HIPAA_MISMATCH";
 	
 	public static final String ERROR_HIPAA_FIELD_CONTENT = "ERROR_HIPAA_FIELD_CONTENT";
+	
+	public static final String ERROR_HIPAA_UNIQUE = "ERROR_HIPAA_UNIQUE";
 
 	/*** TA1 ERROR CODES ***/
 	public static final String SUCCESS_CODE = "SUCCESS_CODE";
@@ -127,6 +129,10 @@ public class HIPAAErrorCodes {
 	public static final String EXTRA_DATA_ELEMENT_DELIMETER = "EXTRA_DATA_ELEMENT_DELIMETER";
 	public static final String EXTRA_COMPONENT_DELIMETER = "EXTRA_COMPONENT_DELIMETER";
 
+	public static final String ERROR_INVALID_LX_LINE_COUNTER = "ERROR_INVALID_LX_LINE_COUNTER";
+
+	public static final String ERROR_HIPAA_IMPL_DPND_NOT_USED = "ERROR_HIPAA_IMPL_DPND_NOT_USED";
+
 	
 	/*** Interchange Validation Errors Completed **/
 
@@ -166,6 +172,8 @@ public class HIPAAErrorCodes {
 		errorCodeSnipLevelMap.put(ERROR_HIPAA_DATATYPE_TIME, new ErrorCodeCatagory(ERROR_HIPAA_DATATYPE_TIME,
 		        SEVERITY_ERROR, "2"));
 		errorCodeSnipLevelMap.put(ERROR_HIPAA_FIELD_CONTENT, new ErrorCodeCatagory(ERROR_HIPAA_FIELD_CONTENT,
+		        SEVERITY_ERROR, "2"));
+		errorCodeSnipLevelMap.put(ERROR_HIPAA_UNIQUE, new ErrorCodeCatagory(ERROR_HIPAA_UNIQUE,
 		        SEVERITY_ERROR, "2"));
 
 		
@@ -289,6 +297,8 @@ public class HIPAAErrorCodes {
 		errorCodeSnipLevelMap.put(ERROR_INTERCHANGE_INVALID_HIN, new ErrorCodeCatagory(ERROR_INTERCHANGE_INVALID_HIN, SEVERITY_ERROR, "2"));
 		errorCodeSnipLevelMap.put(ERROR_INTERCHANGE_INVALID_FTI, new ErrorCodeCatagory(ERROR_INTERCHANGE_INVALID_FTI, SEVERITY_ERROR, "2"));
 		errorCodeSnipLevelMap.put(ERROR_INTERCHANGE_INVALID_NAIC, new ErrorCodeCatagory(ERROR_INTERCHANGE_INVALID_DUNS, SEVERITY_ERROR, "5"));
+		errorCodeSnipLevelMap.put(ERROR_INVALID_LX_LINE_COUNTER, new ErrorCodeCatagory(ERROR_INVALID_LX_LINE_COUNTER, SEVERITY_ERROR, "2"));
+		errorCodeSnipLevelMap.put(ERROR_HIPAA_IMPL_DPND_NOT_USED, new ErrorCodeCatagory(ERROR_HIPAA_IMPL_DPND_NOT_USED, SEVERITY_ERROR, "2"));
 
 	}
 

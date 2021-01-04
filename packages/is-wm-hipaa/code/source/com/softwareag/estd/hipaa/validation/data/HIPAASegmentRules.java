@@ -11,6 +11,11 @@ import com.softwareag.estd.hipaa.exception.HipaaException;
 public class HIPAASegmentRules implements HIPAAInfo {
 	
 	private List<HIPAARuleInfo> rules = new ArrayList<HIPAARuleInfo>();
+	private List<FieldInfo> fieldInfoRules = new ArrayList<FieldInfo>();
+
+	public List<FieldInfo> getFieldInfoRules() {
+		return fieldInfoRules;
+	}
 
 	public List<HIPAARuleInfo> getRules() {
 		return rules;
@@ -26,12 +31,17 @@ public class HIPAASegmentRules implements HIPAAInfo {
 		NodeList ruleNodes = node.getChildNodes();
 		for (int i = 0; i < ruleNodes.getLength(); i++) {
 			Node ruleNode = ruleNodes.item(i);
-			if(!"RuleInfo".equals(ruleNode.getNodeName())) {
-				continue;
+			String ruleNodeName = ruleNode.getNodeName();
+			if("RuleInfo".equals(ruleNodeName) ) {
+				HIPAARuleInfo ruleInfo = new HIPAARuleInfo();
+				ruleInfo.populateInfoFromXMLNode(ruleNode);
+				rules.add(ruleInfo);
 			}
-			HIPAARuleInfo ruleInfo = new HIPAARuleInfo();
-			ruleInfo.populateInfoFromXMLNode(ruleNode);
-			rules.add(ruleInfo);
+			if ("FieldInfo".equals(ruleNodeName)) {
+				FieldInfo fieldInfo = new FieldInfo();
+				fieldInfo.populateInfoFromXMLNode(ruleNode);
+				fieldInfoRules.add(fieldInfo);
+			}
 		}
 		
 	}

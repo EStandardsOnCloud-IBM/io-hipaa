@@ -83,10 +83,14 @@ public class HIPAASNIPLevel3ClaimPaymentValidator implements HIPAASNIPLevel3Vali
 						Object[] values = new String[20];
 						Arrays.fill(values, "0");
 						System.arraycopy(valueArray, 0, values, 0, valueArray.length);
-						cas2320Val =  cas2320Val + Double.parseDouble((String) values[3])
+						try {
+							cas2320Val =  cas2320Val + Double.parseDouble((String) values[3])
 								+ Double.parseDouble((String) values[6]) + Double.parseDouble((String) values[9])
 								+ Double.parseDouble((String) values[12]) + Double.parseDouble((String) values[15])
 								+ Double.parseDouble((String) values[18]);
+						} catch (Exception exc) {
+							LoggerFactory.getValidationLogger().logDebug(exc.getMessage());
+						}
 					}
 				}
 				

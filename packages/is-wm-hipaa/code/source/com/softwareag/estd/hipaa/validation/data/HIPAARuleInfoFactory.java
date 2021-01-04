@@ -116,6 +116,13 @@ public class HIPAARuleInfoFactory {
 				implElementFormatInfo.populateInfoFromXMLNode(child);
 				validationInfo.setHipaaImplElementFormatInfo(implElementFormatInfo);
 			}
+			
+			// WMH-541: Issue 8 Add LX line counter information.
+			if ("LXCounterFormatInfo".equals(childName)) {
+				LXCounterFormatInfo lxCounterFormatInfo = new LXCounterFormatInfo();
+				lxCounterFormatInfo.populateInfoFromXMLNode(child);
+				validationInfo.setLXCounterFormatInfo(lxCounterFormatInfo);
+			}
 		}
 	}
  }

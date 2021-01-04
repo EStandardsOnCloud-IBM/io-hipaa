@@ -1043,16 +1043,16 @@ public class TestHipaaITrac_351To450 extends HIPAABaseTest {
 	}
 	
 	
-/*	public void testWMH445() throws Exception {
-		IData validateOutput = IDataFactory.create();
-		System.out.println(new Date() + " -: validation started");
-		long start = System.currentTimeMillis();
-		//HipaaService.getInstance().validate(getMessage(itracWMH445),null,validateOutput);
-		long end = System.currentTimeMillis();
-		double diff = (end-start)/ (1000*60);
-		System.out.println(new Date() + " -: validation completed diff : " + diff);
-		assertEquals("Verifying validation service processing time, time taken : " + diff + " expected " + 2.5D , true, diff < 2.5D);
-		
-	}*/
+/*		public void testWMH445() throws Exception {
+			IData validateOutput = IDataFactory.create();
+			System.out.println(new Date() + " -: validation started");
+			long start = System.currentTimeMillis();
+			HipaaService.getInstance().validate(getMessage(itracWMH445),null,validateOutput);
+			long end = System.currentTimeMillis();
+			double diff = (end-start)/ (1000*60);
+			System.out.println(new Date() + " -: validation completed diff : " + diff);
+			assertEquals("Verifying validation service processing time, time taken : " + diff + " expected " + 2.5D , true, diff < 2.5D);
+			
+		}*/
 	
 }

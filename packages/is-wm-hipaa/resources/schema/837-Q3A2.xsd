@@ -552,6 +552,9 @@
 	<xs:element name="ST_TransactionSetHeader">
 		<xs:annotation>
 			<xs:documentation>Transaction Set Header</xs:documentation>
+			<xs:appinfo>
+				<LXCounterFormatInfo CounterFormat="Incremental" CounterResetSegment="CLM"/>
+			</xs:appinfo>
 		</xs:annotation>
 		<xs:complexType>
 			<xs:sequence>
@@ -756,7 +759,15 @@
 					<RuleInfo SNIPLevel="1" Category="Paired" Syntax="P0809">
 						<P0809 Field_08="NM108__IdentificationCodeQualifier"
 							Field_09="NM109__SubmitterIdentifier" />
-					</RuleInfo>				
+					</RuleInfo>	
+					<RuleInfo SNIPLevel="2" Category="SituationalRequired"
+						Syntax="S0204">
+						<S0204 Field_02="NM102__EntityTypeQualifier" Field_04="NM104__SubmitterFirstName" />
+						<condition>
+							<if Field_02="1"/>
+							<then Field_04="Required" />
+						</condition>
+					</RuleInfo>					
 					<RuleInfo SNIPLevel="2" Category="SituationalRequired"
 						Syntax="S0204">
 						<S0204 Field_02="NM102__EntityTypeQualifier" Field_04="NM104__SubmitterFirstName" />
@@ -5771,6 +5782,18 @@
 	<xs:element name="NM1_PatientName_2010CA">
 		<xs:annotation>
 			<xs:documentation>Patient Name</xs:documentation>
+			<xs:appinfo>
+				<SegmentRules>
+					<RuleInfo SNIPLevel="2" Category="SituationalRequired"
+						Syntax="S0204">
+						<S0204 Field_02="NM102__EntityTypeQualifier" Field_04="NM104__PatientFirstName" />
+						<condition>
+							<if Field_02="1"/>
+							<then Field_04="Required" />
+						</condition>
+					</RuleInfo>
+				</SegmentRules>
+			</xs:appinfo>
 		</xs:annotation>
 		<xs:complexType>
 			<xs:sequence>
@@ -9175,6 +9198,11 @@
 	<xs:element name="HI_PrincipalDiagnosis_2300">
 		<xs:annotation>
 			<xs:documentation>Principal Diagnosis</xs:documentation>
+			<xs:appinfo>
+				<SegmentRules>
+					<FieldInfo Category="SerialOccurence"/>
+				</SegmentRules>
+			</xs:appinfo>
 		</xs:annotation>
 		<xs:complexType>
 			<xs:sequence>
@@ -9470,6 +9498,11 @@
 	<xs:element name="HI_AdmittingDiagnosis_2300">
 		<xs:annotation>
 			<xs:documentation>Admitting Diagnosis</xs:documentation>
+			<xs:appinfo>
+				<SegmentRules>
+					<FieldInfo Category="SerialOccurence"/>
+				</SegmentRules>
+			</xs:appinfo>
 		</xs:annotation>
 		<xs:complexType>
 			<xs:sequence>
@@ -9745,6 +9778,11 @@
 	<xs:element name="HI_PatientsReasonForVisit_2300">
 		<xs:annotation>
 			<xs:documentation>Patient's Reason For Visit</xs:documentation>
+			<xs:appinfo>
+				<SegmentRules>
+					<FieldInfo Category="SerialOccurence"/>
+				</SegmentRules>
+			</xs:appinfo>
 		</xs:annotation>
 		<xs:complexType>
 			<xs:sequence>
@@ -10312,6 +10350,11 @@
 	<xs:element name="HI_ExternalCauseOfInjury_2300">
 		<xs:annotation>
 			<xs:documentation>External Cause of Injury</xs:documentation>
+			<xs:appinfo>
+				<SegmentRules>
+					<FieldInfo Category="SerialOccurence" FieldPos="1" Value="ABN" MinOccur="3" MaxOccur="3"/>
+				</SegmentRules>
+			</xs:appinfo>
 		</xs:annotation>
 		<xs:complexType>
 			<xs:sequence>
@@ -12433,6 +12476,11 @@
 	<xs:element name="HI_DiagnosisRelatedGroupDRGInformation_2300">
 		<xs:annotation>
 			<xs:documentation>Diagnosis Related Group (DRG) Information</xs:documentation>
+			<xs:appinfo>
+				<SegmentRules>
+					<FieldInfo Category="SerialOccurence"/>
+				</SegmentRules>
+			</xs:appinfo>
 		</xs:annotation>
 		<xs:complexType>
 			<xs:sequence>
@@ -12702,6 +12750,11 @@
 	<xs:element name="HI_OtherDiagnosisInformation_2300">
 		<xs:annotation>
 			<xs:documentation>Other Diagnosis Information</xs:documentation>
+			<xs:appinfo>
+				<SegmentRules>
+					<FieldInfo Category="SerialOccurence"/>
+				</SegmentRules>
+			</xs:appinfo>
 		</xs:annotation>
 		<xs:complexType>
 			<xs:sequence>
@@ -14823,6 +14876,11 @@
 	<xs:element name="HI_PrincipalProcedureInformation_2300">
 		<xs:annotation>
 			<xs:documentation>Principal Procedure Information</xs:documentation>
+			<xs:appinfo>
+				<SegmentRules>
+					<FieldInfo Category="SerialOccurence"/>
+				</SegmentRules>
+			</xs:appinfo>
 		</xs:annotation>
 		<xs:complexType>
 			<xs:sequence>
@@ -15110,6 +15168,11 @@
 	<xs:element name="HI_OtherProcedureInformation_2300">
 		<xs:annotation>
 			<xs:documentation>Other Procedure Information</xs:documentation>
+			<xs:appinfo>
+				<SegmentRules>
+					<FieldInfo Category="SerialOccurence"/>
+				</SegmentRules>
+			</xs:appinfo>
 		</xs:annotation>
 		<xs:complexType>
 			<xs:sequence>
@@ -17135,6 +17198,11 @@
 	<xs:element name="HI_OccurrenceSpanInformation_2300">
 		<xs:annotation>
 			<xs:documentation>Occurrence Span Information</xs:documentation>
+			<xs:appinfo>
+				<SegmentRules>
+					<FieldInfo Category="SerialOccurence"/>
+				</SegmentRules>
+			</xs:appinfo>
 		</xs:annotation>
 		<xs:complexType>
 			<xs:sequence>
@@ -19090,6 +19158,11 @@
 			<xs:documentation>Occurrence Information</xs:documentation>
 			<xs:appinfo>
 				<SegmentRules>
+					<FieldInfo Category="SerialOccurence"/>
+				</SegmentRules>
+			</xs:appinfo>
+			<xs:appinfo>
+				<SegmentRules>
 					<RuleInfo SNIPLevel="5" Category="SegmentCodeSource" Syntax="S01_101_2">
 						<S01_101_2 Field_01_1="HI_OccurrenceInformation_2300%%HI01_01_CodeListQualifierCode" Field_01_2="HI_OccurrenceInformation_2300%%HI01_02_OccurrenceCode"/> 
 						<CodeSourceList>
@@ -21041,6 +21114,11 @@
 	<xs:element name="HI_ValueInformation_2300">
 		<xs:annotation>
 			<xs:documentation>Value Information</xs:documentation>
+			<xs:appinfo>
+				<SegmentRules>
+					<FieldInfo Category="SerialOccurence"/>
+				</SegmentRules>
+			</xs:appinfo>
 		</xs:annotation>
 		<xs:complexType>
 			<xs:sequence>
@@ -22862,6 +22940,11 @@
 	<xs:element name="HI_ConditionInformation_2300">
 		<xs:annotation>
 			<xs:documentation>Condition Information</xs:documentation>
+			<xs:appinfo>
+				<SegmentRules>
+					<FieldInfo Category="SerialOccurence"/>
+				</SegmentRules>
+			</xs:appinfo>
 		</xs:annotation>
 		<xs:complexType>
 			<xs:sequence>
@@ -24671,6 +24754,11 @@
 	<xs:element name="HI_TreatmentCodeInformation_2300">
 		<xs:annotation>
 			<xs:documentation>Treatment Code Information</xs:documentation>
+			<xs:appinfo>
+				<SegmentRules>
+					<FieldInfo Category="SerialOccurence"/>
+				</SegmentRules>
+			</xs:appinfo>
 		</xs:annotation>
 		<xs:complexType>
 			<xs:sequence>
@@ -26921,6 +27009,14 @@
 							<if value="XX" codeSource="537" />
 						</CodeSourceList>
 					</RuleInfo>
+					<RuleInfo SNIPLevel="2" Category="SituationalRequired"
+						Syntax="S0204">
+						<S0204 Field_02="NM102__EntityTypeQualifier" Field_04="NM104__AttendingProviderFirstName" />
+						<condition>
+							<if Field_02="1"/>
+							<then Field_04="Required" />
+						</condition>
+					</RuleInfo>
 				</SegmentRules>
 			</xs:appinfo>
 		</xs:annotation>
@@ -27357,6 +27453,14 @@
 							<if value="XX" codeSource="537" />
 						</CodeSourceList>
 					</RuleInfo>
+					<RuleInfo SNIPLevel="2" Category="SituationalRequired"
+						Syntax="S0204">
+						<S0204 Field_02="NM102__EntityTypeQualifier" Field_04="NM104__OperatingPhysicianFirstName" />
+						<condition>
+							<if Field_02="1"/>
+							<then Field_04="Required" />
+						</condition>
+					</RuleInfo>
 				</SegmentRules>
 			</xs:appinfo>
 		</xs:annotation>
@@ -27672,6 +27776,14 @@
 							<if value="XX" codeSource="537" />
 						</CodeSourceList>
 					</RuleInfo>
+					<RuleInfo SNIPLevel="2" Category="SituationalRequired"
+						Syntax="S0204">
+						<S0204 Field_02="NM102__EntityTypeQualifier" Field_04="NM104__OtherOperatingPhysicianFirstName" />
+						<condition>
+							<if Field_02="1"/>
+							<then Field_04="Required" />
+						</condition>
+					</RuleInfo>
 				</SegmentRules>
 			</xs:appinfo>
 			</xs:annotation>
@@ -27986,6 +28098,14 @@
 						<CodeSourceList>
 							<if value="XX" codeSource="537" />
 						</CodeSourceList>
+					</RuleInfo>
+					<RuleInfo SNIPLevel="2" Category="SituationalRequired"
+						Syntax="S0204">
+						<S0204 Field_02="NM102__EntityTypeQualifier" Field_04="NM104__RenderingProviderFirstName" />
+						<condition>
+							<if Field_02="1"/>
+							<then Field_04="Required" />
+						</condition>
 					</RuleInfo>
 				</SegmentRules>
 			</xs:appinfo>
@@ -28785,6 +28905,14 @@
 							<if value="XX" codeSource="537" />
 						</CodeSourceList>
 					</RuleInfo>
+					<RuleInfo SNIPLevel="2" Category="SituationalRequired"
+						Syntax="S0204">
+						<S0204 Field_02="NM102__EntityTypeQualifier" Field_04="NM104__ReferringProviderFirstName" />
+						<condition>
+							<if Field_02="1"/>
+							<then Field_04="Required" />
+						</condition>
+					</RuleInfo>
 				</SegmentRules>
 			</xs:appinfo>
 		</xs:annotation>
@@ -29484,6 +29612,11 @@
 					<RuleInfo SNIPLevel="1" Category="Conditional" Syntax="C1917">
 						<C1917 Field_19="CAS19__AdjustmentQuantity" 
 						Field_17="CAS17__AdjustmentReasonCode" />
+					</RuleInfo>
+					<RuleInfo SNIPLevel="2" Category="UniqueValue" Syntax="U020508111417">
+						<U020508111417 Field_02="CAS02__AdjustmentReasonCode" Field_05="CAS05__AdjustmentReasonCode"
+						       Field_08="CAS08__AdjustmentReasonCode" Field_11="CAS11__AdjustmentReasonCode"
+							   Field_14="CAS14__AdjustmentReasonCode" Field_17="CAS17__AdjustmentReasonCode"/>						
 					</RuleInfo>
 				</SegmentRules>
 			</xs:appinfo>
@@ -30602,6 +30735,14 @@
 					<RuleInfo SNIPLevel="1" Category="Paired" Syntax="P0809">
 						<P0809 Field_08="NM108__IdentificationCodeQualifier"
 							Field_09="NM109__OtherInsuredIdentifier" />
+					</RuleInfo>
+					<RuleInfo SNIPLevel="2" Category="SituationalRequired"
+						Syntax="S0204">
+						<S0204 Field_02="NM102__EntityTypeQualifier" Field_04="NM104__OtherInsuredFirstName" />
+						<condition>
+							<if Field_02="1"/>
+							<then Field_04="Required" />
+						</condition>
 					</RuleInfo>
 					<RuleInfo SNIPLevel="2" Category="SituationalRequired"
 						Syntax="S0204">
@@ -33943,7 +34084,11 @@
 							<if value="IV" codeSource="513" />
 							<if value="WK" codeSource="843" />
 						</CodeSourceList>
-					</RuleInfo>					
+					</RuleInfo>
+					<RuleInfo SNIPLevel="2" Category="UniqueValue" Syntax="U02_302_402_502_6">
+						<U02_302_402_502_6 Field_02_3="SV202_CompositeMedicalProcedureIdentifier_2400%%SV202_03_ProcedureModifier" Field_02_4="SV202_CompositeMedicalProcedureIdentifier_2400%%SV202_04_ProcedureModifier"
+							Field_02_5="SV202_CompositeMedicalProcedureIdentifier_2400%%SV202_05_ProcedureModifier" Field_02_6="SV202_CompositeMedicalProcedureIdentifier_2400%%SV202_06_ProcedureModifier"/>						
+					</RuleInfo>
 				</SegmentRules>
 			</xs:appinfo>
 		</xs:annotation>
@@ -36605,6 +36750,14 @@
 							<if value="XX" codeSource="537" />
 						</CodeSourceList>
 					</RuleInfo>
+					<RuleInfo SNIPLevel="2" Category="SituationalRequired"
+						Syntax="S0204">
+						<S0204 Field_02="NM102__EntityTypeQualifier" Field_04="NM104__OperatingPhysicianFirstName" />
+						<condition>
+							<if Field_02="1"/>
+							<then Field_04="Required" />
+						</condition>
+					</RuleInfo>
 				</SegmentRules>
 			</xs:appinfo>
 		</xs:annotation>
@@ -37009,6 +37162,14 @@
 						<CodeSourceList>
 							<if value="XX" codeSource="537" />
 						</CodeSourceList>
+					</RuleInfo>
+					<RuleInfo SNIPLevel="2" Category="SituationalRequired"
+						Syntax="S0204">
+						<S0204 Field_02="NM102__EntityTypeQualifier" Field_04="NM104__OtherOperatingPhysicianFirstName" />
+						<condition>
+							<if Field_02="1"/>
+							<then Field_04="Required" />
+						</condition>
 					</RuleInfo>
 				</SegmentRules>
 			</xs:appinfo>
@@ -37415,6 +37576,14 @@
 							<if value="XX" codeSource="537" />
 						</CodeSourceList>
 					</RuleInfo>
+					<RuleInfo SNIPLevel="2" Category="SituationalRequired"
+						Syntax="S0204">
+						<S0204 Field_02="NM102__EntityTypeQualifier" Field_04="NM104__RenderingProviderFirstName" />
+						<condition>
+							<if Field_02="1"/>
+							<then Field_04="Required" />
+						</condition>
+					</RuleInfo>
 				</SegmentRules>
 			</xs:appinfo>
 		</xs:annotation>
@@ -37819,6 +37988,14 @@
 						<CodeSourceList>
 							<if value="XX" codeSource="537" />
 						</CodeSourceList>
+					</RuleInfo>
+					<RuleInfo SNIPLevel="2" Category="SituationalRequired"
+						Syntax="S0204">
+						<S0204 Field_02="NM102__EntityTypeQualifier" Field_04="NM104__ReferringProviderFirstName" />
+						<condition>
+							<if Field_02="1"/>
+							<then Field_04="Required" />
+						</condition>
 					</RuleInfo>
 				</SegmentRules>
 			</xs:appinfo>
@@ -38494,6 +38671,11 @@
 					<RuleInfo SNIPLevel="1" Category="Conditional" Syntax="C1917">
 						<C1917 Field_19="CAS19__AdjustmentQuantity" 
 						Field_17="CAS17__AdjustmentReasonCode" />
+					</RuleInfo>
+					<RuleInfo SNIPLevel="2" Category="UniqueValue" Syntax="U020508111417">
+						<U020508111417 Field_02="CAS02__AdjustmentReasonCode" Field_05="CAS05__AdjustmentReasonCode"
+						       Field_08="CAS08__AdjustmentReasonCode" Field_11="CAS11__AdjustmentReasonCode"
+							   Field_14="CAS14__AdjustmentReasonCode" Field_17="CAS17__AdjustmentReasonCode"/>						
 					</RuleInfo>
 				</SegmentRules>
 			</xs:appinfo>

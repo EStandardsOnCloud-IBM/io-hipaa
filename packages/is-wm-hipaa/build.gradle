@@ -1,6 +1,4 @@
 apply from: "$project.rootDir/settings/groovy.gradle"
-
-
 label = "$project.rootProject.name $project.name IS package"
 description = project.label
 sourceSets.main.java.srcDirs = ['code/source'] 
@@ -29,28 +27,28 @@ pkg {
 }
 
 dependencies {
-	providedCompile(group: 'com.softwareag.mom.is', name: 'is-client', version: "$is.version", transitive: false)        
-	providedCompile(group: 'com.softwareag.mom.is', name: 'is-server', version: "$is.version", transitive: false)
+
+	providedCompile files('../../build/depend_9_8/wm-scg-core.jar')
+	providedCompile files('../../build/depend_9_8/wm-isclient.jar')
+	providedCompile files('../../build/depend_9_8/wm-isserver.jar')
+	providedCompile files('../../build/depend_9_8/slf4j-api.jar')
 	providedCompile(group: 'com.softwareag.b2b.tn', name: 'tn-core', version: "${dependentsVersion}", transitive: false)
 	providedCompile(group: 'com.softwareag.g11n', name: 'g11n-utils', version: "$is.version", transitive: false)
 	providedCompile(group: 'javax.mail', name: 'mail', version: 'latest.release', transitive: false)
 	providedCompile(group: 'net.sf.ehcache', name: 'ehcache-core', version: 'latest.release')
-	providedCompile files('../../build/depend_9_8/wm-scg-core.jar')
-}
-
-task jarHipaa(type: Jar) {
-    from sourceSets.main.output
-	archiveName = 'WmHipaa.jar'
 }
 
 configurations {
-    runtime
+    hipaaJar
 }
 
+task jarHipaa(type: Jar) {
+    from sourceSets.main.java.outputDir
+	archiveName = 'WmHipaa.jar'
+}
 
 artifacts {
-    runtime jarHipaa
-    archives jarHipaa
+    hipaaJar jarHipaa
 }
 
 pkg {

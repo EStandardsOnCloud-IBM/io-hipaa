@@ -300,6 +300,9 @@ For the purpose of the 834 transaction set, a third party administrator (TPA) ca
 	<xs:element name="ST_TransactionSetHeader">
 		<xs:annotation>
 			<xs:documentation>Transaction Set Header</xs:documentation>
+			<xs:appinfo>
+				<LXCounterFormatInfo CounterFormat="Incremental" CounterResetSegment="HD"/>
+			</xs:appinfo>
 		</xs:annotation>
 		<xs:complexType>
 			<xs:sequence>

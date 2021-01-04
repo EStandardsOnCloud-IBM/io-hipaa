@@ -331,10 +331,10 @@ public class TestHipaaITrac_300To350 extends HIPAABaseTest {
 	
 	public void testItracWMH307() throws Exception {
 		HIPAAMessageValidationInfo validationInfo = validateMessageAndGetValidationInfo(itracWMH307);
-		assertEquals(1, validationInfo.getTotalNumberOfErrors());
+		assertEquals(0, validationInfo.getTotalNumberOfErrors());
 	
 		validationInfo = validateMessageAndGetValidationInfo(itracWMH307_1);
-		assertEquals(581, validationInfo.getTotalNumberOfErrors());
+		assertEquals(583, validationInfo.getTotalNumberOfErrors());
 	}
 	
 	public void testItracWMH307_2() throws Exception {
@@ -435,7 +435,8 @@ public class TestHipaaITrac_300To350 extends HIPAABaseTest {
 		
 	public void testitracWMH318() throws Exception {
 		HIPAAMessageValidationInfo validationInfo = validateMessageAndGetValidationInfo(itracWMH318);
-		assertEquals(2, validationInfo.getTotalNumberOfErrors());
+		// Updated for the changes done as part of issue WMH-542 issue 7
+		assertEquals(3, validationInfo.getTotalNumberOfErrors());
 		HIPAAInterchangeValidationInfo interchangeValidationInfo = validationInfo.getInterchangeInfoList().iterator()
 				.next();
 		HIPAAGroupValidationInfo groupValidationInfo = interchangeValidationInfo.getGroupInfoList().iterator().next();
@@ -443,7 +444,8 @@ public class TestHipaaITrac_300To350 extends HIPAABaseTest {
 				.iterator().next();
 		
 		Iterator<HIPAASegmentValidationInfo> itr = transactionValidationInfo.getSegmentInfoList().iterator();
-		//itr.next();
+		// Updated for the changes done as part of issue WMH-542 issue 7
+		itr.next();
 		HIPAASegmentValidationInfo segmentValidationInfo = itr.next();
 		Set<HipaaError> errors = segmentValidationInfo.getErrors();
 		assertEquals(0, errors.size());
@@ -513,7 +515,8 @@ public class TestHipaaITrac_300To350 extends HIPAABaseTest {
 
 	public void testitracWMH305() throws Exception {
 		HIPAAMessageValidationInfo validationInfo = validateMessageAndGetValidationInfo(itracWMH305);
-		assertEquals(0, validationInfo.getTotalNumberOfErrors());
+		// Updated for the changes done as part of issue WMH-542 issue 7
+		assertEquals(1, validationInfo.getTotalNumberOfErrors());
 		HIPAAInterchangeValidationInfo interchangeValidationInfo = validationInfo.getInterchangeInfoList().iterator()
 				.next();
 		HIPAAGroupValidationInfo groupValidationInfo = interchangeValidationInfo.getGroupInfoList().iterator().next();
@@ -525,7 +528,8 @@ public class TestHipaaITrac_300To350 extends HIPAABaseTest {
 
 	public void testitracWMH305_1() throws Exception {
 		HIPAAMessageValidationInfo validationInfo = validateMessageAndGetValidationInfo(itracWMH305_1);
-		assertEquals(1, validationInfo.getTotalNumberOfErrors());
+		// Updated for the changes done as part of issue WMH-542 issue 7
+		assertEquals(2, validationInfo.getTotalNumberOfErrors());
 		HIPAAInterchangeValidationInfo interchangeValidationInfo = validationInfo.getInterchangeInfoList().iterator()
 				.next();
 		HIPAAGroupValidationInfo groupValidationInfo = interchangeValidationInfo.getGroupInfoList().iterator().next();
@@ -546,7 +550,8 @@ public class TestHipaaITrac_300To350 extends HIPAABaseTest {
 
 	public void testitracWMH306() throws Exception {
 		HIPAAMessageValidationInfo validationInfo = validateMessageAndGetValidationInfo(itracWMH306);
-		assertEquals(1, validationInfo.getTotalNumberOfErrors());
+		// Updated for the changes done as part of issue WMH-542 issue 7
+		assertEquals(2, validationInfo.getTotalNumberOfErrors());
 		HIPAAInterchangeValidationInfo interchangeValidationInfo = validationInfo.getInterchangeInfoList().iterator()
 				.next();
 		HIPAAGroupValidationInfo groupValidationInfo = interchangeValidationInfo.getGroupInfoList().iterator().next();
@@ -570,7 +575,8 @@ public class TestHipaaITrac_300To350 extends HIPAABaseTest {
 		HipaaService.getInstance().validate(getMessage(itracWMH309), null, validateOutput);
 		String[] message_999 = (String[]) ValuesEmulator.get(validateOutput, "999");
 		String faSegments = message_999[0].substring(message_999[0].indexOf("ST*"), message_999[0].indexOf("GE*"));
-		String expected999 = "ST*999*0001*005010X231A1~AK1*HC*20213*005010X224A2~AK2*837*0002*005010X224A2~IK5*A~AK9*A*1*1*1~SE*6*0001~";
+		// Updated for the changes done as part of issue WMH-542 issue 7
+		String expected999 = "ST*999*0001*005010X231A1~AK1*HC*20213*005010X224A2~AK2*837*0002*005010X224A2~IK3*NM1*17*2010*8~IK4*4*1036*I9~CTX*SITUATIONAL TRIGGER*NM1*17*2010*2*1065~IK5*R*I5~AK9*R*1*1*0~SE*9*0001~";
 		assertEquals(expected999, faSegments);
 	}
 
