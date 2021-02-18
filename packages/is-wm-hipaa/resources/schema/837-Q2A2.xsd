@@ -2326,6 +2326,7 @@
 						<xs:appinfo>
 							<x12:STD_Info Name="Postal Code" Number="116" DataType="ID"/>
 							<RuleInfo SNIPLevel="5" CodeSource="51, 932"/>
+							<ElementFormatInfo Format="ZIPCODE"/>
 						</xs:appinfo>
 					</xs:annotation>
 					<xs:simpleType>
@@ -3163,6 +3164,7 @@
 						<xs:appinfo>
 							<x12:STD_Info Name="Postal Code" Number="116" DataType="ID"/>
 							<RuleInfo SNIPLevel="5" CodeSource="51,932"/>
+							<ElementFormatInfo Format="ZIPCODE"/>
 						</xs:appinfo>
 					</xs:annotation>
 					<xs:simpleType>
@@ -3577,7 +3579,8 @@
 						<xs:documentation>Postal zone or ZIP code of the Pay-To Plan.</xs:documentation>
 						<xs:appinfo>
 							<x12:STD_Info Name="Postal Code" Number="116" DataType="ID"/>
-							<RuleInfo SNIPLevel="5" CodeSource="51,932"/>	
+							<RuleInfo SNIPLevel="5" CodeSource="51,932"/>
+							<ElementFormatInfo Format="ZIPCODE"/>
 						</xs:appinfo>
 					</xs:annotation>
 					<xs:simpleType>
@@ -4653,6 +4656,7 @@
 						<xs:appinfo>
 							<x12:STD_Info Name="Postal Code" Number="116" DataType="ID"/>
 							<RuleInfo SNIPLevel="5" CodeSource="51,932"/>
+							<ElementFormatInfo Format="ZIPCODE"/>
 						</xs:appinfo>
 					</xs:annotation>
 					<xs:simpleType>
@@ -5416,7 +5420,8 @@
 						<xs:documentation>The ZIP Code of the Payer's claim mailing address for this particular payer organization identification and claim office.</xs:documentation>
 						<xs:appinfo>
 							<x12:STD_Info Name="Postal Code" Number="116" DataType="ID"/>
-							<RuleInfo SNIPLevel="5" CodeSource="51,932"/>	
+							<RuleInfo SNIPLevel="5" CodeSource="51,932"/>
+							<ElementFormatInfo Format="ZIPCODE"/>
 						</xs:appinfo>
 					</xs:annotation>
 					<xs:simpleType>
@@ -6240,6 +6245,7 @@
 						<xs:appinfo>
 							<x12:STD_Info Name="Postal Code" Number="116" DataType="ID"/>
 							<RuleInfo SNIPLevel="5" CodeSource="51,932"/>
+							<ElementFormatInfo Format="ZIPCODE"/>
 						</xs:appinfo>
 					</xs:annotation>
 					<xs:simpleType>
@@ -11150,6 +11156,7 @@
 						<xs:appinfo>
 							<x12:STD_Info Name="Postal Code" Number="116" DataType="ID"/>
 							<RuleInfo SNIPLevel="5" CodeSource="51,932"/>
+							<ElementFormatInfo Format="ZIPCODE"/>
 						</xs:appinfo>
 					</xs:annotation>
 					<xs:simpleType>
@@ -13641,6 +13648,7 @@
 						<xs:appinfo>
 							<x12:STD_Info Name="Postal Code" Number="116" DataType="ID"/>
 							<RuleInfo SNIPLevel="5" CodeSource="51,932"/>
+							<ElementFormatInfo Format="ZIPCODE"/>
 						</xs:appinfo>
 					</xs:annotation>
 					<xs:simpleType>
@@ -14137,6 +14145,7 @@
 						<xs:appinfo>
 							<x12:STD_Info Name="Postal Code" Number="116" DataType="ID"/>
 							<RuleInfo SNIPLevel="5" CodeSource="51,932"/>
+							<ElementFormatInfo Format="ZIPCODE"/>
 						</xs:appinfo>
 					</xs:annotation>
 					<xs:simpleType>
@@ -20625,6 +20634,7 @@
 						<xs:appinfo>
 							<x12:STD_Info Name="Postal Code" Number="116" DataType="ID"/>
 							<RuleInfo SNIPLevel="5" CodeSource="51,932"/>
+							<ElementFormatInfo Format="ZIPCODE"/>
 						</xs:appinfo>
 					</xs:annotation>
 					<xs:simpleType>

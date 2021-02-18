@@ -9,6 +9,7 @@ import com.softwareag.estd.hipaa.validation.data.HIPAAXSDValidationInfo;
 import com.softwareag.estd.hipaa.validation.error.HipaaError;
 import com.softwareag.estd.hipaa.validation.info.HIPAASegmentValidationInfo;
 import com.softwareag.estd.hipaa.validation.info.HIPAAValidationUtils;
+import com.softwareag.estd.hipaa.validation.tpa.TPATransactionInfo;
 import com.softwareag.estd.hipaa.validation.validators.RuleValidator;
 import com.wm.data.IData;
 
@@ -17,6 +18,7 @@ public abstract class HIPAASegmentValidator implements RuleValidator{
 	
 	private HipaaMessageDelimiters hipaaMsgDelimiters;
 	private HIPAASegmentValidationInfo hipaaSegmentValidationInfo;
+	private TPATransactionInfo tpaTransaction;
 	
 	public abstract HipaaError validate(IData data, HIPAARuleInfo ruleInfo, HIPAAXSDValidationInfo hipaaValidationInfo);
 	
@@ -48,5 +50,13 @@ public abstract class HIPAASegmentValidator implements RuleValidator{
 	
 	public HIPAASegmentValidationInfo getHIPAASegmentValidationInfo() {
 		return hipaaSegmentValidationInfo;
+	}
+
+	public TPATransactionInfo getTpaTransaction() {
+		return tpaTransaction;
+	}
+
+	public void setTpaTransaction(TPATransactionInfo tpaTransaction) {
+		this.tpaTransaction = tpaTransaction;
 	}
 }

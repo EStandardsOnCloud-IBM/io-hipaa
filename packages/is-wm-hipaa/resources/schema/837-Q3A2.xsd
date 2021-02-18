@@ -2331,6 +2331,7 @@
 						<xs:appinfo>
 							<x12:STD_Info Name="Postal Code" Number="116" DataType="ID"/>
 							<RuleInfo SNIPLevel="5" CodeSource="51,932"/>
+							<ElementFormatInfo Format="ZIPCODE"/>
 						</xs:appinfo>
 					</xs:annotation>
 					<xs:simpleType>
@@ -3075,6 +3076,7 @@
 						<xs:appinfo>
 							<x12:STD_Info Name="Postal Code" Number="116" DataType="ID"/>
 							<RuleInfo SNIPLevel="5" CodeSource="51,932"/>
+							<ElementFormatInfo Format="ZIPCODE"/>
 						</xs:appinfo>
 					</xs:annotation>
 					<xs:simpleType>
@@ -3490,6 +3492,7 @@
 						<xs:appinfo>
 							<x12:STD_Info Name="Postal Code" Number="116" DataType="ID"/>
 							<RuleInfo SNIPLevel="5" CodeSource="51,932"/>
+							<ElementFormatInfo Format="ZIPCODE"/>
 						</xs:appinfo>
 					</xs:annotation>
 					<xs:simpleType>
@@ -4511,6 +4514,7 @@
 						<xs:appinfo>
 							<x12:STD_Info Name="Postal Code" Number="116" DataType="ID"/>
 							<RuleInfo SNIPLevel="5" CodeSource="51,932"/>
+							<ElementFormatInfo Format="ZIPCODE"/>
 						</xs:appinfo>
 					</xs:annotation>
 					<xs:simpleType>
@@ -5274,6 +5278,7 @@
 						<xs:appinfo>
 							<x12:STD_Info Name="Postal Code" Number="116" DataType="ID"/>
 							<RuleInfo SNIPLevel="5" CodeSource="51,932"/>
+							<ElementFormatInfo Format="ZIPCODE"/>
 						</xs:appinfo>
 					</xs:annotation>
 					<xs:simpleType>
@@ -6096,6 +6101,7 @@
 						<xs:appinfo>
 							<x12:STD_Info Name="Postal Code" Number="116" DataType="ID"/>
 							<RuleInfo SNIPLevel="5" CodeSource="51,932"/>
+							<ElementFormatInfo Format="ZIPCODE"/>
 						</xs:appinfo>
 					</xs:annotation>
 					<xs:simpleType>
@@ -28731,6 +28737,7 @@
 						<xs:appinfo>
 							<x12:STD_Info Name="Postal Code" Number="116" DataType="ID"/>
 							<RuleInfo SNIPLevel="5" CodeSource="51,932"/>
+							<ElementFormatInfo Format="ZIPCODE"/>
 						</xs:appinfo>
 					</xs:annotation>
 					<xs:simpleType>
@@ -31093,6 +31100,7 @@
 						<xs:appinfo>
 							<x12:STD_Info Name="Postal Code" Number="116" DataType="ID"/>
 							<RuleInfo SNIPLevel="5" CodeSource="51,932"/>
+							<ElementFormatInfo Format="ZIPCODE"/>
 						</xs:appinfo>
 					</xs:annotation>
 					<xs:simpleType>
@@ -31589,6 +31597,7 @@
 						<xs:appinfo>
 							<x12:STD_Info Name="Postal Code" Number="116" DataType="ID"/>
 							<RuleInfo SNIPLevel="5" CodeSource="51,932"/>
+							<ElementFormatInfo Format="ZIPCODE"/>
 						</xs:appinfo>
 					</xs:annotation>
 					<xs:simpleType>

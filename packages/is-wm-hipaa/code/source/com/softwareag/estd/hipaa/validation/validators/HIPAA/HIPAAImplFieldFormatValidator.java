@@ -40,6 +40,7 @@ public class HIPAAImplFieldFormatValidator extends HIPAASegmentValidator impleme
 		{
 			put (HIPAAConstants.VALUE_GREATER_THEN_ONE, HIPAAConstants.GT1_REGEX);
 			put (HIPAAConstants.VALUE_EMAIL_ADDRESS, HIPAAConstants.EMAIL_REGEX);
+			put (HIPAAConstants.ZIPCODE, HIPAAConstants.ZIPCODE_REGEX);
 		}
 	} ;
 
@@ -162,6 +163,8 @@ public class HIPAAImplFieldFormatValidator extends HIPAASegmentValidator impleme
 			String errMsg = LoggerFactory.getValidationLogger().getMessage(9077, validationInfo.getElementName(), data, regex);
 			if (HIPAAConstants.VALUE_GREATER_THEN_ONE.equals(elementFormatInfo.getFormat())) {
 				errMsg = LoggerFactory.getValidationLogger().getMessage(9078, validationInfo.getElementName(), data);
+			} else if (HIPAAConstants.validIDNumberFormat.containsKey(HIPAAConstants.ZIPCODE)) {
+				errMsg = "The data " + data +" is not in valid format. Expected format" + HIPAAConstants.validIDNumberFormat.get(HIPAAConstants.ZIPCODE);
 			}
 			return HIPAAErrorUtils.createError(null, HIPAAErrorCodes.ERROR_HIPAA_FIELD_INVALID_DATA, null, errMsg, data, validationInfo
 	                .getElementName());

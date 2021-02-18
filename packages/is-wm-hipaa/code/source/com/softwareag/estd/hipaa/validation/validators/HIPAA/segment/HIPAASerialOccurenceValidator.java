@@ -76,9 +76,13 @@ public class HIPAASerialOccurenceValidator extends HIPAASegmentValidator {
 
 	private HipaaError updateError(IData data, String errorCode, String errMsg, String fieldData, String pos, HIPAAXSDValidationInfo hipaaValidationInfo) {
 		String segmentData = HipaaValidationProcessor.convertToHipaa(data, segName, getHipaaMessageDelimiters());
-		HipaaError hipaaError = HIPAAErrorUtils.createError(errorCode,
+		/*HipaaError hipaaError = HIPAAErrorUtils.createError(errorCode,
 				null, errMsg, fieldData, segmentData, segName, pos,
-				hipaaValidationInfo);
+				hipaaValidationInfo);*/
+		HipaaError hipaaError = HIPAAErrorUtils.createError(getTpaTransaction(),errorCode,
+				null, errMsg, fieldData, segmentData, segName);
+		hipaaError.setPosition(pos);
+		hipaaError.setXsdInfo(hipaaValidationInfo);
 		HIPAADataElementValidationInfo dataElementInfo = new HIPAADataElementValidationInfo();
 		dataElementInfo.setIindetifier(pos);
 		dataElementInfo.getErrors().add(hipaaError);

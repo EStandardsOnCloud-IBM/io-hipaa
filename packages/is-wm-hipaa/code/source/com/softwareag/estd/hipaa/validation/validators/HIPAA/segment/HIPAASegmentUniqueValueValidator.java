@@ -64,7 +64,7 @@ public class HIPAASegmentUniqueValueValidator extends HIPAASegmentValidator {
 					values.add(value);
 				} else {
 					errMsg = VALIDATION_LOGGER.getMessage(9081, key);
-					err = HIPAAErrorUtils.createError(null, HIPAAErrorCodes.ERROR_HIPAA_UNIQUE, null, errMsg, value,
+					err = HIPAAErrorUtils.createError(getTpaTransaction(), HIPAAErrorCodes.ERROR_HIPAA_UNIQUE, null, errMsg, value,
 							key);
 					err.setPosition(HIPAAValidationUtils.getFieldPosition(err.getSegmentName()));
 					// error.setRequiredElementMissing(true);

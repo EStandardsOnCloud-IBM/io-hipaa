@@ -70,6 +70,8 @@ public interface HIPAAConstants {
 	public static final String FEDERAL_TAXPAYER_IDENTIFICATION_NUMBER_FORMAT = " for Federal Taxpayer's Identification Number consists of '9 digits or '000-00-0000' or '00-0000000''.";
 	public static final String UPIN_NUMBER_FORMAT = " for UPIN number consists of '1 alpha and 5 digit or one of the values RES000, VAD000, PHS000, RET000, INT000, SLF000, OTH000'.";
 	public static final String UPIN_NUMBER = "UPIN";
+	public static final String ZIPCODE_FORMAT = " for zip code consists of either 5 digit or 9 digits.";
+	public static final String ZIPCODE = "ZIPCODE";
 	public static final String UPIN_REGEX = "^([A-Z]{1}\\d{5})|(RES000)|(VAD000)|(PHS000)|(RET000)|(INT000)|(SLF000)|(OTH000)$";
 	public static final String EIN_REGEX = "^(?!00)\\d{2}-\\d{7}$|^(?!00\\d{7})(?!000000000)\\d{9}$";
 	public static final String SSN_REGEX = "^(?!000|666|9\\d{2})\\d{3}-(?!00)\\d{2}-(?!0000)\\d{4}$|^(?!000000000|666|9\\d{8})(?!000\\d{6})(?![0-6][0-6][0-6]00\\d{4})(?![0-6][0-6][0-6][0-6][0-6]0000)\\d{9}$";
@@ -80,6 +82,7 @@ public interface HIPAAConstants {
 	public static final String GT1_REGEX = "^[2-9][0-9]*$";
 	public static final String VALUE_EMAIL_ADDRESS = "EMAILADDRESS";
 	public static final String EMAIL_REGEX = "^([a-zA-Z0-9_\\-\\.]+)@([a-zA-Z0-9_\\-\\.]+)\\.([a-zA-Z]{2,5})$";
+	public static final String ZIPCODE_REGEX = "^(\\d{5}(?:\\d{4})?$)";
 	public static final HashMap<String, String> validIDNumberFormat = new HashMap<String, String>() {
 		private static final long serialVersionUID = 1L;
 
@@ -90,6 +93,7 @@ public interface HIPAAConstants {
 			put(EMPLOYEE_IDENTIFICATION_NUMBER_837, EMPLOYEE_IDENTIFICATION_NUMBER_FORMAT_837);
 			put(FEDERAL_TAXPAYER_IDENTIFICATION_NUMBER, FEDERAL_TAXPAYER_IDENTIFICATION_NUMBER_FORMAT);
 			put(UPIN_NUMBER, UPIN_NUMBER_FORMAT);
+			put(ZIPCODE, ZIPCODE_FORMAT);
 		}
 	};
 	

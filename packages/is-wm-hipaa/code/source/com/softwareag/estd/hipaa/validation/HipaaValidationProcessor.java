@@ -495,6 +495,7 @@ public class HipaaValidationProcessor {
 			HIPAASegmentValidator segmentValidator = getRuleValidator(category);
 			segmentValidator.setMessageDelimiters(hipaaMsgDelimiters);
 			segmentValidator.setHIPAASegmentValidationInfo(segmentInfo);
+			segmentValidator.setTpaTransaction(this.tpaTransaction);
 			HipaaError error = segmentValidator.validate(data, ruleInfo,hipaaValidationInfo);
 			if(error!=null) {
 				String convertedHipaaData = convertToHipaa(data,segmentName,hipaaMsgDelimiters);
@@ -550,6 +551,7 @@ public class HipaaValidationProcessor {
 			segmentValidator.setMessageDelimiters(hipaaMsgDelimiters);
 			segmentValidator.setHIPAASegmentValidationInfo(segmentInfo);
 			segmentInfo.setSegmentName(segmentName);
+			segmentValidator.setTpaTransaction(this.tpaTransaction);
 			segmentValidator.validate(data, ruleInfo,hipaaValidationInfo);
 		}
 	}
