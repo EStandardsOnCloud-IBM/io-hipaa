@@ -1266,6 +1266,24 @@ Expected users of this transaction set are payors, plan sponsors, providers, uti
 				<RuleInfo SNIPLevel="1" Category="Conditional" Syntax="C0704">
 				     <C0704 Field_07="N407__CountrySubdivisionCode" Field_04="N404__CountryCode"/>
 				</RuleInfo>
+				<RuleInfo SNIPLevel="2" Category="ElementFormat" Syntax="EF0403">
+					<EF0403 Field_04="N404__CountryCode" Field_03="N403__RequesterPostalZoneOrZIPCode"/>
+					<ElementFormatInfo>
+						<if value="US" format="ZIPCODE"/>
+					</ElementFormatInfo>
+				</RuleInfo>
+				<RuleInfo SNIPLevel="2" Category="ElementFormat" Syntax="EF0403">
+					<EF0403 Field_04="N404__CountryCode" Field_03="N403__RequesterPostalZoneOrZIPCode"/>
+					<ElementFormatInfo>
+						<if value="NULL" format="ZIPCODE"/>
+					</ElementFormatInfo>
+				</RuleInfo>
+				<RuleInfo SNIPLevel="2" Category="ElementFormat" Syntax="EF0403">
+					<EF0403 Field_04="N404__CountryCode" Field_03="N403__RequesterPostalZoneOrZIPCode"/>
+					<ElementFormatInfo>
+						<if value="CA" format="CAZIP"/>
+					</ElementFormatInfo>
+				</RuleInfo>
 			</SegmentRules>
 		</xs:appinfo>
 		</xs:annotation>
@@ -1306,7 +1324,7 @@ Expected users of this transaction set are payors, plan sponsors, providers, uti
 						<xs:appinfo>
 							<x12:STD_Info Name="Postal Code" Number="116" DataType="ID"/>
 							<RuleInfo SNIPLevel="5" CodeSource="51,932"/>
-							<ElementFormatInfo Format="ZIPCODE"/>
+							
 						</xs:appinfo>
 					</xs:annotation>
 					<xs:simpleType>
@@ -2245,6 +2263,24 @@ Expected users of this transaction set are payors, plan sponsors, providers, uti
 				<RuleInfo SNIPLevel="1" Category="Conditional" Syntax="C0704">
 				     <C0704 Field_07="N407__CountrySubdivisionCode" Field_04="N404__CountryCode"/>
 				</RuleInfo>
+				<RuleInfo SNIPLevel="2" Category="ElementFormat" Syntax="EF0403">
+					<EF0403 Field_04="N404__CountryCode" Field_03="N403__SubscriberPostalZoneOrZIPCode"/>
+					<ElementFormatInfo>
+						<if value="US" format="ZIPCODE"/>
+					</ElementFormatInfo>
+				</RuleInfo>
+				<RuleInfo SNIPLevel="2" Category="ElementFormat" Syntax="EF0403">
+					<EF0403 Field_04="N404__CountryCode" Field_03="N403__SubscriberPostalZoneOrZIPCode"/>
+					<ElementFormatInfo>
+						<if value="NULL" format="ZIPCODE"/>
+					</ElementFormatInfo>
+				</RuleInfo>
+				<RuleInfo SNIPLevel="2" Category="ElementFormat" Syntax="EF0403">
+					<EF0403 Field_04="N404__CountryCode" Field_03="N403__SubscriberPostalZoneOrZIPCode"/>
+					<ElementFormatInfo>
+						<if value="CA" format="CAZIP"/>
+					</ElementFormatInfo>
+				</RuleInfo>
 			</SegmentRules>
 		</xs:appinfo>
 		</xs:annotation>
@@ -2285,7 +2321,7 @@ Expected users of this transaction set are payors, plan sponsors, providers, uti
 						<xs:appinfo>
 							<x12:STD_Info Name="Postal Code" Number="116" DataType="ID"/>
 							<RuleInfo SNIPLevel="5" CodeSource="51,932"/>
-							<ElementFormatInfo Format="ZIPCODE"/>
+							
 						</xs:appinfo>
 					</xs:annotation>
 					<xs:simpleType>
@@ -3207,6 +3243,24 @@ Expected users of this transaction set are payors, plan sponsors, providers, uti
 				<RuleInfo SNIPLevel="1" Category="Conditional" Syntax="C0704">
 				     <C0704 Field_07="N407__CountrySubdivisionCode" Field_04="N404__CountryCode"/>
 				</RuleInfo>
+				<RuleInfo SNIPLevel="2" Category="ElementFormat" Syntax="EF0403">
+					<EF0403 Field_04="N404__CountryCode" Field_03="N403__DependentPostalZoneOrZIPCode"/>
+					<ElementFormatInfo>
+						<if value="US" format="ZIPCODE"/>
+					</ElementFormatInfo>
+				</RuleInfo>
+				<RuleInfo SNIPLevel="2" Category="ElementFormat" Syntax="EF0403">
+					<EF0403 Field_04="N404__CountryCode" Field_03="N403__DependentPostalZoneOrZIPCode"/>
+					<ElementFormatInfo>
+						<if value="NULL" format="ZIPCODE"/>
+					</ElementFormatInfo>
+				</RuleInfo>
+				<RuleInfo SNIPLevel="2" Category="ElementFormat" Syntax="EF0403">
+					<EF0403 Field_04="N404__CountryCode" Field_03="N403__DependentPostalZoneOrZIPCode"/>
+					<ElementFormatInfo>
+						<if value="CA" format="CAZIP"/>
+					</ElementFormatInfo>
+				</RuleInfo>
 			</SegmentRules>
 		</xs:appinfo>
 		</xs:annotation>
@@ -3247,7 +3301,7 @@ Expected users of this transaction set are payors, plan sponsors, providers, uti
 						<xs:appinfo>
 							<x12:STD_Info Name="Postal Code" Number="116" DataType="ID"/>
 							<RuleInfo SNIPLevel="5" CodeSource="51,932"/>
-							<ElementFormatInfo Format="ZIPCODE"/>
+							
 						</xs:appinfo>
 					</xs:annotation>
 					<xs:simpleType>
@@ -13077,6 +13131,24 @@ Expected users of this transaction set are payors, plan sponsors, providers, uti
 				<RuleInfo SNIPLevel="1" Category="Conditional" Syntax="C0704">
 				     <C0704 Field_07="N407__CountrySubdivisionCode" Field_04="N404__CountryCode"/>
 				</RuleInfo>
+				<RuleInfo SNIPLevel="2" Category="ElementFormat" Syntax="EF0403">
+					<EF0403 Field_04="N404__CountryCode" Field_03="N403__PatientEventProviderPostalZoneOrZIPCode"/>
+					<ElementFormatInfo>
+						<if value="US" format="ZIPCODE"/>
+					</ElementFormatInfo>
+				</RuleInfo>
+				<RuleInfo SNIPLevel="2" Category="ElementFormat" Syntax="EF0403">
+					<EF0403 Field_04="N404__CountryCode" Field_03="N403__PatientEventProviderPostalZoneOrZIPCode"/>
+					<ElementFormatInfo>
+						<if value="NULL" format="ZIPCODE"/>
+					</ElementFormatInfo>
+				</RuleInfo>
+				<RuleInfo SNIPLevel="2" Category="ElementFormat" Syntax="EF0403">
+					<EF0403 Field_04="N404__CountryCode" Field_03="N403__PatientEventProviderPostalZoneOrZIPCode"/>
+					<ElementFormatInfo>
+						<if value="CA" format="CAZIP"/>
+					</ElementFormatInfo>
+				</RuleInfo>
 			</SegmentRules>
 		</xs:appinfo>
 		</xs:annotation>
@@ -13117,7 +13189,7 @@ Expected users of this transaction set are payors, plan sponsors, providers, uti
 						<xs:appinfo>
 							<x12:STD_Info Name="Postal Code" Number="116" DataType="ID"/>
 							<RuleInfo SNIPLevel="5" CodeSource="51,932"/>
-							<ElementFormatInfo Format="ZIPCODE"/>
+							
 						</xs:appinfo>
 					</xs:annotation>
 					<xs:simpleType>
@@ -13851,6 +13923,24 @@ Expected users of this transaction set are payors, plan sponsors, providers, uti
 				<RuleInfo SNIPLevel="1" Category="Exclusion" Syntax="E0207">
 				     <E0207 Field_02="N402__PatientEventTransportLocationStateOrProvinceCode" Field_07="N407__CountrySubdivisionCode"/>
 				</RuleInfo>
+				<RuleInfo SNIPLevel="2" Category="ElementFormat" Syntax="EF0403">
+					<EF0403 Field_04="N404__CountryCode" Field_03="N403__PatientEventTransportLocationPostalZoneOrZIPCode"/>
+					<ElementFormatInfo>
+						<if value="US" format="ZIPCODE"/>
+					</ElementFormatInfo>
+				</RuleInfo>
+				<RuleInfo SNIPLevel="2" Category="ElementFormat" Syntax="EF0403">
+					<EF0403 Field_04="N404__CountryCode" Field_03="N403__PatientEventTransportLocationPostalZoneOrZIPCode"/>
+					<ElementFormatInfo>
+						<if value="NULL" format="ZIPCODE"/>
+					</ElementFormatInfo>
+				</RuleInfo>
+				<RuleInfo SNIPLevel="2" Category="ElementFormat" Syntax="EF0403">
+					<EF0403 Field_04="N404__CountryCode" Field_03="N403__PatientEventTransportLocationPostalZoneOrZIPCode"/>
+					<ElementFormatInfo>
+						<if value="CA" format="CAZIP"/>
+					</ElementFormatInfo>
+				</RuleInfo>
 			</SegmentRules>
 		</xs:appinfo>
 		</xs:annotation>
@@ -13891,7 +13981,7 @@ Expected users of this transaction set are payors, plan sponsors, providers, uti
 						<xs:appinfo>
 							<x12:STD_Info Name="Postal Code" Number="116" DataType="ID"/>
 							<RuleInfo SNIPLevel="5" CodeSource="51,932"/>
-							<ElementFormatInfo Format="ZIPCODE"/>
+							
 						</xs:appinfo>
 					</xs:annotation>
 					<xs:simpleType>
@@ -18555,6 +18645,24 @@ Expected users of this transaction set are payors, plan sponsors, providers, uti
 				<RuleInfo SNIPLevel="1" Category="Conditional" Syntax="C0704">
 				     <C0704 Field_07="N407__CountrySubdivisionCode" Field_04="N404__CountryCode"/>
 				</RuleInfo>
+				<RuleInfo SNIPLevel="2" Category="ElementFormat" Syntax="EF0403">
+					<EF0403 Field_04="N404__CountryCode" Field_03="N403__ServiceProviderPostalZoneOrZIPCode"/>
+					<ElementFormatInfo>
+						<if value="US" format="ZIPCODE"/>
+					</ElementFormatInfo>
+				</RuleInfo>
+				<RuleInfo SNIPLevel="2" Category="ElementFormat" Syntax="EF0403">
+					<EF0403 Field_04="N404__CountryCode" Field_03="N403__ServiceProviderPostalZoneOrZIPCode"/>
+					<ElementFormatInfo>
+						<if value="NULL" format="ZIPCODE"/>
+					</ElementFormatInfo>
+				</RuleInfo>
+				<RuleInfo SNIPLevel="2" Category="ElementFormat" Syntax="EF0403">
+					<EF0403 Field_04="N404__CountryCode" Field_03="N403__ServiceProviderPostalZoneOrZIPCode"/>
+					<ElementFormatInfo>
+						<if value="CA" format="CAZIP"/>
+					</ElementFormatInfo>
+				</RuleInfo>
 			</SegmentRules>
 		</xs:appinfo>
 		</xs:annotation>
@@ -18595,7 +18703,7 @@ Expected users of this transaction set are payors, plan sponsors, providers, uti
 						<xs:appinfo>
 							<x12:STD_Info Name="Postal Code" Number="116" DataType="ID"/>
 							<RuleInfo SNIPLevel="5" CodeSource="51,932"/>
-							<ElementFormatInfo Format="ZIPCODE"/>
+							
 						</xs:appinfo>
 					</xs:annotation>
 					<xs:simpleType>

@@ -3510,6 +3510,24 @@ For the purpose of the 834 transaction set, a third party administrator (TPA) ca
 					<RuleInfo SNIPLevel="1" Category="Conditional" Syntax="C0605">
 						 <C0605 Field_06="N406__LocationIdentifier" Field_05="N405__LocationQualifier"/>
 					</RuleInfo>
+					<RuleInfo SNIPLevel="2" Category="ElementFormat" Syntax="EF0403">
+						<EF0403 Field_04="N404__CountryCode" Field_03="N403__MemberPostalZoneOrZipCode"/>
+						<ElementFormatInfo>
+							<if value="US" format="ZIPCODE"/>
+						</ElementFormatInfo>
+					</RuleInfo>
+					<RuleInfo SNIPLevel="2" Category="ElementFormat" Syntax="EF0403">
+						<EF0403 Field_04="N404__CountryCode" Field_03="N403__MemberPostalZoneOrZipCode"/>
+						<ElementFormatInfo>
+							<if value="NULL" format="ZIPCODE"/>
+						</ElementFormatInfo>
+					</RuleInfo>
+					<RuleInfo SNIPLevel="2" Category="ElementFormat" Syntax="EF0403">
+						<EF0403 Field_04="N404__CountryCode" Field_03="N403__MemberPostalZoneOrZipCode"/>
+						<ElementFormatInfo>
+							<if value="CA" format="CAZIP"/>
+						</ElementFormatInfo>
+					</RuleInfo>
 				</SegmentRules>
 			</xs:appinfo>
 		</xs:annotation>
@@ -3550,7 +3568,7 @@ For the purpose of the 834 transaction set, a third party administrator (TPA) ca
 						<xs:appinfo>
 							<x12:STD_Info Name="Postal Code" Number="116" DataType="ID"/>
 							<RuleInfo SNIPLevel="5" CodeSource="51,932"/>
-							<ElementFormatInfo Format="ZIPCODE"/>
+							
 						</xs:appinfo>
 					</xs:annotation>
 					<xs:simpleType>
@@ -5816,6 +5834,24 @@ For the purpose of the 834 transaction set, a third party administrator (TPA) ca
 					<RuleInfo SNIPLevel="1" Category="Conditional" Syntax="C0704">
 						 <C0704 Field_07="N407__CountrySubdivisionCode" Field_04="N404__CountryCode"/>
 					</RuleInfo>
+					<RuleInfo SNIPLevel="2" Category="ElementFormat" Syntax="EF0403">
+						<EF0403 Field_04="N404__CountryCode" Field_03="N403__MemberMailPostalZoneOrZIPCode"/>
+						<ElementFormatInfo>
+							<if value="US" format="ZIPCODE"/>
+						</ElementFormatInfo>
+					</RuleInfo>
+					<RuleInfo SNIPLevel="2" Category="ElementFormat" Syntax="EF0403">
+						<EF0403 Field_04="N404__CountryCode" Field_03="N403__MemberMailPostalZoneOrZIPCode"/>
+						<ElementFormatInfo>
+							<if value="NULL" format="ZIPCODE"/>
+						</ElementFormatInfo>
+					</RuleInfo>
+					<RuleInfo SNIPLevel="2" Category="ElementFormat" Syntax="EF0403">
+						<EF0403 Field_04="N404__CountryCode" Field_03="N403__MemberMailPostalZoneOrZIPCode"/>
+						<ElementFormatInfo>
+							<if value="CA" format="CAZIP"/>
+						</ElementFormatInfo>
+					</RuleInfo>
 				</SegmentRules>
 			</xs:appinfo>
 		</xs:annotation>
@@ -5856,7 +5892,7 @@ For the purpose of the 834 transaction set, a third party administrator (TPA) ca
 						<xs:appinfo>
 							<x12:STD_Info Name="Postal Code" Number="116" DataType="ID"/>
 							<RuleInfo SNIPLevel="5" CodeSource="51,932"/>
-							<ElementFormatInfo Format="ZIPCODE"/>
+							
 						</xs:appinfo>
 					</xs:annotation>
 					<xs:simpleType>
@@ -6487,6 +6523,24 @@ For the purpose of the 834 transaction set, a third party administrator (TPA) ca
 					<RuleInfo SNIPLevel="1" Category="Conditional" Syntax="C0704">
 						 <C0704 Field_07="N407__CountrySubdivisionCode" Field_04="N404__CountryCode"/>
 					</RuleInfo>
+					<RuleInfo SNIPLevel="2" Category="ElementFormat" Syntax="EF0403">
+						<EF0403 Field_04="N404__CountryCode" Field_03="N403__MemberEmployerPostalZoneOrZIPCode"/>
+						<ElementFormatInfo>
+							<if value="US" format="ZIPCODE"/>
+						</ElementFormatInfo>
+					</RuleInfo>
+					<RuleInfo SNIPLevel="2" Category="ElementFormat" Syntax="EF0403">
+						<EF0403 Field_04="N404__CountryCode" Field_03="N403__MemberEmployerPostalZoneOrZIPCode"/>
+						<ElementFormatInfo>
+							<if value="NULL" format="ZIPCODE"/>
+						</ElementFormatInfo>
+					</RuleInfo>
+					<RuleInfo SNIPLevel="2" Category="ElementFormat" Syntax="EF0403">
+						<EF0403 Field_04="N404__CountryCode" Field_03="N403__MemberEmployerPostalZoneOrZIPCode"/>
+						<ElementFormatInfo>
+							<if value="CA" format="CAZIP"/>
+						</ElementFormatInfo>
+					</RuleInfo>
 				</SegmentRules>
 			</xs:appinfo>
 		</xs:annotation>
@@ -6527,7 +6581,7 @@ For the purpose of the 834 transaction set, a third party administrator (TPA) ca
 						<xs:appinfo>
 							<x12:STD_Info Name="Postal Code" Number="116" DataType="ID"/>
 							<RuleInfo SNIPLevel="5" CodeSource="51,932"/>
-							<ElementFormatInfo Format="ZIPCODE"/>
+							
 						</xs:appinfo>
 					</xs:annotation>
 					<xs:simpleType>
@@ -7052,6 +7106,24 @@ For the purpose of the 834 transaction set, a third party administrator (TPA) ca
 					<RuleInfo SNIPLevel="1" Category="Conditional" Syntax="C0704">
 						 <C0704 Field_07="N407__CountrySubdivisionCode" Field_04="N404__CountryCode"/>
 					</RuleInfo>
+					<RuleInfo SNIPLevel="2" Category="ElementFormat" Syntax="EF0403">
+						<EF0403 Field_04="N404__CountryCode" Field_03="N403__MemberSchoolPostalZoneOrZIPCode"/>
+						<ElementFormatInfo>
+							<if value="US" format="ZIPCODE"/>
+						</ElementFormatInfo>
+					</RuleInfo>
+					<RuleInfo SNIPLevel="2" Category="ElementFormat" Syntax="EF0403">
+						<EF0403 Field_04="N404__CountryCode" Field_03="N403__MemberSchoolPostalZoneOrZIPCode"/>
+						<ElementFormatInfo>
+							<if value="NULL" format="ZIPCODE"/>
+						</ElementFormatInfo>
+					</RuleInfo>
+					<RuleInfo SNIPLevel="2" Category="ElementFormat" Syntax="EF0403">
+						<EF0403 Field_04="N404__CountryCode" Field_03="N403__MemberSchoolPostalZoneOrZIPCode"/>
+						<ElementFormatInfo>
+							<if value="CA" format="CAZIP"/>
+						</ElementFormatInfo>
+					</RuleInfo>
 				</SegmentRules>
 			</xs:appinfo>
 		</xs:annotation>
@@ -7092,7 +7164,7 @@ For the purpose of the 834 transaction set, a third party administrator (TPA) ca
 						<xs:appinfo>
 							<x12:STD_Info Name="Postal Code" Number="116" DataType="ID"/>
 							<RuleInfo SNIPLevel="5" CodeSource="51,932"/>
-							<ElementFormatInfo Format="ZIPCODE"/>
+							
 						</xs:appinfo>
 					</xs:annotation>
 					<xs:simpleType>
@@ -7717,6 +7789,24 @@ For the purpose of the 834 transaction set, a third party administrator (TPA) ca
 				<RuleInfo SNIPLevel="1" Category="Conditional" Syntax="C0704">
 				     <C0704 Field_07="N407__CountrySubdivisionCode" Field_04="N404__CountryCode"/>
 				</RuleInfo>
+				<RuleInfo SNIPLevel="2" Category="ElementFormat" Syntax="EF0403">
+					<EF0403 Field_04="N404__CountryCode" Field_03="N403__CustodialParentPostalZoneOrZIPCode"/>
+					<ElementFormatInfo>
+						<if value="US" format="ZIPCODE"/>
+					</ElementFormatInfo>
+				</RuleInfo>
+				<RuleInfo SNIPLevel="2" Category="ElementFormat" Syntax="EF0403">
+					<EF0403 Field_04="N404__CountryCode" Field_03="N403__CustodialParentPostalZoneOrZIPCode"/>
+					<ElementFormatInfo>
+						<if value="NULL" format="ZIPCODE"/>
+					</ElementFormatInfo>
+				</RuleInfo>
+				<RuleInfo SNIPLevel="2" Category="ElementFormat" Syntax="EF0403">
+					<EF0403 Field_04="N404__CountryCode" Field_03="N403__CustodialParentPostalZoneOrZIPCode"/>
+					<ElementFormatInfo>
+						<if value="CA" format="CAZIP"/>
+					</ElementFormatInfo>
+				</RuleInfo>
 			</SegmentRules>
 		</xs:appinfo>
 		</xs:annotation>
@@ -7757,7 +7847,7 @@ For the purpose of the 834 transaction set, a third party administrator (TPA) ca
 						<xs:appinfo>
 							<x12:STD_Info Name="Postal Code" Number="116" DataType="ID"/>
 							<RuleInfo SNIPLevel="5" CodeSource="51,932"/>
-							<ElementFormatInfo Format="ZIPCODE"/>
+							
 						</xs:appinfo>
 					</xs:annotation>
 					<xs:simpleType>
@@ -8444,6 +8534,24 @@ For the purpose of the 834 transaction set, a third party administrator (TPA) ca
 					<RuleInfo SNIPLevel="1" Category="Conditional" Syntax="C0704">
 						 <C0704 Field_07="N407__CountrySubdivisionCode" Field_04="N404__CountryCode"/>
 					</RuleInfo>
+					<RuleInfo SNIPLevel="2" Category="ElementFormat" Syntax="EF0403">
+						<EF0403 Field_04="N404__CountryCode" Field_03="N403__ResponsiblePersonPostalZoneOrZIPCode"/>
+						<ElementFormatInfo>
+							<if value="US" format="ZIPCODE"/>
+						</ElementFormatInfo>
+					</RuleInfo>
+					<RuleInfo SNIPLevel="2" Category="ElementFormat" Syntax="EF0403">
+						<EF0403 Field_04="N404__CountryCode" Field_03="N403__ResponsiblePersonPostalZoneOrZIPCode"/>
+						<ElementFormatInfo>
+							<if value="NULL" format="ZIPCODE"/>
+						</ElementFormatInfo>
+					</RuleInfo>
+					<RuleInfo SNIPLevel="2" Category="ElementFormat" Syntax="EF0403">
+						<EF0403 Field_04="N404__CountryCode" Field_03="N403__ResponsiblePersonPostalZoneOrZIPCode"/>
+						<ElementFormatInfo>
+							<if value="CA" format="CAZIP"/>
+						</ElementFormatInfo>
+					</RuleInfo>
 				</SegmentRules>
 			</xs:appinfo>
 		</xs:annotation>
@@ -8484,7 +8592,7 @@ For the purpose of the 834 transaction set, a third party administrator (TPA) ca
 						<xs:appinfo>
 							<x12:STD_Info Name="Postal Code" Number="116" DataType="ID"/>
 							<RuleInfo SNIPLevel="5" CodeSource="51,932"/>
-							<ElementFormatInfo Format="ZIPCODE"/>
+							
 						</xs:appinfo>
 					</xs:annotation>
 					<xs:simpleType>
@@ -8790,6 +8898,24 @@ For the purpose of the 834 transaction set, a third party administrator (TPA) ca
 				<RuleInfo SNIPLevel="1" Category="Conditional" Syntax="C0704">
 				     <C0704 Field_07="N407__CountrySubdivisionCode" Field_04="N404__CountryCode"/>
 				</RuleInfo>
+				<RuleInfo SNIPLevel="2" Category="ElementFormat" Syntax="EF0403">
+					<EF0403 Field_04="N404__CountryCode" Field_03="N403__DropOffLocationPostalZoneOrZIPCode"/>
+					<ElementFormatInfo>
+						<if value="US" format="ZIPCODE"/>
+					</ElementFormatInfo>
+				</RuleInfo>
+				<RuleInfo SNIPLevel="2" Category="ElementFormat" Syntax="EF0403">
+					<EF0403 Field_04="N404__CountryCode" Field_03="N403__DropOffLocationPostalZoneOrZIPCode"/>
+					<ElementFormatInfo>
+						<if value="NULL" format="ZIPCODE"/>
+					</ElementFormatInfo>
+				</RuleInfo>
+				<RuleInfo SNIPLevel="2" Category="ElementFormat" Syntax="EF0403">
+					<EF0403 Field_04="N404__CountryCode" Field_03="N403__DropOffLocationPostalZoneOrZIPCode"/>
+					<ElementFormatInfo>
+						<if value="CA" format="CAZIP"/>
+					</ElementFormatInfo>
+				</RuleInfo>
 			</SegmentRules>
 		</xs:appinfo>
 		</xs:annotation>
@@ -8830,7 +8956,7 @@ For the purpose of the 834 transaction set, a third party administrator (TPA) ca
 						<xs:appinfo>
 							<x12:STD_Info Name="Postal Code" Number="116" DataType="ID"/>
 							<RuleInfo SNIPLevel="5" CodeSource="51,932"/>
-							<ElementFormatInfo Format="ZIPCODE"/>
+							
 						</xs:appinfo>
 					</xs:annotation>
 					<xs:simpleType>
@@ -10417,6 +10543,24 @@ For the purpose of the 834 transaction set, a third party administrator (TPA) ca
 				<RuleInfo SNIPLevel="1" Category="Conditional" Syntax="C0704">
 				     <C0704 Field_07="N407__CountrySubdivisionCode" Field_04="N404__CountryCode"/>
 				</RuleInfo>
+				<RuleInfo SNIPLevel="2" Category="ElementFormat" Syntax="EF0403">
+					<EF0403 Field_04="N404__CountryCode" Field_03="N403__ProviderPostalZoneOrZIPCode"/>
+					<ElementFormatInfo>
+						<if value="US" format="ZIPCODE"/>
+					</ElementFormatInfo>
+				</RuleInfo>
+				<RuleInfo SNIPLevel="2" Category="ElementFormat" Syntax="EF0403">
+					<EF0403 Field_04="N404__CountryCode" Field_03="N403__ProviderPostalZoneOrZIPCode"/>
+					<ElementFormatInfo>
+						<if value="NULL" format="ZIPCODE"/>
+					</ElementFormatInfo>
+				</RuleInfo>
+				<RuleInfo SNIPLevel="2" Category="ElementFormat" Syntax="EF0403">
+					<EF0403 Field_04="N404__CountryCode" Field_03="N403__ProviderPostalZoneOrZIPCode"/>
+					<ElementFormatInfo>
+						<if value="CA" format="CAZIP"/>
+					</ElementFormatInfo>
+				</RuleInfo>
 			</SegmentRules>
 		</xs:appinfo>
 		</xs:annotation>
@@ -10457,7 +10601,7 @@ For the purpose of the 834 transaction set, a third party administrator (TPA) ca
 						<xs:appinfo>
 							<x12:STD_Info Name="Postal Code" Number="116" DataType="ID"/>
 							<RuleInfo SNIPLevel="5" CodeSource="51,932"/>
-							<ElementFormatInfo Format="ZIPCODE"/>
+							
 						</xs:appinfo>
 					</xs:annotation>
 					<xs:simpleType>
@@ -11574,6 +11718,24 @@ For the purpose of the 834 transaction set, a third party administrator (TPA) ca
 					<RuleInfo SNIPLevel="1" Category="Conditional" Syntax="C0704">
 						 <C0704 Field_07="N407__CountrySubdivisionCode" Field_04="N404__CountryCode"/>
 					</RuleInfo>
+					<RuleInfo SNIPLevel="2" Category="ElementFormat" Syntax="EF0403">
+						<EF0403 Field_04="N404__CountryCode" Field_03="N403__CoordinationOfBenefitsOtherInsuranceCompanyPostalZoneOrZIPCode"/>
+						<ElementFormatInfo>
+							<if value="US" format="ZIPCODE"/>
+						</ElementFormatInfo>
+					</RuleInfo>
+					<RuleInfo SNIPLevel="2" Category="ElementFormat" Syntax="EF0403">
+						<EF0403 Field_04="N404__CountryCode" Field_03="N403__CoordinationOfBenefitsOtherInsuranceCompanyPostalZoneOrZIPCode"/>
+						<ElementFormatInfo>
+							<if value="NULL" format="ZIPCODE"/>
+						</ElementFormatInfo>
+					</RuleInfo>
+					<RuleInfo SNIPLevel="2" Category="ElementFormat" Syntax="EF0403">
+						<EF0403 Field_04="N404__CountryCode" Field_03="N403__CoordinationOfBenefitsOtherInsuranceCompanyPostalZoneOrZIPCode"/>
+						<ElementFormatInfo>
+							<if value="CA" format="CAZIP"/>
+						</ElementFormatInfo>
+					</RuleInfo>
 				</SegmentRules>
 			</xs:appinfo>
 		</xs:annotation>
@@ -11614,7 +11776,7 @@ For the purpose of the 834 transaction set, a third party administrator (TPA) ca
 						<xs:appinfo>
 							<x12:STD_Info Name="Postal Code" Number="116" DataType="ID"/>
 							<RuleInfo SNIPLevel="5" CodeSource="51,932"/>
-							<ElementFormatInfo Format="ZIPCODE"/>
+							
 						</xs:appinfo>
 					</xs:annotation>
 					<xs:simpleType>

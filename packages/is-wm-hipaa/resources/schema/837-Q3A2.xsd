@@ -2288,6 +2288,24 @@
 							<then Field_07="NotRequired" />
 						</condition>
 				</RuleInfo>
+				<RuleInfo SNIPLevel="2" Category="ElementFormat" Syntax="EF0403">
+					<EF0403 Field_04="N404__CountryCode" Field_03="N403__BillingProviderPostalZoneOrZIPCode"/>
+					<ElementFormatInfo>
+						<if value="US" format="USZIPPLUS4"/>
+					</ElementFormatInfo>
+				</RuleInfo>
+				<RuleInfo SNIPLevel="2" Category="ElementFormat" Syntax="EF0403">
+					<EF0403 Field_04="N404__CountryCode" Field_03="N403__BillingProviderPostalZoneOrZIPCode"/>
+					<ElementFormatInfo>
+						<if value="NULL" format="USZIPPLUS4"/>
+					</ElementFormatInfo>
+				</RuleInfo>
+				<RuleInfo SNIPLevel="2" Category="ElementFormat" Syntax="EF0403">
+					<EF0403 Field_04="N404__CountryCode" Field_03="N403__BillingProviderPostalZoneOrZIPCode"/>
+					<ElementFormatInfo>
+						<if value="CA" format="CAZIP"/>
+					</ElementFormatInfo>
+				</RuleInfo>
 			</SegmentRules>
 		</xs:appinfo>
 		</xs:annotation>
@@ -2331,7 +2349,6 @@
 						<xs:appinfo>
 							<x12:STD_Info Name="Postal Code" Number="116" DataType="ID"/>
 							<RuleInfo SNIPLevel="5" CodeSource="51,932"/>
-							<ElementFormatInfo Format="ZIPCODE"/>
 						</xs:appinfo>
 					</xs:annotation>
 					<xs:simpleType>
@@ -3033,6 +3050,24 @@
 							<then Field_07="NotRequired" />
 						</condition>
 				</RuleInfo>
+				<RuleInfo SNIPLevel="2" Category="ElementFormat" Syntax="EF0403">
+					<EF0403 Field_04="N404__CountryCode" Field_03="N403__PaytoAddressPostalZoneOrZIPCode"/>
+					<ElementFormatInfo>
+						<if value="US" format="ZIPCODE"/>
+					</ElementFormatInfo>
+				</RuleInfo>
+				<RuleInfo SNIPLevel="2" Category="ElementFormat" Syntax="EF0403">
+					<EF0403 Field_04="N404__CountryCode" Field_03="N403__PaytoAddressPostalZoneOrZIPCode"/>
+					<ElementFormatInfo>
+						<if value="NULL" format="ZIPCODE"/>
+					</ElementFormatInfo>
+				</RuleInfo>
+				<RuleInfo SNIPLevel="2" Category="ElementFormat" Syntax="EF0403">
+					<EF0403 Field_04="N404__CountryCode" Field_03="N403__PaytoAddressPostalZoneOrZIPCode"/>
+					<ElementFormatInfo>
+						<if value="CA" format="CAZIP"/>
+					</ElementFormatInfo>
+				</RuleInfo>
 			</SegmentRules>
 		</xs:appinfo>
 		</xs:annotation>
@@ -3076,7 +3111,7 @@
 						<xs:appinfo>
 							<x12:STD_Info Name="Postal Code" Number="116" DataType="ID"/>
 							<RuleInfo SNIPLevel="5" CodeSource="51,932"/>
-							<ElementFormatInfo Format="ZIPCODE"/>
+							
 						</xs:appinfo>
 					</xs:annotation>
 					<xs:simpleType>
@@ -3449,6 +3484,24 @@
 							<then Field_07="NotRequired" />
 						</condition>
 				</RuleInfo>
+				<RuleInfo SNIPLevel="2" Category="ElementFormat" Syntax="EF0403">
+					<EF0403 Field_04="N404__CountryCode" Field_03="N403__PayToPlanPostalZoneOrZIPCode"/>
+					<ElementFormatInfo>
+						<if value="US" format="ZIPCODE"/>
+					</ElementFormatInfo>
+				</RuleInfo>
+				<RuleInfo SNIPLevel="2" Category="ElementFormat" Syntax="EF0403">
+					<EF0403 Field_04="N404__CountryCode" Field_03="N403__PayToPlanPostalZoneOrZIPCode"/>
+					<ElementFormatInfo>
+						<if value="NULL" format="ZIPCODE"/>
+					</ElementFormatInfo>
+				</RuleInfo>
+				<RuleInfo SNIPLevel="2" Category="ElementFormat" Syntax="EF0403">
+					<EF0403 Field_04="N404__CountryCode" Field_03="N403__PayToPlanPostalZoneOrZIPCode"/>
+					<ElementFormatInfo>
+						<if value="CA" format="CAZIP"/>
+					</ElementFormatInfo>
+				</RuleInfo>
 			</SegmentRules>
 		</xs:appinfo>
 		</xs:annotation>
@@ -3492,7 +3545,7 @@
 						<xs:appinfo>
 							<x12:STD_Info Name="Postal Code" Number="116" DataType="ID"/>
 							<RuleInfo SNIPLevel="5" CodeSource="51,932"/>
-							<ElementFormatInfo Format="ZIPCODE"/>
+							
 						</xs:appinfo>
 					</xs:annotation>
 					<xs:simpleType>
@@ -4471,6 +4524,24 @@
 							<then Field_07="NotRequired" />
 						</condition>
 				</RuleInfo>
+				<RuleInfo SNIPLevel="2" Category="ElementFormat" Syntax="EF0403">
+					<EF0403 Field_04="N404__CountryCode" Field_03="N403__SubscriberPostalZoneOrZIPCode"/>
+					<ElementFormatInfo>
+						<if value="US" format="ZIPCODE"/>
+					</ElementFormatInfo>
+				</RuleInfo>
+				<RuleInfo SNIPLevel="2" Category="ElementFormat" Syntax="EF0403">
+					<EF0403 Field_04="N404__CountryCode" Field_03="N403__SubscriberPostalZoneOrZIPCode"/>
+					<ElementFormatInfo>
+						<if value="NULL" format="ZIPCODE"/>
+					</ElementFormatInfo>
+				</RuleInfo>
+				<RuleInfo SNIPLevel="2" Category="ElementFormat" Syntax="EF0403">
+					<EF0403 Field_04="N404__CountryCode" Field_03="N403__SubscriberPostalZoneOrZIPCode"/>
+					<ElementFormatInfo>
+						<if value="CA" format="CAZIP"/>
+					</ElementFormatInfo>
+				</RuleInfo>
 			</SegmentRules>
 		</xs:appinfo>
 		</xs:annotation>
@@ -4514,7 +4585,7 @@
 						<xs:appinfo>
 							<x12:STD_Info Name="Postal Code" Number="116" DataType="ID"/>
 							<RuleInfo SNIPLevel="5" CodeSource="51,932"/>
-							<ElementFormatInfo Format="ZIPCODE"/>
+							
 						</xs:appinfo>
 					</xs:annotation>
 					<xs:simpleType>
@@ -5235,6 +5306,24 @@
 							<then Field_07="NotRequired" />
 						</condition>
 				</RuleInfo>
+				<RuleInfo SNIPLevel="2" Category="ElementFormat" Syntax="EF0403">
+					<EF0403 Field_04="N404__CountryCode" Field_03="N403__PayerPostalZoneOrZIPCode"/>
+					<ElementFormatInfo>
+						<if value="US" format="ZIPCODE"/>
+					</ElementFormatInfo>
+				</RuleInfo>
+				<RuleInfo SNIPLevel="2" Category="ElementFormat" Syntax="EF0403">
+					<EF0403 Field_04="N404__CountryCode" Field_03="N403__PayerPostalZoneOrZIPCode"/>
+					<ElementFormatInfo>
+						<if value="NULL" format="ZIPCODE"/>
+					</ElementFormatInfo>
+				</RuleInfo>
+				<RuleInfo SNIPLevel="2" Category="ElementFormat" Syntax="EF0403">
+					<EF0403 Field_04="N404__CountryCode" Field_03="N403__PayerPostalZoneOrZIPCode"/>
+					<ElementFormatInfo>
+						<if value="CA" format="CAZIP"/>
+					</ElementFormatInfo>
+				</RuleInfo>
 			</SegmentRules>
 		</xs:appinfo>
 		</xs:annotation>
@@ -5278,7 +5367,7 @@
 						<xs:appinfo>
 							<x12:STD_Info Name="Postal Code" Number="116" DataType="ID"/>
 							<RuleInfo SNIPLevel="5" CodeSource="51,932"/>
-							<ElementFormatInfo Format="ZIPCODE"/>
+							
 						</xs:appinfo>
 					</xs:annotation>
 					<xs:simpleType>
@@ -6058,6 +6147,24 @@
 							<then Field_07="NotRequired" />
 						</condition>
 				</RuleInfo>
+				<RuleInfo SNIPLevel="2" Category="ElementFormat" Syntax="EF0403">
+					<EF0403 Field_04="N404__CountryCode" Field_03="N403__PatientPostalZoneOrZIPCode"/>
+					<ElementFormatInfo>
+						<if value="US" format="ZIPCODE"/>
+					</ElementFormatInfo>
+				</RuleInfo>
+				<RuleInfo SNIPLevel="2" Category="ElementFormat" Syntax="EF0403">
+					<EF0403 Field_04="N404__CountryCode" Field_03="N403__PatientPostalZoneOrZIPCode"/>
+					<ElementFormatInfo>
+						<if value="NULL" format="ZIPCODE"/>
+					</ElementFormatInfo>
+				</RuleInfo>
+				<RuleInfo SNIPLevel="2" Category="ElementFormat" Syntax="EF0403">
+					<EF0403 Field_04="N404__CountryCode" Field_03="N403__PatientPostalZoneOrZIPCode"/>
+					<ElementFormatInfo>
+						<if value="CA" format="CAZIP"/>
+					</ElementFormatInfo>
+				</RuleInfo>
 			</SegmentRules>
 		</xs:appinfo>
 		</xs:annotation>
@@ -6101,7 +6208,7 @@
 						<xs:appinfo>
 							<x12:STD_Info Name="Postal Code" Number="116" DataType="ID"/>
 							<RuleInfo SNIPLevel="5" CodeSource="51,932"/>
-							<ElementFormatInfo Format="ZIPCODE"/>
+							
 						</xs:appinfo>
 					</xs:annotation>
 					<xs:simpleType>
@@ -28694,6 +28801,24 @@
 							<then Field_07="NotRequired" />
 						</condition>
 				</RuleInfo>
+				<RuleInfo SNIPLevel="2" Category="ElementFormat" Syntax="EF0403">
+					<EF0403 Field_04="N404__CountryCode" Field_03="N403__LaboratoryOrFacilityPostalZoneOrZIPCode"/>
+					<ElementFormatInfo>
+						<if value="US" format="USZIPPLUS4"/>
+					</ElementFormatInfo>
+				</RuleInfo>
+				<RuleInfo SNIPLevel="2" Category="ElementFormat" Syntax="EF0403">
+					<EF0403 Field_04="N404__CountryCode" Field_03="N403__LaboratoryOrFacilityPostalZoneOrZIPCode"/>
+					<ElementFormatInfo>
+						<if value="NULL" format="USZIPPLUS4"/>
+					</ElementFormatInfo>
+				</RuleInfo>
+				<RuleInfo SNIPLevel="2" Category="ElementFormat" Syntax="EF0403">
+					<EF0403 Field_04="N404__CountryCode" Field_03="N403__LaboratoryOrFacilityPostalZoneOrZIPCode"/>
+					<ElementFormatInfo>
+						<if value="CA" format="CAZIP"/>
+					</ElementFormatInfo>
+				</RuleInfo>
 			</SegmentRules>
 		</xs:appinfo>
 		</xs:annotation>
@@ -28737,7 +28862,6 @@
 						<xs:appinfo>
 							<x12:STD_Info Name="Postal Code" Number="116" DataType="ID"/>
 							<RuleInfo SNIPLevel="5" CodeSource="51,932"/>
-							<ElementFormatInfo Format="ZIPCODE"/>
 						</xs:appinfo>
 					</xs:annotation>
 					<xs:simpleType>
@@ -31057,6 +31181,24 @@
 							<then Field_07="NotRequired" />
 						</condition>
 				</RuleInfo>
+				<RuleInfo SNIPLevel="2" Category="ElementFormat" Syntax="EF0403">
+					<EF0403 Field_04="N404__CountryCode" Field_03="N403__OtherInsuredPostalZoneOrZIPCode"/>
+					<ElementFormatInfo>
+						<if value="US" format="ZIPCODE"/>
+					</ElementFormatInfo>
+				</RuleInfo>
+				<RuleInfo SNIPLevel="2" Category="ElementFormat" Syntax="EF0403">
+					<EF0403 Field_04="N404__CountryCode" Field_03="N403__OtherInsuredPostalZoneOrZIPCode"/>
+					<ElementFormatInfo>
+						<if value="NULL" format="ZIPCODE"/>
+					</ElementFormatInfo>
+				</RuleInfo>
+				<RuleInfo SNIPLevel="2" Category="ElementFormat" Syntax="EF0403">
+					<EF0403 Field_04="N404__CountryCode" Field_03="N403__OtherInsuredPostalZoneOrZIPCode"/>
+					<ElementFormatInfo>
+						<if value="CA" format="CAZIP"/>
+					</ElementFormatInfo>
+				</RuleInfo>
 			</SegmentRules>
 		</xs:appinfo>
 		</xs:annotation>
@@ -31100,7 +31242,7 @@
 						<xs:appinfo>
 							<x12:STD_Info Name="Postal Code" Number="116" DataType="ID"/>
 							<RuleInfo SNIPLevel="5" CodeSource="51,932"/>
-							<ElementFormatInfo Format="ZIPCODE"/>
+							
 						</xs:appinfo>
 					</xs:annotation>
 					<xs:simpleType>
@@ -31554,6 +31696,24 @@
 							<then Field_07="NotRequired" />
 						</condition>
 				</RuleInfo>
+				<RuleInfo SNIPLevel="2" Category="ElementFormat" Syntax="EF0403">
+					<EF0403 Field_04="N404__CountryCode" Field_03="N403__OtherPayerPostalZoneOrZIPCode"/>
+					<ElementFormatInfo>
+						<if value="US" format="ZIPCODE"/>
+					</ElementFormatInfo>
+				</RuleInfo>
+				<RuleInfo SNIPLevel="2" Category="ElementFormat" Syntax="EF0403">
+					<EF0403 Field_04="N404__CountryCode" Field_03="N403__OtherPayerPostalZoneOrZIPCode"/>
+					<ElementFormatInfo>
+						<if value="NULL" format="ZIPCODE"/>
+					</ElementFormatInfo>
+				</RuleInfo>
+				<RuleInfo SNIPLevel="2" Category="ElementFormat" Syntax="EF0403">
+					<EF0403 Field_04="N404__CountryCode" Field_03="N403__OtherPayerPostalZoneOrZIPCode"/>
+					<ElementFormatInfo>
+						<if value="CA" format="CAZIP"/>
+					</ElementFormatInfo>
+				</RuleInfo>
 			</SegmentRules>
 		</xs:appinfo>
 		</xs:annotation>
@@ -31597,7 +31757,7 @@
 						<xs:appinfo>
 							<x12:STD_Info Name="Postal Code" Number="116" DataType="ID"/>
 							<RuleInfo SNIPLevel="5" CodeSource="51,932"/>
-							<ElementFormatInfo Format="ZIPCODE"/>
+							
 						</xs:appinfo>
 					</xs:annotation>
 					<xs:simpleType>

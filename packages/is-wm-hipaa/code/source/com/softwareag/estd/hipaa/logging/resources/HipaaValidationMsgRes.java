@@ -84,7 +84,7 @@ public class HipaaValidationMsgRes extends ListResourceBundle {
 		{"6004", "Unable to convert the message to IDATA check the xml report for the cause"},
 		{"6005", "Invalid Control Number, {0}"},
 		{"9038", "The data {0} is not in valid format. It should start with {1}."},
-		{"9039", "The data {0} is not in valid format. The expected format is {1}."},
+		{"9039", "The data {0} is not in valid format. The expected format{1}."},
 		{"9036", "The segment field {0} of the loop {1} should be incremental."},
 		{"9037", "Loop {0} exclusion error. {1} should not be used when {2} is present in the message."},
 		{"9035", "If field {0} is present and has a value {1}, then field {2} is not required."},
@@ -148,6 +148,6 @@ public class HipaaValidationMsgRes extends ListResourceBundle {
 		{"9070", "Sub-element {0} is missing. It is required when procedure code is non-specific ({1} is {2})."},
 		{"9081", "Value of element {0} has been already used."},
 		{"9082", "Field {0} is present. It is not expected to be used when {1} is not used."},
-		{"9083", "Segment {0} contains ICD-10-CM codes. It is necessary to report a series of 3 external cause of injury codes to fully describe an injury."},
+		{"9083", "Segment {0} contains ICD-10-CM codes. It is necessary to report a series of 3 external cause of injury codes to fully describe an injury."}
     };
 }

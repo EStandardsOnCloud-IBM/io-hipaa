@@ -1,5 +1,7 @@
 package com.softwareag.estd.hipaa.validation.error;
 
+import com.softwareag.estd.hipaa.common.HIPAAConstants;
+
 import java.util.HashMap;
 import java.util.Map;
 
@@ -10,6 +12,7 @@ public class HIPAAErrorCodes {
 	}
 
 	private static Map<String, ErrorCodeCatagory> errorCodeSnipLevelMap = new HashMap<String, ErrorCodeCatagory>();
+	private static Map<String, String> regexSpecificErrorCodeMap = new HashMap<String, String>();
 
 	public static final String ERROR_X12_MIN_LENGTH = "ERROR_X12_MIN_LENGTH";
 	public static final String ERROR_X12_MAX_LENGTH = "ERROR_X12_MAX_LENGTH";
@@ -132,6 +135,10 @@ public class HIPAAErrorCodes {
 	public static final String ERROR_INVALID_LX_LINE_COUNTER = "ERROR_INVALID_LX_LINE_COUNTER";
 
 	public static final String ERROR_HIPAA_IMPL_DPND_NOT_USED = "ERROR_HIPAA_IMPL_DPND_NOT_USED";
+	public static final String ERROR_INVALID_US_ZIP_CODE = "ERROR_INVALID_US_ZIP_CODE";
+	public static final String ERROR_INVALID_US_ZIPPLUS4_CODE = "ERROR_INVALID_US_ZIPPLUS4_CODE";
+	public static final String ERROR_INVALID_CA_ZIP_CODE = "ERROR_INVALID_CA_ZIP_CODE";
+	public static final String ERROR_HIPAA_FIELD_SERIES_MAX_OCCUR = "ERROR_HIPAA_FIELD_SERIES_MAX_OCCUR";
 
 	
 	/*** Interchange Validation Errors Completed **/
@@ -299,7 +306,21 @@ public class HIPAAErrorCodes {
 		errorCodeSnipLevelMap.put(ERROR_INTERCHANGE_INVALID_NAIC, new ErrorCodeCatagory(ERROR_INTERCHANGE_INVALID_DUNS, SEVERITY_ERROR, "5"));
 		errorCodeSnipLevelMap.put(ERROR_INVALID_LX_LINE_COUNTER, new ErrorCodeCatagory(ERROR_INVALID_LX_LINE_COUNTER, SEVERITY_ERROR, "2"));
 		errorCodeSnipLevelMap.put(ERROR_HIPAA_IMPL_DPND_NOT_USED, new ErrorCodeCatagory(ERROR_HIPAA_IMPL_DPND_NOT_USED, SEVERITY_ERROR, "2"));
+		errorCodeSnipLevelMap.put(ERROR_INVALID_US_ZIPPLUS4_CODE, new ErrorCodeCatagory(ERROR_INVALID_US_ZIPPLUS4_CODE, SEVERITY_ERROR, "2"));
+		errorCodeSnipLevelMap.put(ERROR_INVALID_CA_ZIP_CODE, new ErrorCodeCatagory(ERROR_INVALID_CA_ZIP_CODE, SEVERITY_ERROR, "2"));
+		errorCodeSnipLevelMap.put(ERROR_INVALID_US_ZIP_CODE, new ErrorCodeCatagory(ERROR_INVALID_US_ZIP_CODE, SEVERITY_ERROR, "2"));
+		errorCodeSnipLevelMap.put(ERROR_HIPAA_FIELD_SERIES_MAX_OCCUR, new ErrorCodeCatagory(ERROR_HIPAA_FIELD_SERIES_MAX_OCCUR, SEVERITY_ERROR, "2"));
 
+		
+		
+		// Regex specific error code mapping
+		regexSpecificErrorCodeMap.put(HIPAAConstants.USZIPPLUS4, ERROR_INVALID_US_ZIPPLUS4_CODE);
+		regexSpecificErrorCodeMap.put(HIPAAConstants.CAZIP, ERROR_INVALID_CA_ZIP_CODE);
+		regexSpecificErrorCodeMap.put(HIPAAConstants.ZIPCODE, ERROR_INVALID_US_ZIP_CODE);
+	}
+
+	public static String getRegexSpecificErrorCode(String regexConst) {
+		return regexSpecificErrorCodeMap.get(regexConst);
 	}
 
 	public static ErrorCodeCatagory getErrorCodeCategoey(String errorCode) {

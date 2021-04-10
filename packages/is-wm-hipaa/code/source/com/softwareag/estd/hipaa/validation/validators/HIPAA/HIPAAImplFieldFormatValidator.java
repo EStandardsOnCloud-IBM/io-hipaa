@@ -41,6 +41,8 @@ public class HIPAAImplFieldFormatValidator extends HIPAASegmentValidator impleme
 			put (HIPAAConstants.VALUE_GREATER_THEN_ONE, HIPAAConstants.GT1_REGEX);
 			put (HIPAAConstants.VALUE_EMAIL_ADDRESS, HIPAAConstants.EMAIL_REGEX);
 			put (HIPAAConstants.ZIPCODE, HIPAAConstants.ZIPCODE_REGEX);
+			put (HIPAAConstants.USZIPPLUS4, HIPAAConstants.USZIPPLUS4_REGEX);
+			put (HIPAAConstants.CAZIP, HIPAAConstants.CAZIP_REGEX);
 		}
 	} ;
 
@@ -73,6 +75,7 @@ public class HIPAAImplFieldFormatValidator extends HIPAASegmentValidator impleme
 		String firstFieldValue = itr.next();
 		String secondFieldValue = itr.next();
 	
+		firstFieldValue = HipaaStringUtils.isBlank(firstFieldValue) ? "NULL" : firstFieldValue;
 		String fieldFormat = ruleInfo.getElementDataFormatMap().get(firstFieldValue);
 		
 		if (HipaaStringUtils.isBlank(fieldFormat)) {			
@@ -84,7 +87,8 @@ public class HIPAAImplFieldFormatValidator extends HIPAASegmentValidator impleme
 		Iterator<String> fieldInfoItr = fieldInfo.iterator();
 		String firstFieldkey= fieldInfoItr.next();
 		String secondFieldkey= fieldInfoItr.next();
-		
+
+		String errorCode = HIPAAErrorCodes.ERROR_HIPAA_FIELD_INVALID_DATA;
 		// Rule1: Validating field format
 		if (fieldFormat.endsWith("!n") && fieldFormat.length() > 2) {
 			try {
@@ -93,7 +97,7 @@ public class HIPAAImplFieldFormatValidator extends HIPAASegmentValidator impleme
 						|| secondFieldValue.length() != length) {
 					String errMsg = LoggerFactory.getValidationLogger().getMessage(9068, firstFieldkey, firstFieldValue,
 							secondFieldkey, length);
-					error = HIPAAErrorUtils.createError(null, HIPAAErrorCodes.ERROR_HIPAA_FIELD_INVALID_DATA, null,
+					error = HIPAAErrorUtils.createError(null, errorCode, null,
 							errMsg, secondFieldValue, secondFieldkey);
 					error.setPosition(HIPAAValidationUtils.getFieldPosition(secondFieldkey));
 				}
@@ -102,15 +106,21 @@ public class HIPAAImplFieldFormatValidator extends HIPAASegmentValidator impleme
 		} else if (fieldFormat.equals("n") && !HipaaStringUtils.isInteger(secondFieldValue)) {
 			String errMsg = LoggerFactory.getValidationLogger().getMessage(9069, firstFieldkey, firstFieldValue,
 					secondFieldkey);
-			error = HIPAAErrorUtils.createError(null, HIPAAErrorCodes.ERROR_HIPAA_FIELD_INVALID_DATA, null, errMsg,
+			error = HIPAAErrorUtils.createError(null, errorCode, null, errMsg,
 					secondFieldValue, secondFieldkey);
 			error.setPosition(HIPAAValidationUtils.getFieldPosition(secondFieldkey));
 		} else {
 			String regex = fieldFormatRegexMap.get(fieldFormat);
-			if (!HipaaStringUtils.isEmpty(regex) && !HipaaStringUtils.matchStringPattern(secondFieldValue, regex)) {
-				String errMsg = LoggerFactory.getValidationLogger().getMessage(9079, secondFieldkey, secondFieldValue,
+			if (!HipaaStringUtils.isEmpty(regex) && !HipaaStringUtils.isEmpty(secondFieldValue) && !HipaaStringUtils.matchStringPattern(secondFieldValue, regex)) {
+				String errMsg = null;
+				if (HIPAAConstants.VALUE_EMAIL_ADDRESS.equals(fieldFormat)) 
+					errMsg = LoggerFactory.getValidationLogger().getMessage(9079, secondFieldkey, secondFieldValue,
 						firstFieldkey, firstFieldValue);
-				error = HIPAAErrorUtils.createError(null, HIPAAErrorCodes.ERROR_HIPAA_FIELD_INVALID_DATA, null, errMsg,
+				else 
+					errMsg = LoggerFactory.getValidationLogger().getMessage(9039, secondFieldValue, HIPAAConstants.validIDNumberFormat.get(fieldFormat));				
+				String errCode = HIPAAErrorCodes.getRegexSpecificErrorCode(fieldFormat);
+				errorCode = errCode != null ? errCode : errorCode;
+				error = HIPAAErrorUtils.createError(null, errorCode, null, errMsg,
 						secondFieldValue, secondFieldkey);
 				error.setPosition(HIPAAValidationUtils.getFieldPosition(secondFieldkey));
 			}
@@ -229,6 +239,7 @@ public class HIPAAImplFieldFormatValidator extends HIPAASegmentValidator impleme
 		}
 		return null;
 	}
+	
 
 	@Override
 	public HipaaError validate(String data, IData[] datas, HIPAAXSDValidationInfo validationInfo) {

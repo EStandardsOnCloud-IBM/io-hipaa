@@ -70,7 +70,8 @@ public class HIPAASerialOccurenceValidator extends HIPAASegmentValidator {
 		}
 		if (fieldPosInData != -1 && ((minOccur != -1 && occurenenceCounter < minOccur) || (maxOccur != -1 && occurenenceCounter > maxOccur))) {
 			String errMsg = LoggerFactory.getValidationLogger().getMessage(9083,segName);	
-			updateError(data, HIPAAErrorCodes.ERROR_HIPAA_FIELD_CONTENT, errMsg, "", ""+fieldPosInData,  hipaaValidationInfo);
+			//updateError(data, HIPAAErrorCodes.ERROR_HIPAA_FIELD_CONTENT, errMsg, "", ""+fieldPosInData,  hipaaValidationInfo);
+			updateError(data, HIPAAErrorCodes.ERROR_HIPAA_FIELD_SERIES_MAX_OCCUR, errMsg, "", ""+fieldPosInData,  hipaaValidationInfo);
 		}
 	}
 
