@@ -75,7 +75,7 @@ public class TestHipaaITrac_300To350 extends HIPAABaseTest {
 	
 	public void testItracWMH304() throws Exception {
 		HIPAAMessageValidationInfo validationInfo = validateMessageAndGetValidationInfo(itracWMH304);
-		assertEquals(0, validationInfo.getTotalNumberOfErrors());
+		assertEquals(8, validationInfo.getTotalNumberOfErrors());
 	}
 	
 	// Multiple transaction with same transaction control number within same Interchange but different group, no error expected.
@@ -331,10 +331,10 @@ public class TestHipaaITrac_300To350 extends HIPAABaseTest {
 	
 	public void testItracWMH307() throws Exception {
 		HIPAAMessageValidationInfo validationInfo = validateMessageAndGetValidationInfo(itracWMH307);
-		assertEquals(0, validationInfo.getTotalNumberOfErrors());
+		assertEquals(1, validationInfo.getTotalNumberOfErrors()); // N403 validation added in fix18
 	
 		validationInfo = validateMessageAndGetValidationInfo(itracWMH307_1);
-		assertEquals(553, validationInfo.getTotalNumberOfErrors());
+		assertEquals(555, validationInfo.getTotalNumberOfErrors()); // N403 validation added in fix18
 	}
 	
 	public void testItracWMH307_2() throws Exception {
@@ -382,7 +382,8 @@ public class TestHipaaITrac_300To350 extends HIPAABaseTest {
 		// NM1_2010AB of Loop_2010AB is not present but NM1_2010AC of Loop_2010AC is present and validation doesn't fail 
 		// and validates message further for errors.
 		HIPAAMessageValidationInfo validationInfo = validateMessageAndGetValidationInfo(itracWMH307_4);
-		assertEquals(0, validationInfo.getTotalNumberOfErrors());
+		// Updated error count for N403 validation added in fix18
+		assertEquals(1, validationInfo.getTotalNumberOfErrors());
 	}
 	
 	public void testItracWMH307_5() throws Exception { 
@@ -392,7 +393,8 @@ public class TestHipaaITrac_300To350 extends HIPAABaseTest {
 		// and validates message further for errors.
 		HipaaConfigMock.setValue(HIPAAConstants.ROUNDOFF_PATTERN_KEY, null);
 		HIPAAMessageValidationInfo validationInfo = validateMessageAndGetValidationInfo(itracWMH307_5);
-		assertEquals(0, validationInfo.getTotalNumberOfErrors());
+		// Updated error count for N403 validation added in fix18
+		assertEquals(1, validationInfo.getTotalNumberOfErrors());
 	}
 	
 	public void testItracWMH307_6() throws Exception { 
@@ -401,7 +403,8 @@ public class TestHipaaITrac_300To350 extends HIPAABaseTest {
 		// NM1_2010AB of Loop_2010AB is not present but NM1_2010AC of Loop_2010AC is present and validation doesn't fail 
 		// and validates message further for errors.
 		HIPAAMessageValidationInfo validationInfo = validateMessageAndGetValidationInfo(itracWMH307_6);
-		assertEquals(0, validationInfo.getTotalNumberOfErrors());
+		// Updated error count for N403 validation added in fix18
+		assertEquals(1, validationInfo.getTotalNumberOfErrors());
 		
 	}
 	
@@ -411,7 +414,8 @@ public class TestHipaaITrac_300To350 extends HIPAABaseTest {
 		// NM1_2310A of Loop_2310A is not present but NM1_2310B of Loop_2310B is present and validation doesn't fail 
 		// and validates message further for errors.
 		HIPAAMessageValidationInfo validationInfo = validateMessageAndGetValidationInfo(itracWMH307_7);
-		assertEquals(0, validationInfo.getTotalNumberOfErrors());
+		// Updated error count for N403 validation added in fix18
+		assertEquals(1, validationInfo.getTotalNumberOfErrors());
 	}
 	
 	public void testItracWMH307_8() throws Exception { 
@@ -436,7 +440,7 @@ public class TestHipaaITrac_300To350 extends HIPAABaseTest {
 	public void testitracWMH318() throws Exception {
 		HIPAAMessageValidationInfo validationInfo = validateMessageAndGetValidationInfo(itracWMH318);
 		// Updated for the changes done as part of issue WMH-542 issue 7
-		assertEquals(3, validationInfo.getTotalNumberOfErrors());
+		assertEquals(4, validationInfo.getTotalNumberOfErrors()); // N403 validation added in fix18
 		HIPAAInterchangeValidationInfo interchangeValidationInfo = validationInfo.getInterchangeInfoList().iterator()
 				.next();
 		HIPAAGroupValidationInfo groupValidationInfo = interchangeValidationInfo.getGroupInfoList().iterator().next();
@@ -516,7 +520,8 @@ public class TestHipaaITrac_300To350 extends HIPAABaseTest {
 	public void testitracWMH305() throws Exception {
 		HIPAAMessageValidationInfo validationInfo = validateMessageAndGetValidationInfo(itracWMH305);
 		// Updated for the changes done as part of issue WMH-542 issue 7
-		assertEquals(1, validationInfo.getTotalNumberOfErrors());
+		// N403 validation added in fix18
+		assertEquals(2, validationInfo.getTotalNumberOfErrors());
 		HIPAAInterchangeValidationInfo interchangeValidationInfo = validationInfo.getInterchangeInfoList().iterator()
 				.next();
 		HIPAAGroupValidationInfo groupValidationInfo = interchangeValidationInfo.getGroupInfoList().iterator().next();
@@ -529,14 +534,15 @@ public class TestHipaaITrac_300To350 extends HIPAABaseTest {
 	public void testitracWMH305_1() throws Exception {
 		HIPAAMessageValidationInfo validationInfo = validateMessageAndGetValidationInfo(itracWMH305_1);
 		// Updated for the changes done as part of issue WMH-542 issue 7
-		assertEquals(2, validationInfo.getTotalNumberOfErrors());
+		// Updated error count for N403 validation added in fix18
+		assertEquals(3, validationInfo.getTotalNumberOfErrors());
 		HIPAAInterchangeValidationInfo interchangeValidationInfo = validationInfo.getInterchangeInfoList().iterator()
 				.next();
 		HIPAAGroupValidationInfo groupValidationInfo = interchangeValidationInfo.getGroupInfoList().iterator().next();
 		HIPAATransactionValidationInfo transactionValidationInfo = groupValidationInfo.getTransactionInfoList()
 				.iterator().next();
-		HIPAASegmentValidationInfo segmentValidationInfo = transactionValidationInfo.getSegmentInfoList().iterator()
-				.next();
+		// Updated for N403 validation added in fix18
+		HIPAASegmentValidationInfo segmentValidationInfo = transactionValidationInfo.getSegmentInfoList().get(1);
 		HIPAADataElementValidationInfo dataElementValidationInfo = segmentValidationInfo.getDataElementInfoList()
 				.iterator().next();
 		Set<HipaaError> errors = dataElementValidationInfo.getErrors();
@@ -551,14 +557,14 @@ public class TestHipaaITrac_300To350 extends HIPAABaseTest {
 	public void testitracWMH306() throws Exception {
 		HIPAAMessageValidationInfo validationInfo = validateMessageAndGetValidationInfo(itracWMH306);
 		// Updated for the changes done as part of issue WMH-542 issue 7
-		assertEquals(2, validationInfo.getTotalNumberOfErrors());
+		assertEquals(3, validationInfo.getTotalNumberOfErrors()); // N403 validation added in fix18
 		HIPAAInterchangeValidationInfo interchangeValidationInfo = validationInfo.getInterchangeInfoList().iterator()
 				.next();
 		HIPAAGroupValidationInfo groupValidationInfo = interchangeValidationInfo.getGroupInfoList().iterator().next();
 		HIPAATransactionValidationInfo transactionValidationInfo = groupValidationInfo.getTransactionInfoList()
 				.iterator().next();
-		HIPAASegmentValidationInfo segmentValidationInfo = transactionValidationInfo.getSegmentInfoList().iterator()
-				.next();
+		// N403 validation added in fix18
+		HIPAASegmentValidationInfo segmentValidationInfo = transactionValidationInfo.getSegmentInfoList().get(1);
 		HIPAADataElementValidationInfo dataElementValidationInfo = segmentValidationInfo.getDataElementInfoList()
 				.iterator().next();
 		Set<HipaaError> errors = dataElementValidationInfo.getErrors();
@@ -576,7 +582,8 @@ public class TestHipaaITrac_300To350 extends HIPAABaseTest {
 		String[] message_999 = (String[]) ValuesEmulator.get(validateOutput, "999");
 		String faSegments = message_999[0].substring(message_999[0].indexOf("ST*"), message_999[0].indexOf("GE*"));
 		// Updated for the changes done as part of issue WMH-542 issue 7
-		String expected999 = "ST*999*0001*005010X231A1~AK1*HC*20213*005010X224A2~AK2*837*0002*005010X224A2~IK3*NM1*17*2010*8~IK4*4*1036*I9~CTX*SITUATIONAL TRIGGER*NM1*17*2010*2*1065~IK5*R*I5~AK9*R*1*1*0~SE*9*0001~";
+		// N403 validation added in fix18
+		String expected999 = "ST*999*0001*005010X231A1~AK1*HC*20213*005010X224A2~AK2*837*0002*005010X224A2~IK3*N4*9*2010*8~IK4*3*116*I12*33111~IK3*NM1*17*2010*8~IK4*4*1036*I9~CTX*SITUATIONAL TRIGGER*NM1*17*2010*2*1065~IK5*R*I5~AK9*R*1*1*0~SE*11*0001~";
 		assertEquals(expected999, faSegments);
 	}
 

@@ -725,7 +725,9 @@ public class TestHipaaITrac_51To189 extends HIPAABaseTest {
 		HIPAAInterchangeValidationInfo interchangeValidationInfo = validationInfo.getInterchangeInfoList().iterator().next();
 		HIPAAGroupValidationInfo groupValidationInfo = interchangeValidationInfo.getGroupInfoList().iterator().next();
 		HIPAATransactionValidationInfo transactionValidationInfo = groupValidationInfo.getTransactionInfoList().iterator().next();
-		HIPAASegmentValidationInfo segmentValidationInfo = transactionValidationInfo.getSegmentInfoList().iterator().next();
+		Iterator<HIPAASegmentValidationInfo> itr = transactionValidationInfo.getSegmentInfoList().iterator();
+		itr.next(); // N403 validation added in fix18
+		HIPAASegmentValidationInfo segmentValidationInfo = itr.next();
 		Set<HipaaError> errors = segmentValidationInfo.getErrors();
 		assertEquals(1, errors.size());
 		HipaaError error1 = errors.iterator().next();

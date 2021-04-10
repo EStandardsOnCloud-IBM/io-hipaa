@@ -81,13 +81,13 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 		String[] _999 = ValuesEmulator.getStringArray(validateOutput, "999");
 		HIPAAMessageValidationInfo validationInfo = HIPAAReportProcessor.getValidationInfo(xmlReport);
 		// Updated for the changes done as part of issue WMH-542 issue 7
-		assertEquals(11, validationInfo.getTotalNumberOfErrors());
+		assertEquals(12, validationInfo.getTotalNumberOfErrors()); // N403 validation added in fix18
 		// Verifying 999
 		String[] ia = (String[]) ValuesEmulator.get(validateOutput, "999");
 		String iaSegments = ia[0].substring(ia[0].indexOf("ST*"), ia[0].indexOf("GE*"));
 		// Updated for the changes done as part of issue WMH-542 issue 7
 		assertEquals(
-				"ST*999*0001*005010X231A1~AK1*HC*20213*005010X222A1~AK2*837*0021*005010X222A1~IK3*REF*11*2010*8~IK4*2*127*I12*12322222~IK3*CLM*28*2300*8~CTX*CLM01:26463774~IK4*2*782*I12*100~IK3*NM1*51*2420*8~CTX*CLM01:26463774~IK4*4*1036*I9~CTX*SITUATIONAL TRIGGER*NM1*51*2420*2*1065~IK3*REF*52*2420*8~CTX*CLM01:26463774~IK4*2*127*I12*A4C2E8~IK3*REF*54*2420*8~CTX*CLM01:26463774~IK4*2*127*I12*14525U~IK3*NM1*55*2420*8~CTX*CLM01:26463774~IK4*4*1036*I9~CTX*SITUATIONAL TRIGGER*NM1*55*2420*2*1065~IK3*REF*56*2420*8~CTX*CLM01:26463774~IK4*2*127*I12*000SLF~IK3*NM1*57*2420*8~CTX*CLM01:26463774~IK4*4*1036*I9~CTX*SITUATIONAL TRIGGER*NM1*57*2420*2*1065~IK3*REF*58*2420*8~CTX*CLM01:26463774~IK4*2*127*I12*SEF000~IK3*NM1*59*2420*8~CTX*CLM01:26463774~IK4*4*1036*I9~CTX*SITUATIONAL TRIGGER*NM1*59*2420*2*1065~IK3*REF*60*2420*8~CTX*CLM01:26463774~IK4*2*127*I12*ACD000~IK5*R*I5~AK9*R*1*1*0~SE*42*0001~",
+				"ST*999*0001*005010X231A1~AK1*HC*20213*005010X222A1~AK2*837*0021*005010X222A1~IK3*N4*10*2010*8~IK4*3*116*I12*33111~IK3*REF*11*2010*8~IK4*2*127*I12*12322222~IK3*CLM*28*2300*8~CTX*CLM01:26463774~IK4*2*782*I12*100~IK3*NM1*51*2420*8~CTX*CLM01:26463774~IK4*4*1036*I9~CTX*SITUATIONAL TRIGGER*NM1*51*2420*2*1065~IK3*REF*52*2420*8~CTX*CLM01:26463774~IK4*2*127*I12*A4C2E8~IK3*REF*54*2420*8~CTX*CLM01:26463774~IK4*2*127*I12*14525U~IK3*NM1*55*2420*8~CTX*CLM01:26463774~IK4*4*1036*I9~CTX*SITUATIONAL TRIGGER*NM1*55*2420*2*1065~IK3*REF*56*2420*8~CTX*CLM01:26463774~IK4*2*127*I12*000SLF~IK3*NM1*57*2420*8~CTX*CLM01:26463774~IK4*4*1036*I9~CTX*SITUATIONAL TRIGGER*NM1*57*2420*2*1065~IK3*REF*58*2420*8~CTX*CLM01:26463774~IK4*2*127*I12*SEF000~IK3*NM1*59*2420*8~CTX*CLM01:26463774~IK4*4*1036*I9~CTX*SITUATIONAL TRIGGER*NM1*59*2420*2*1065~IK3*REF*60*2420*8~CTX*CLM01:26463774~IK4*2*127*I12*ACD000~IK5*R*I5~AK9*R*1*1*0~SE*44*0001~",
 				iaSegments);
 	}
 	
@@ -99,7 +99,7 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 		String[] _999 = ValuesEmulator.getStringArray(validateOutput, "999");
 		HIPAAMessageValidationInfo validationInfo = HIPAAReportProcessor.getValidationInfo(xmlReport);
 		// Updated for the changes done for the missing error found as part of issue WMH-542, extra error for missing required REF segment
-		assertEquals(3, validationInfo.getTotalNumberOfErrors());
+		assertEquals(4, validationInfo.getTotalNumberOfErrors()); // N403 validation added in fix18
 
 		HIPAAInterchangeValidationInfo interchangeValidationInfo = validationInfo.getInterchangeInfoList().iterator()
 				.next();
@@ -108,9 +108,9 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 				.iterator().next();
 		List<HIPAASegmentValidationInfo> segmentInfoList = transactionValidationInfo.getSegmentInfoList();
 		// Updated for the changes done for the missing error found as part of issue WMH-542, extra error for missing required REF segment
-		assertEquals(2, segmentInfoList.size());
+		assertEquals(3, segmentInfoList.size()); // N403 validation added in fix18
 
-		HIPAADataElementValidationInfo hipaaDataElementValidationInfo = segmentInfoList.get(1).getDataElementInfoList()
+		HIPAADataElementValidationInfo hipaaDataElementValidationInfo = segmentInfoList.get(2).getDataElementInfoList()
 				.iterator().next();
 		HipaaError hipaaError = hipaaDataElementValidationInfo.getErrors().iterator().next();
 		assertEquals(HIPAAErrorCodes.ERROR_HIPAA_FIELD_INVALID_DATA, hipaaError.getErrorCode());
@@ -128,7 +128,7 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 		String iaSegments = ia[0].substring(ia[0].indexOf("ST*"), ia[0].indexOf("GE*"));
 		// Updated for the changes done for the missing error found as part of issue WMH-542, extra error for missing required REF segment
 		assertEquals(
-				"ST*999*0001*005010X231A1~AK1*HC*20213*005010X222A1~AK2*837*0021*005010X222A1~IK3*REF*11*2010*3~IK3*CLM*27*2300*8~CTX*CLM01:26463774~IK4*2*782*I12*9999999.999~IK4*2*782*I12*9999999.999~IK5*R*I5~AK9*R*1*1*0~SE*11*0001~",
+				"ST*999*0001*005010X231A1~AK1*HC*20213*005010X222A1~AK2*837*0021*005010X222A1~IK3*N4*10*2010*8~IK4*3*116*I12*33111~IK3*REF*11*2010*3~IK3*CLM*27*2300*8~CTX*CLM01:26463774~IK4*2*782*I12*9999999.999~IK4*2*782*I12*9999999.999~IK5*R*I5~AK9*R*1*1*0~SE*13*0001~",
 				iaSegments);
 	}
 	
@@ -140,7 +140,7 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 		String[] _999 = ValuesEmulator.getStringArray(validateOutput, "999");
 		HIPAAMessageValidationInfo validationInfo = HIPAAReportProcessor.getValidationInfo(xmlReport);
 		// Updated for the changes done for the missing error found as part of issue WMH-542, extra error for missing required REF segment
-		assertEquals(4, validationInfo.getTotalNumberOfErrors());
+		assertEquals(5, validationInfo.getTotalNumberOfErrors()); // N403 validation added in fix18
 
 		HIPAAInterchangeValidationInfo interchangeValidationInfo = validationInfo.getInterchangeInfoList().iterator()
 				.next();
@@ -149,10 +149,10 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 				.iterator().next();
 		List<HIPAASegmentValidationInfo> segmentInfoList = transactionValidationInfo.getSegmentInfoList();
 		// Updated for the changes done for the missing error found as part of issue WMH-542, extra error for missing required REF segment
-		assertEquals(2, segmentInfoList.size());
+		assertEquals(3, segmentInfoList.size());// N403 validation added in fix18
 
 		// Updated for the changes done for the missing error found as part of issue WMH-542, extra error for missing required REF segment
-		HIPAADataElementValidationInfo hipaaDataElementValidationInfo = segmentInfoList.get(1).getDataElementInfoList()
+		HIPAADataElementValidationInfo hipaaDataElementValidationInfo = segmentInfoList.get(2).getDataElementInfoList()
 				.iterator().next();
 		Iterator<HipaaError> hipaaErrorItr = hipaaDataElementValidationInfo.getErrors().iterator();
 		HipaaError hipaaError = hipaaErrorItr.next();
@@ -182,7 +182,7 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 		String iaSegments = ia[0].substring(ia[0].indexOf("ST*"), ia[0].indexOf("GE*"));
 		// Updated for the changes done for the missing error found as part of issue WMH-542, extra error for missing required REF segment
 		assertEquals(
-				"ST*999*0001*005010X231A1~AK1*HC*20213*005010X222A1~AK2*837*0021*005010X222A1~IK3*REF*11*2010*3~IK3*CLM*27*2300*8~CTX*CLM01:26463774~IK4*2*782*5*-999999999.99~IK4*2*782*I12*-999999999.99~IK4*2*782*I12*-999999999.99~IK5*R*I5~AK9*R*1*1*0~SE*12*0001~",
+				"ST*999*0001*005010X231A1~AK1*HC*20213*005010X222A1~AK2*837*0021*005010X222A1~IK3*N4*10*2010*8~IK4*3*116*I12*33111~IK3*REF*11*2010*3~IK3*CLM*27*2300*8~CTX*CLM01:26463774~IK4*2*782*5*-999999999.99~IK4*2*782*I12*-999999999.99~IK4*2*782*I12*-999999999.99~IK5*R*I5~AK9*R*1*1*0~SE*14*0001~",
 				iaSegments);
 	}
 	
@@ -194,7 +194,7 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 		String[] _999 = ValuesEmulator.getStringArray(validateOutput, "999");
 		HIPAAMessageValidationInfo validationInfo = HIPAAReportProcessor.getValidationInfo(xmlReport);
 		// Updated for the changes done for the missing error found as part of issue WMH-542, extra error for missing required REF segment
-		assertEquals(3, validationInfo.getTotalNumberOfErrors());
+		assertEquals(4, validationInfo.getTotalNumberOfErrors()); // N403 validation added in fix18
 
 		HIPAAInterchangeValidationInfo interchangeValidationInfo = validationInfo.getInterchangeInfoList().iterator()
 				.next();
@@ -203,10 +203,10 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 				.iterator().next();
 		List<HIPAASegmentValidationInfo> segmentInfoList = transactionValidationInfo.getSegmentInfoList();
 		// Updated for the changes done for the missing error found as part of issue WMH-542, extra error for missing required REF segment
-		assertEquals(2, segmentInfoList.size());
+		assertEquals(3, segmentInfoList.size()); // N403 validation added in fix18
 
 		// Updated for the changes done for the missing error found as part of issue WMH-542, extra error for missing required REF segment
-		HIPAADataElementValidationInfo hipaaDataElementValidationInfo = segmentInfoList.get(1).getDataElementInfoList()
+		HIPAADataElementValidationInfo hipaaDataElementValidationInfo = segmentInfoList.get(2).getDataElementInfoList()
 				.iterator().next();
 		HipaaError hipaaError = hipaaDataElementValidationInfo.getErrors().iterator().next();
 		assertEquals(HIPAAErrorCodes.ERROR_HIPAA_MAX_LENGTH, hipaaError.getErrorCode());
@@ -224,7 +224,7 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 		String iaSegments = ia[0].substring(ia[0].indexOf("ST*"), ia[0].indexOf("GE*"));
 		// Updated for the changes done for the missing error found as part of issue WMH-542, extra error for missing required REF segment
 		assertEquals(
-				"ST*999*0001*005010X231A1~AK1*HC*20213*005010X222A1~AK2*837*0021*005010X222A1~IK3*REF*11*2010*3~IK3*CLM*27*2300*8~CTX*CLM01:26463774~IK4*2*782*5*999999999~IK4*2*782*I12*999999999~IK5*R*I5~AK9*R*1*1*0~SE*11*0001~",
+				"ST*999*0001*005010X231A1~AK1*HC*20213*005010X222A1~AK2*837*0021*005010X222A1~IK3*N4*10*2010*8~IK4*3*116*I12*33111~IK3*REF*11*2010*3~IK3*CLM*27*2300*8~CTX*CLM01:26463774~IK4*2*782*5*999999999~IK4*2*782*I12*999999999~IK5*R*I5~AK9*R*1*1*0~SE*13*0001~",
 				iaSegments);
 	}
 	
@@ -236,7 +236,7 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 		String[] _999 = ValuesEmulator.getStringArray(validateOutput, "999");
 		HIPAAMessageValidationInfo validationInfo = HIPAAReportProcessor.getValidationInfo(xmlReport);
 		// Updated for the changes done for the missing error found as part of issue WMH-542, extra error for missing required REF segment
-		assertEquals(4, validationInfo.getTotalNumberOfErrors());
+		assertEquals(5, validationInfo.getTotalNumberOfErrors()); // N403 validation added in fix18
 
 		HIPAAInterchangeValidationInfo interchangeValidationInfo = validationInfo.getInterchangeInfoList().iterator()
 				.next();
@@ -245,10 +245,10 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 				.iterator().next();
 		List<HIPAASegmentValidationInfo> segmentInfoList = transactionValidationInfo.getSegmentInfoList();
 		// Updated for the changes done for the missing error found as part of issue WMH-542, extra error for missing required REF segment
-		assertEquals(2, segmentInfoList.size());
+		assertEquals(3, segmentInfoList.size()); // N403 validation added in fix18
 
 		// Updated for the changes done for the missing error found as part of issue WMH-542, extra error for missing required REF segment
-		HIPAADataElementValidationInfo hipaaDataElementValidationInfo = segmentInfoList.get(1).getDataElementInfoList()
+		HIPAADataElementValidationInfo hipaaDataElementValidationInfo = segmentInfoList.get(2).getDataElementInfoList()
 				.iterator().next();
 		Iterator<HipaaError> hipaaErrorItr = hipaaDataElementValidationInfo.getErrors().iterator();
 		HipaaError hipaaError = hipaaErrorItr.next();
@@ -278,7 +278,7 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 		String iaSegments = ia[0].substring(ia[0].indexOf("ST*"), ia[0].indexOf("GE*"));
 		// Updated for the changes done for the missing error found as part of issue WMH-542, extra error for missing required REF segment
 		assertEquals(
-				"ST*999*0001*005010X231A1~AK1*HC*20213*005010X222A1~AK2*837*0021*005010X222A1~IK3*REF*11*2010*3~IK3*CLM*27*2300*8~CTX*CLM01:26463774~IK4*2*782*5*-999999999~IK4*2*782*I12*-999999999~IK4*2*782*I12*-999999999~IK5*R*I5~AK9*R*1*1*0~SE*12*0001~",
+				"ST*999*0001*005010X231A1~AK1*HC*20213*005010X222A1~AK2*837*0021*005010X222A1~IK3*N4*10*2010*8~IK4*3*116*I12*33111~IK3*REF*11*2010*3~IK3*CLM*27*2300*8~CTX*CLM01:26463774~IK4*2*782*5*-999999999~IK4*2*782*I12*-999999999~IK4*2*782*I12*-999999999~IK5*R*I5~AK9*R*1*1*0~SE*14*0001~",
 				iaSegments);
 	}
 	
@@ -290,7 +290,7 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 		String[] _999 = ValuesEmulator.getStringArray(validateOutput, "999");
 		HIPAAMessageValidationInfo validationInfo = HIPAAReportProcessor.getValidationInfo(xmlReport);
 		// Updated for the changes done for the missing error found as part of issue WMH-542, extra error for missing required REF segment
-		assertEquals(3, validationInfo.getTotalNumberOfErrors());
+		assertEquals(4, validationInfo.getTotalNumberOfErrors()); // N403 validation added in fix18
 
 		HIPAAInterchangeValidationInfo interchangeValidationInfo = validationInfo.getInterchangeInfoList().iterator()
 				.next();
@@ -299,10 +299,10 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 				.iterator().next();
 		List<HIPAASegmentValidationInfo> segmentInfoList = transactionValidationInfo.getSegmentInfoList();
 		// Updated for the changes done for the missing error found as part of issue WMH-542, extra error for missing required REF segment
-		assertEquals(2, segmentInfoList.size());
+		assertEquals(3, segmentInfoList.size()); // N403 validation added in fix18
 
 		// Updated for the changes done for the missing error found as part of issue WMH-542, extra error for missing required REF segment
-		HIPAADataElementValidationInfo hipaaDataElementValidationInfo = segmentInfoList.get(1).getDataElementInfoList()
+		HIPAADataElementValidationInfo hipaaDataElementValidationInfo = segmentInfoList.get(2).getDataElementInfoList()
 				.iterator().next();
 		HipaaError hipaaError = hipaaDataElementValidationInfo.getErrors().iterator().next();
 		assertEquals(HIPAAErrorCodes.ERROR_HIPAA_FIELD_INVALID_DATA, hipaaError.getErrorCode());
@@ -320,7 +320,7 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 		String iaSegments = ia[0].substring(ia[0].indexOf("ST*"), ia[0].indexOf("GE*"));
 		// Updated for the changes done for the missing error found as part of issue WMH-542, extra error for missing required REF segment
 		assertEquals(
-				"ST*999*0001*005010X231A1~AK1*HC*20213*005010X222A1~AK2*837*0021*005010X222A1~IK3*REF*11*2010*3~IK3*CLM*27*2300*8~CTX*CLM01:26463774~IK4*2*782*I12*-99999999~IK4*2*782*I12*-99999999~IK5*R*I5~AK9*R*1*1*0~SE*11*0001~",
+				"ST*999*0001*005010X231A1~AK1*HC*20213*005010X222A1~AK2*837*0021*005010X222A1~IK3*N4*10*2010*8~IK4*3*116*I12*33111~IK3*REF*11*2010*3~IK3*CLM*27*2300*8~CTX*CLM01:26463774~IK4*2*782*I12*-99999999~IK4*2*782*I12*-99999999~IK5*R*I5~AK9*R*1*1*0~SE*13*0001~",
 				iaSegments);
 	}
 	
@@ -332,7 +332,7 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 		String[] _999 = ValuesEmulator.getStringArray(validateOutput, "999");
 		HIPAAMessageValidationInfo validationInfo = HIPAAReportProcessor.getValidationInfo(xmlReport);
 		// Updated for the changes done for the missing error found as part of issue WMH-542, extra error for missing required REF segment
-		assertEquals(3, validationInfo.getTotalNumberOfErrors());
+		assertEquals(4, validationInfo.getTotalNumberOfErrors()); // N403 validation added in fix18
 
 		HIPAAInterchangeValidationInfo interchangeValidationInfo = validationInfo.getInterchangeInfoList().iterator()
 				.next();
@@ -341,10 +341,10 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 				.iterator().next();
 		List<HIPAASegmentValidationInfo> segmentInfoList = transactionValidationInfo.getSegmentInfoList();
 		// Updated for the changes done for the missing error found as part of issue WMH-542, extra error for missing required REF segment
-		assertEquals(2, segmentInfoList.size());	
+		assertEquals(3, segmentInfoList.size()); // N403 validation added in fix18
 		
 		// Updated for the changes done for the missing error found as part of issue WMH-542, extra error for missing required REF segment
-		HIPAADataElementValidationInfo hipaaDataElementValidationInfo = segmentInfoList.get(1).getDataElementInfoList()
+		HIPAADataElementValidationInfo hipaaDataElementValidationInfo = segmentInfoList.get(2).getDataElementInfoList()
 				.iterator().next();
 		HipaaError hipaaError = hipaaDataElementValidationInfo.getErrors().iterator().next();
 		assertEquals(HIPAAErrorCodes.ERROR_HIPAA_FIELD_INVALID_DATA, hipaaError.getErrorCode());
@@ -361,7 +361,7 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 		String[] ia = (String[]) ValuesEmulator.get(validateOutput, "999");
 		String iaSegments = ia[0].substring(ia[0].indexOf("ST*"), ia[0].indexOf("GE*"));
 		assertEquals(
-				"ST*999*0001*005010X231A1~AK1*HC*20213*005010X222A1~AK2*837*0021*005010X222A1~IK3*REF*11*2010*3~IK3*CLM*27*2300*8~CTX*CLM01:26463774~IK4*2*782*I12*-9999999.99~IK4*2*782*I12*-9999999.99~IK5*R*I5~AK9*R*1*1*0~SE*11*0001~",
+				"ST*999*0001*005010X231A1~AK1*HC*20213*005010X222A1~AK2*837*0021*005010X222A1~IK3*N4*10*2010*8~IK4*3*116*I12*33111~IK3*REF*11*2010*3~IK3*CLM*27*2300*8~CTX*CLM01:26463774~IK4*2*782*I12*-9999999.99~IK4*2*782*I12*-9999999.99~IK5*R*I5~AK9*R*1*1*0~SE*13*0001~",
 				iaSegments);
 	}
 	
@@ -373,7 +373,7 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 		String[] _999 = ValuesEmulator.getStringArray(validateOutput, "999");
 		HIPAAMessageValidationInfo validationInfo = HIPAAReportProcessor.getValidationInfo(xmlReport);
 		// Updated for the changes done for the missing error found as part of issue WMH-542, extra error for missing required REF segment
-		assertEquals(2, validationInfo.getTotalNumberOfErrors());
+		assertEquals(3, validationInfo.getTotalNumberOfErrors()); // N403 validation added in fix18
 	}
 	
 	public void test_2300_CLM02_MaxLenExceed_error2() throws Exception {
@@ -384,7 +384,7 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 		String[] _999 = ValuesEmulator.getStringArray(validateOutput, "999");
 		HIPAAMessageValidationInfo validationInfo = HIPAAReportProcessor.getValidationInfo(xmlReport);
 		// Updated for the changes done for the missing error found as part of issue WMH-542, extra error for missing required REF segment
-		assertEquals(3, validationInfo.getTotalNumberOfErrors());
+		assertEquals(4, validationInfo.getTotalNumberOfErrors()); // N403 validation added in fix18
 
 		HIPAAInterchangeValidationInfo interchangeValidationInfo = validationInfo.getInterchangeInfoList().iterator()
 				.next();
@@ -393,10 +393,10 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 				.iterator().next();
 		List<HIPAASegmentValidationInfo> segmentInfoList = transactionValidationInfo.getSegmentInfoList();
 		// Updated for the changes done for the missing error found as part of issue WMH-542, extra error for missing required REF segment
-		assertEquals(2, segmentInfoList.size());
+		assertEquals(3, segmentInfoList.size()); // N403 validation added in fix18
 
 		// Updated for the changes done for the missing error found as part of issue WMH-542, extra error for missing required REF segment
-		HIPAADataElementValidationInfo hipaaDataElementValidationInfo = segmentInfoList.get(1).getDataElementInfoList()
+		HIPAADataElementValidationInfo hipaaDataElementValidationInfo = segmentInfoList.get(2).getDataElementInfoList()
 				.iterator().next();
 		HipaaError hipaaError = hipaaDataElementValidationInfo.getErrors().iterator().next();
 		assertEquals(HIPAAErrorCodes.ERROR_HIPAA_MAX_LENGTH, hipaaError.getErrorCode());
@@ -414,7 +414,7 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 		String iaSegments = ia[0].substring(ia[0].indexOf("ST*"), ia[0].indexOf("GE*"));
 		// Updated for the changes done for the missing error found as part of issue WMH-542, extra error for missing required REF segment
 		assertEquals(
-				"ST*999*0001*005010X231A1~AK1*HC*20213*005010X222A1~AK2*837*0021*005010X222A1~IK3*REF*11*2010*3~IK3*CLM*27*2300*8~CTX*CLM01:26463774~IK4*2*782*5*100000000000~IK4*2*782*I12*100000000000~IK5*R*I5~AK9*R*1*1*0~SE*11*0001~",
+				"ST*999*0001*005010X231A1~AK1*HC*20213*005010X222A1~AK2*837*0021*005010X222A1~IK3*N4*10*2010*8~IK4*3*116*I12*33111~IK3*REF*11*2010*3~IK3*CLM*27*2300*8~CTX*CLM01:26463774~IK4*2*782*5*100000000000~IK4*2*782*I12*100000000000~IK5*R*I5~AK9*R*1*1*0~SE*13*0001~",
 				iaSegments);
 	}
 
@@ -466,7 +466,7 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 		// System.out.println(xmlReport);
 		String[] _999 = ValuesEmulator.getStringArray(validateOutput, "999");
 		HIPAAMessageValidationInfo validationInfo = HIPAAReportProcessor.getValidationInfo(xmlReport);
-		assertEquals(1, validationInfo.getTotalNumberOfErrors());
+		assertEquals(2, validationInfo.getTotalNumberOfErrors());  // N403 validation added in fix18
 
 		HIPAAInterchangeValidationInfo interchangeValidationInfo = validationInfo.getInterchangeInfoList().iterator()
 				.next();
@@ -474,9 +474,9 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 		HIPAATransactionValidationInfo transactionValidationInfo = groupValidationInfo.getTransactionInfoList()
 				.iterator().next();
 		List<HIPAASegmentValidationInfo> segmentInfoList = transactionValidationInfo.getSegmentInfoList();
-		assertEquals(1, segmentInfoList.size());
+		assertEquals(2, segmentInfoList.size());  // N403 validation added in fix18
 
-		HIPAADataElementValidationInfo hipaaDataElementValidationInfo = segmentInfoList.get(0).getDataElementInfoList()
+		HIPAADataElementValidationInfo hipaaDataElementValidationInfo = segmentInfoList.get(1).getDataElementInfoList()
 				.iterator().next();
 		HipaaError hipaaError = hipaaDataElementValidationInfo.getErrors().iterator().next();
 		assertEquals(HIPAAErrorCodes.ERROR_HIPAA_FIELD_INVALID_CODE, hipaaError.getErrorCode());
@@ -494,7 +494,7 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 		String[] ia = (String[]) ValuesEmulator.get(validateOutput, "999");
 		String iaSegments = ia[0].substring(ia[0].indexOf("ST*"), ia[0].indexOf("GE*"));
 		assertEquals(
-				"ST*999*0001*005010X231A1~AK1*HC*20213*005010X222A1~AK2*837*0021*005010X222A1~IK3*REF*29*2300*8~CTX*CLM01:26463774~IK4*2*127*7*INVALID~IK5*R*I5~AK9*R*1*1*0~SE*9*0001~",
+				"ST*999*0001*005010X231A1~AK1*HC*20213*005010X222A1~AK2*837*0021*005010X222A1~IK3*N4*10*2010*8~IK4*3*116*I12*33111~IK3*REF*29*2300*8~CTX*CLM01:26463774~IK4*2*127*7*INVALID~IK5*R*I5~AK9*R*1*1*0~SE*11*0001~",
 				iaSegments);
 	}
 
@@ -504,7 +504,7 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 		String xmlReport = ValuesEmulator.getString(validateOutput, "XML_Report");
 		System.out.println(xmlReport);
 		HIPAAMessageValidationInfo validationInfo = HIPAAReportProcessor.getValidationInfo(xmlReport);
-		assertEquals(2, validationInfo.getTotalNumberOfErrors());
+		assertEquals(3, validationInfo.getTotalNumberOfErrors());  // N403 validation added in fix18
 
 		HIPAAInterchangeValidationInfo interchangeValidationInfo = validationInfo.getInterchangeInfoList().iterator()
 				.next();
@@ -512,9 +512,9 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 		HIPAATransactionValidationInfo transactionValidationInfo = groupValidationInfo.getTransactionInfoList()
 				.iterator().next();
 		List<HIPAASegmentValidationInfo> segmentInfoList = transactionValidationInfo.getSegmentInfoList();
-		assertEquals(2, segmentInfoList.size());
+		assertEquals(3, segmentInfoList.size());  // N403 validation added in fix18
 
-		HIPAADataElementValidationInfo hipaaDataElementValidationInfo = segmentInfoList.get(1).getDataElementInfoList()
+		HIPAADataElementValidationInfo hipaaDataElementValidationInfo = segmentInfoList.get(2).getDataElementInfoList()
 				.iterator().next();
 		HipaaError hipaaError = hipaaDataElementValidationInfo.getErrors().iterator().next();
 		assertEquals(HIPAAErrorCodes.ERROR_HIPAA_FIELD_INVALID_DATA, hipaaError.getErrorCode());
@@ -531,7 +531,7 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 		String[] ia = (String[]) ValuesEmulator.get(validateOutput, "999");
 		String iaSegments = ia[0].substring(ia[0].indexOf("ST*"), ia[0].indexOf("GE*"));
 		assertEquals(
-				"ST*999*0001*005010X231A1~AK1*HC*20213*005010X222A1~AK2*837*0021*005010X222A1~IK3*AMT*31*2320*8~CTX*CLM01:26463774~IK4*2*782*I12*0~IK3*SVD*42*2430*8~CTX*CLM01:26463774~IK4*5*380*I12*3.9997~IK5*R*I5~AK9*R*1*1*0~SE*12*0001~",
+				"ST*999*0001*005010X231A1~AK1*HC*20213*005010X222A1~AK2*837*0021*005010X222A1~IK3*N4*10*2010*8~IK4*3*116*I12*33111~IK3*AMT*31*2320*8~CTX*CLM01:26463774~IK4*2*782*I12*0~IK3*SVD*42*2430*8~CTX*CLM01:26463774~IK4*5*380*I12*3.9997~IK5*R*I5~AK9*R*1*1*0~SE*14*0001~",
 				iaSegments);
 	}
 
@@ -541,7 +541,7 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 		String xmlReport = ValuesEmulator.getString(validateOutput, "XML_Report");
 		//System.out.println(xmlReport);
 		HIPAAMessageValidationInfo validationInfo = HIPAAReportProcessor.getValidationInfo(xmlReport);
-		assertEquals(1, validationInfo.getTotalNumberOfErrors());
+		assertEquals(2, validationInfo.getTotalNumberOfErrors()); // N403 validation added in fix18
 /*
 		HIPAAInterchangeValidationInfo interchangeValidationInfo = validationInfo.getInterchangeInfoList().iterator()
 				.next();
@@ -580,7 +580,7 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 		System.out.println(xmlReport);
 		String[] _999 = ValuesEmulator.getStringArray(validateOutput, "999");
 		HIPAAMessageValidationInfo validationInfo = HIPAAReportProcessor.getValidationInfo(xmlReport);
-		assertEquals(2, validationInfo.getTotalNumberOfErrors());
+		assertEquals(3, validationInfo.getTotalNumberOfErrors());  // N403 validation added in fix18
 
 		HIPAAInterchangeValidationInfo interchangeValidationInfo = validationInfo.getInterchangeInfoList().iterator()
 				.next();
@@ -588,9 +588,9 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 		HIPAATransactionValidationInfo transactionValidationInfo = groupValidationInfo.getTransactionInfoList()
 				.iterator().next();
 		List<HIPAASegmentValidationInfo> segmentInfoList = transactionValidationInfo.getSegmentInfoList();
-		assertEquals(2, segmentInfoList.size());
+		assertEquals(3, segmentInfoList.size());  // N403 validation added in fix18
 
-		HIPAADataElementValidationInfo hipaaDataElementValidationInfo = segmentInfoList.get(1).getDataElementInfoList()
+		HIPAADataElementValidationInfo hipaaDataElementValidationInfo = segmentInfoList.get(2).getDataElementInfoList()
 				.iterator().next();
 		HipaaError hipaaError = hipaaDataElementValidationInfo.getErrors().iterator().next();
 		assertEquals(HIPAAErrorCodes.ERROR_HIPAA_SITUATIONAL_REQUIRED, hipaaError.getErrorCode());
@@ -608,7 +608,7 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 		String[] ia = (String[]) ValuesEmulator.get(validateOutput, "999");
 		String iaSegments = ia[0].substring(ia[0].indexOf("ST*"), ia[0].indexOf("GE*"));
 		assertEquals(
-				"ST*999*0001*005010X231A1~AK1*HC*20213*005010X222A1~AK2*837*0021*005010X222A1~IK3*AMT*31*2320*8~CTX*CLM01:26463774~IK4*2*782*I12*0~IK3*REF*41*2420*8~CTX*CLM01:26463774~IK4*4**I13~CTX*SITUATIONAL TRIGGER*REF*41*2420*1*128~IK5*R*I5~AK9*R*1*1*0~SE*13*0001~",
+				"ST*999*0001*005010X231A1~AK1*HC*20213*005010X222A1~AK2*837*0021*005010X222A1~IK3*N4*10*2010*8~IK4*3*116*I12*33111~IK3*AMT*31*2320*8~CTX*CLM01:26463774~IK4*2*782*I12*0~IK3*REF*41*2420*8~CTX*CLM01:26463774~IK4*4**I13~CTX*SITUATIONAL TRIGGER*REF*41*2420*1*128~IK5*R*I5~AK9*R*1*1*0~SE*15*0001~",
 				iaSegments);
 	}
 
@@ -619,7 +619,7 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 		System.out.println(xmlReport);
 		String[] _999 = ValuesEmulator.getStringArray(validateOutput, "999");
 		HIPAAMessageValidationInfo validationInfo = HIPAAReportProcessor.getValidationInfo(xmlReport);
-		assertEquals(2, validationInfo.getTotalNumberOfErrors());
+		assertEquals(3, validationInfo.getTotalNumberOfErrors());  // N403 validation added in fix18
 
 		HIPAAInterchangeValidationInfo interchangeValidationInfo = validationInfo.getInterchangeInfoList().iterator()
 				.next();
@@ -627,9 +627,9 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 		HIPAATransactionValidationInfo transactionValidationInfo = groupValidationInfo.getTransactionInfoList()
 				.iterator().next();
 		List<HIPAASegmentValidationInfo> segmentInfoList = transactionValidationInfo.getSegmentInfoList();
-		assertEquals(2, segmentInfoList.size());
+		assertEquals(3, segmentInfoList.size());  // N403 validation added in fix18
 
-		HIPAADataElementValidationInfo hipaaDataElementValidationInfo = segmentInfoList.get(1).getDataElementInfoList()
+		HIPAADataElementValidationInfo hipaaDataElementValidationInfo = segmentInfoList.get(2).getDataElementInfoList()
 				.iterator().next();
 		HipaaError hipaaError = hipaaDataElementValidationInfo.getErrors().iterator().next();
 		assertEquals(HIPAAErrorCodes.ERROR_HIPAA_FIELD_INVALID_DATA, hipaaError.getErrorCode());
@@ -647,7 +647,7 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 		String[] ia = (String[]) ValuesEmulator.get(validateOutput, "999");
 		String iaSegments = ia[0].substring(ia[0].indexOf("ST*"), ia[0].indexOf("GE*"));
 		assertEquals(
-				"ST*999*0001*005010X231A1~AK1*HC*20213*005010X222A1~AK2*837*0021*005010X222A1~IK3*AMT*30*2320*8~CTX*CLM01:26463774~IK4*2*782*I12*0~IK3*HCP*39*2400*8~CTX*CLM01:26463774~IK4*12*380*I12*12.3456~IK5*R*I5~AK9*R*1*1*0~SE*12*0001~",
+				"ST*999*0001*005010X231A1~AK1*HC*20213*005010X222A1~AK2*837*0021*005010X222A1~IK3*N4*10*2010*8~IK4*3*116*I12*33111~IK3*AMT*30*2320*8~CTX*CLM01:26463774~IK4*2*782*I12*0~IK3*HCP*39*2400*8~CTX*CLM01:26463774~IK4*12*380*I12*12.3456~IK5*R*I5~AK9*R*1*1*0~SE*14*0001~",
 				iaSegments);
 	}
 	
@@ -658,7 +658,7 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 		System.out.println(xmlReport);
 		String[] _999 = ValuesEmulator.getStringArray(validateOutput, "999");
 		HIPAAMessageValidationInfo validationInfo = HIPAAReportProcessor.getValidationInfo(xmlReport);
-		assertEquals(2, validationInfo.getTotalNumberOfErrors());
+		assertEquals(3, validationInfo.getTotalNumberOfErrors());  // N403 validation added in fix18
 
 		HIPAAInterchangeValidationInfo interchangeValidationInfo = validationInfo.getInterchangeInfoList().iterator()
 				.next();
@@ -666,9 +666,9 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 		HIPAATransactionValidationInfo transactionValidationInfo = groupValidationInfo.getTransactionInfoList()
 				.iterator().next();
 		List<HIPAASegmentValidationInfo> segmentInfoList = transactionValidationInfo.getSegmentInfoList();
-		assertEquals(2, segmentInfoList.size());
+		assertEquals(3, segmentInfoList.size());  // N403 validation added in fix18
 
-		HIPAADataElementValidationInfo hipaaDataElementValidationInfo = segmentInfoList.get(1).getDataElementInfoList()
+		HIPAADataElementValidationInfo hipaaDataElementValidationInfo = segmentInfoList.get(2).getDataElementInfoList()
 				.iterator().next();
 		HipaaError hipaaError = hipaaDataElementValidationInfo.getErrors().iterator().next();
 		assertEquals(HIPAAErrorCodes.ERROR_HIPAA_FIELD_INVALID_DATA, hipaaError.getErrorCode());
@@ -686,7 +686,7 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 		String[] ia = (String[]) ValuesEmulator.get(validateOutput, "999");
 		String iaSegments = ia[0].substring(ia[0].indexOf("ST*"), ia[0].indexOf("GE*"));
 		assertEquals(
-				"ST*999*0001*005010X231A1~AK1*HC*20213*005010X222A1~AK2*837*0021*005010X222A1~IK3*AMT*30*2320*8~CTX*CLM01:26463774~IK4*2*782*I12*0~IK3*HCP*39*2400*8~CTX*CLM01:26463774~IK4*12*380*I12*1223456789~IK5*R*I5~AK9*R*1*1*0~SE*12*0001~",
+				"ST*999*0001*005010X231A1~AK1*HC*20213*005010X222A1~AK2*837*0021*005010X222A1~IK3*N4*10*2010*8~IK4*3*116*I12*33111~IK3*AMT*30*2320*8~CTX*CLM01:26463774~IK4*2*782*I12*0~IK3*HCP*39*2400*8~CTX*CLM01:26463774~IK4*12*380*I12*1223456789~IK5*R*I5~AK9*R*1*1*0~SE*14*0001~",
 				iaSegments);
 	}
 
@@ -698,7 +698,7 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 		System.out.println(xmlReport);
 		String[] _999 = ValuesEmulator.getStringArray(validateOutput, "999");
 		HIPAAMessageValidationInfo validationInfo = HIPAAReportProcessor.getValidationInfo(xmlReport);
-		assertEquals(2, validationInfo.getTotalNumberOfErrors());
+		assertEquals(3, validationInfo.getTotalNumberOfErrors());  // N403 validation added in fix18
 
 		HIPAAInterchangeValidationInfo interchangeValidationInfo = validationInfo.getInterchangeInfoList().iterator()
 				.next();
@@ -706,9 +706,9 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 		HIPAATransactionValidationInfo transactionValidationInfo = groupValidationInfo.getTransactionInfoList()
 				.iterator().next();
 		List<HIPAASegmentValidationInfo> segmentInfoList = transactionValidationInfo.getSegmentInfoList();
-		assertEquals(2, segmentInfoList.size());
+		assertEquals(3, segmentInfoList.size());  // N403 validation added in fix18
 
-		HIPAADataElementValidationInfo hipaaDataElementValidationInfo = segmentInfoList.get(1).getDataElementInfoList()
+		HIPAADataElementValidationInfo hipaaDataElementValidationInfo = segmentInfoList.get(2).getDataElementInfoList()
 				.iterator().next();
 		HipaaError hipaaError = hipaaDataElementValidationInfo.getErrors().iterator().next();
 		assertEquals(HIPAAErrorCodes.ERROR_HIPAA_FIELD_INVALID_DATA, hipaaError.getErrorCode());
@@ -725,7 +725,7 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 		String[] ia = (String[]) ValuesEmulator.get(validateOutput, "999");
 		String iaSegments = ia[0].substring(ia[0].indexOf("ST*"), ia[0].indexOf("GE*"));
 		assertEquals(
-				"ST*999*0001*005010X231A1~AK1*HC*20213*005010X222A1~AK2*837*0021*005010X222A1~IK3*AMT*31*2320*8~CTX*CLM01:26463774~IK4*2*782*I12*0~IK3*SV1*44*2400*8~CTX*CLM01:26463774~IK4*4*380*I12*1.1297~IK5*R*I5~AK9*R*1*1*0~SE*12*0001~",
+				"ST*999*0001*005010X231A1~AK1*HC*20213*005010X222A1~AK2*837*0021*005010X222A1~IK3*N4*10*2010*8~IK4*3*116*I12*33111~IK3*AMT*31*2320*8~CTX*CLM01:26463774~IK4*2*782*I12*0~IK3*SV1*44*2400*8~CTX*CLM01:26463774~IK4*4*380*I12*1.1297~IK5*R*I5~AK9*R*1*1*0~SE*14*0001~",
 				iaSegments);
 	}
 
@@ -736,7 +736,7 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 		System.out.println(xmlReport);
 		String[] _999 = ValuesEmulator.getStringArray(validateOutput, "999");
 		HIPAAMessageValidationInfo validationInfo = HIPAAReportProcessor.getValidationInfo(xmlReport);
-		assertEquals(2, validationInfo.getTotalNumberOfErrors());
+		assertEquals(3, validationInfo.getTotalNumberOfErrors()); // N403 validation added in fix18
 
 		HIPAAInterchangeValidationInfo interchangeValidationInfo = validationInfo.getInterchangeInfoList().iterator()
 				.next();
@@ -744,9 +744,9 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 		HIPAATransactionValidationInfo transactionValidationInfo = groupValidationInfo.getTransactionInfoList()
 				.iterator().next();
 		List<HIPAASegmentValidationInfo> segmentInfoList = transactionValidationInfo.getSegmentInfoList();
-		assertEquals(2, segmentInfoList.size());
+		assertEquals(3, segmentInfoList.size()); // N403 validation added in fix18
 
-		HIPAADataElementValidationInfo hipaaDataElementValidationInfo = segmentInfoList.get(1).getDataElementInfoList()
+		HIPAADataElementValidationInfo hipaaDataElementValidationInfo = segmentInfoList.get(2).getDataElementInfoList()
 				.iterator().next();
 		HipaaError hipaaError = hipaaDataElementValidationInfo.getErrors().iterator().next();
 		assertEquals(HIPAAErrorCodes.ERROR_HIPAA_FIELD_INVALID_DATA, hipaaError.getErrorCode());
@@ -763,7 +763,7 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 		String[] ia = (String[]) ValuesEmulator.get(validateOutput, "999");
 		String iaSegments = ia[0].substring(ia[0].indexOf("ST*"), ia[0].indexOf("GE*"));
 		assertEquals(
-				"ST*999*0001*005010X231A1~AK1*HC*20213*005010X222A1~AK2*837*0021*005010X222A1~IK3*AMT*31*2320*8~CTX*CLM01:26463774~IK4*2*782*I12*0~IK3*SV1*38*2400*8~CTX*CLM01:26463774~IK4*2*782*I12*-40~IK5*R*I5~AK9*R*1*1*0~SE*12*0001~",
+				"ST*999*0001*005010X231A1~AK1*HC*20213*005010X222A1~AK2*837*0021*005010X222A1~IK3*N4*10*2010*8~IK4*3*116*I12*33111~IK3*AMT*31*2320*8~CTX*CLM01:26463774~IK4*2*782*I12*0~IK3*SV1*38*2400*8~CTX*CLM01:26463774~IK4*2*782*I12*-40~IK5*R*I5~AK9*R*1*1*0~SE*14*0001~",
 				iaSegments);
 	}
 
@@ -774,7 +774,7 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 		System.out.println(xmlReport);
 		String[] _999 = ValuesEmulator.getStringArray(validateOutput, "999");
 		HIPAAMessageValidationInfo validationInfo = HIPAAReportProcessor.getValidationInfo(xmlReport);
-		assertEquals(2, validationInfo.getTotalNumberOfErrors());
+		assertEquals(3, validationInfo.getTotalNumberOfErrors()); // N403 validation added in fix18
 
 		HIPAAInterchangeValidationInfo interchangeValidationInfo = validationInfo.getInterchangeInfoList().iterator()
 				.next();
@@ -782,9 +782,9 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 		HIPAATransactionValidationInfo transactionValidationInfo = groupValidationInfo.getTransactionInfoList()
 				.iterator().next();
 		List<HIPAASegmentValidationInfo> segmentInfoList = transactionValidationInfo.getSegmentInfoList();
-		assertEquals(2, segmentInfoList.size());
+		assertEquals(3, segmentInfoList.size()); // N403 validation added in fix18
 
-		HIPAADataElementValidationInfo hipaaDataElementValidationInfo = segmentInfoList.get(1).getDataElementInfoList()
+		HIPAADataElementValidationInfo hipaaDataElementValidationInfo = segmentInfoList.get(2).getDataElementInfoList()
 				.iterator().next();
 		HipaaError hipaaError = hipaaDataElementValidationInfo.getErrors().iterator().next();
 		assertEquals(HIPAAErrorCodes.ERROR_HIPAA_FIELD_INVALID_CODE, hipaaError.getErrorCode());
@@ -802,7 +802,7 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 		String[] ia = (String[]) ValuesEmulator.get(validateOutput, "999");
 		String iaSegments = ia[0].substring(ia[0].indexOf("ST*"), ia[0].indexOf("GE*"));
 		assertEquals(
-				"ST*999*0001*005010X231A1~AK1*HC*20213*005010X222A1~AK2*837*0021*005010X222A1~IK3*AMT*32*2320*8~CTX*CLM01:26463774~IK4*2*782*I12*0~IK3*REF*37*2330*8~CTX*CLM01:26463774~IK4*2*127*7*KA6663~IK5*R*I5~AK9*R*1*1*0~SE*12*0001~",
+				"ST*999*0001*005010X231A1~AK1*HC*20213*005010X222A1~AK2*837*0021*005010X222A1~IK3*N4*10*2010*8~IK4*3*116*I12*33111~IK3*AMT*32*2320*8~CTX*CLM01:26463774~IK4*2*782*I12*0~IK3*REF*37*2330*8~CTX*CLM01:26463774~IK4*2*127*7*KA6663~IK5*R*I5~AK9*R*1*1*0~SE*14*0001~",
 				iaSegments);
 	}
 
@@ -814,7 +814,7 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 		System.out.println(xmlReport);
 		String[] _999 = ValuesEmulator.getStringArray(validateOutput, "999");
 		HIPAAMessageValidationInfo validationInfo = HIPAAReportProcessor.getValidationInfo(xmlReport);
-		assertEquals(1, validationInfo.getTotalNumberOfErrors());
+		assertEquals(2, validationInfo.getTotalNumberOfErrors());  // N403 validation added in fix18
 
 		HIPAAInterchangeValidationInfo interchangeValidationInfo = validationInfo.getInterchangeInfoList().iterator()
 				.next();
@@ -822,9 +822,9 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 		HIPAATransactionValidationInfo transactionValidationInfo = groupValidationInfo.getTransactionInfoList()
 				.iterator().next();
 		List<HIPAASegmentValidationInfo> segmentInfoList = transactionValidationInfo.getSegmentInfoList();
-		assertEquals(1, segmentInfoList.size());
+		assertEquals(2, segmentInfoList.size());  // N403 validation added in fix18
 
-		HIPAADataElementValidationInfo hipaaDataElementValidationInfo = segmentInfoList.get(0).getDataElementInfoList()
+		HIPAADataElementValidationInfo hipaaDataElementValidationInfo = segmentInfoList.get(1).getDataElementInfoList()
 				.iterator().next();
 		HipaaError hipaaError = hipaaDataElementValidationInfo.getErrors().iterator().next();
 		assertEquals(HIPAAErrorCodes.ERROR_HIPAA_MISMATCH, hipaaError.getErrorCode());
@@ -842,7 +842,7 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 		String[] ia = (String[]) ValuesEmulator.get(validateOutput, "999");
 		String iaSegments = ia[0].substring(ia[0].indexOf("ST*"), ia[0].indexOf("GE*"));
 		assertEquals(
-				"ST*999*0001*005010X231A1~AK1*HC*20213*005010X222A1~AK2*837*0021*005010X222A1~IK3*AMT*31*2320*8~CTX*CLM01:26463774~IK4*2*782*I12*-1~IK5*R*I5~AK9*R*1*1*0~SE*9*0001~",
+				"ST*999*0001*005010X231A1~AK1*HC*20213*005010X222A1~AK2*837*0021*005010X222A1~IK3*N4*10*2010*8~IK4*3*116*I12*33111~IK3*AMT*31*2320*8~CTX*CLM01:26463774~IK4*2*782*I12*-1~IK5*R*I5~AK9*R*1*1*0~SE*11*0001~",
 				iaSegments);
 	}
 
@@ -853,7 +853,7 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 		// System.out.println(xmlReport);
 		String[] _999 = ValuesEmulator.getStringArray(validateOutput, "999");
 		HIPAAMessageValidationInfo validationInfo = HIPAAReportProcessor.getValidationInfo(xmlReport);
-		assertEquals(1, validationInfo.getTotalNumberOfErrors());
+		assertEquals(2, validationInfo.getTotalNumberOfErrors());  // N403 validation added in fix18
 
 		HIPAAInterchangeValidationInfo interchangeValidationInfo = validationInfo.getInterchangeInfoList().iterator()
 				.next();
@@ -861,7 +861,7 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 		HIPAATransactionValidationInfo transactionValidationInfo = groupValidationInfo.getTransactionInfoList()
 				.iterator().next();
 		List<HIPAASegmentValidationInfo> segmentInfoList = transactionValidationInfo.getSegmentInfoList();
-		assertEquals(1, segmentInfoList.size());
+		assertEquals(2, segmentInfoList.size());  // N403 validation added in fix18
 
 		HIPAADataElementValidationInfo hipaaDataElementValidationInfo = segmentInfoList.get(0).getDataElementInfoList()
 				.iterator().next();
@@ -881,7 +881,7 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 		String[] ia = (String[]) ValuesEmulator.get(validateOutput, "999");
 		String iaSegments = ia[0].substring(ia[0].indexOf("ST*"), ia[0].indexOf("GE*"));
 		assertEquals(
-				"ST*999*0001*005010X231A1~AK1*HC*20213*005010X222A1~AK2*837*0021*005010X222A1~IK3*PER*4*1000*8~IK4*6*364*I12*ext-231~IK5*R*I5~AK9*R*1*1*0~SE*8*0001~",
+				"ST*999*0001*005010X231A1~AK1*HC*20213*005010X222A1~AK2*837*0021*005010X222A1~IK3*PER*4*1000*8~IK4*6*364*I12*ext-231~IK3*N4*10*2010*8~IK4*3*116*I12*33111~IK5*R*I5~AK9*R*1*1*0~SE*10*0001~",
 				iaSegments);
 	}
 
@@ -889,10 +889,10 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 		IData validateOutput = IDataFactory.create();
 		HipaaService.getInstance().validate(getMessage(_1000A_PER03_TE_PER04_NonNumeric_error), null, validateOutput);
 		String xmlReport = ValuesEmulator.getString(validateOutput, "XML_Report");
-		// System.out.println(xmlReport);
+		 System.out.println(xmlReport);
 		String[] _999 = ValuesEmulator.getStringArray(validateOutput, "999");
 		HIPAAMessageValidationInfo validationInfo = HIPAAReportProcessor.getValidationInfo(xmlReport);
-		assertEquals(1, validationInfo.getTotalNumberOfErrors());
+		assertEquals(2, validationInfo.getTotalNumberOfErrors());  // N403 validation added in fix18
 
 		HIPAAInterchangeValidationInfo interchangeValidationInfo = validationInfo.getInterchangeInfoList().iterator()
 				.next();
@@ -900,7 +900,7 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 		HIPAATransactionValidationInfo transactionValidationInfo = groupValidationInfo.getTransactionInfoList()
 				.iterator().next();
 		List<HIPAASegmentValidationInfo> segmentInfoList = transactionValidationInfo.getSegmentInfoList();
-		assertEquals(1, segmentInfoList.size());
+		assertEquals(2, segmentInfoList.size());  // N403 validation added in fix18
 
 		HIPAADataElementValidationInfo hipaaDataElementValidationInfo = segmentInfoList.get(0).getDataElementInfoList()
 				.iterator().next();
@@ -920,7 +920,7 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 		String[] ia = (String[]) ValuesEmulator.get(validateOutput, "999");
 		String iaSegments = ia[0].substring(ia[0].indexOf("ST*"), ia[0].indexOf("GE*"));
 		assertEquals(
-				"ST*999*0001*005010X231A1~AK1*HC*20213*005010X222A1~AK2*837*0021*005010X222A1~IK3*PER*4*1000*8~IK4*4*364*I12*AAABBBCCCCD~IK5*R*I5~AK9*R*1*1*0~SE*8*0001~",
+				"ST*999*0001*005010X231A1~AK1*HC*20213*005010X222A1~AK2*837*0021*005010X222A1~IK3*PER*4*1000*8~IK4*4*364*I12*AAABBBCCCCD~IK3*N4*10*2010*8~IK4*3*116*I12*33111~IK5*R*I5~AK9*R*1*1*0~SE*10*0001~",
 				iaSegments);
 	}
 
@@ -931,7 +931,7 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 		System.out.println(xmlReport);
 		String[] _999 = ValuesEmulator.getStringArray(validateOutput, "999");
 		HIPAAMessageValidationInfo validationInfo = HIPAAReportProcessor.getValidationInfo(xmlReport);
-		assertEquals(1, validationInfo.getTotalNumberOfErrors());
+		assertEquals(2, validationInfo.getTotalNumberOfErrors());  // N403 validation added in fix18
 
 		HIPAAInterchangeValidationInfo interchangeValidationInfo = validationInfo.getInterchangeInfoList().iterator()
 				.next();
@@ -939,9 +939,9 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 		HIPAATransactionValidationInfo transactionValidationInfo = groupValidationInfo.getTransactionInfoList()
 				.iterator().next();
 		List<HIPAASegmentValidationInfo> segmentInfoList = transactionValidationInfo.getSegmentInfoList();
-		assertEquals(1, segmentInfoList.size());
+		assertEquals(2, segmentInfoList.size());  // N403 validation added in fix18
 
-		HIPAADataElementValidationInfo hipaaDataElementValidationInfo = segmentInfoList.get(0).getDataElementInfoList()
+		HIPAADataElementValidationInfo hipaaDataElementValidationInfo = segmentInfoList.get(1).getDataElementInfoList()
 				.iterator().next();
 		HipaaError hipaaError = hipaaDataElementValidationInfo.getErrors().iterator().next();
 		assertEquals(HIPAAErrorCodes.ERROR_HIPAA_FIELD_INVALID_DATA, hipaaError.getErrorCode());
@@ -958,7 +958,7 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 		String[] ia = (String[]) ValuesEmulator.get(validateOutput, "999");
 		String iaSegments = ia[0].substring(ia[0].indexOf("ST*"), ia[0].indexOf("GE*"));
 		assertEquals(
-				"ST*999*0001*005010X231A1~AK1*HC*20213*005010X222A1~AK2*837*0021*005010X222A1~IK3*CR1*33*2400*8~CTX*CLM01:26463774~IK4*6*380*I12*-10~IK5*R*I5~AK9*R*1*1*0~SE*9*0001~",
+				"ST*999*0001*005010X231A1~AK1*HC*20213*005010X222A1~AK2*837*0021*005010X222A1~IK3*N4*10*2010*8~IK4*3*116*I12*33111~IK3*CR1*33*2400*8~CTX*CLM01:26463774~IK4*6*380*I12*-10~IK5*R*I5~AK9*R*1*1*0~SE*11*0001~",
 				iaSegments);
 	}
 
@@ -969,7 +969,7 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 		// System.out.println(xmlReport);
 		String[] _999 = ValuesEmulator.getStringArray(validateOutput, "999");
 		HIPAAMessageValidationInfo validationInfo = HIPAAReportProcessor.getValidationInfo(xmlReport);
-		assertEquals(1, validationInfo.getTotalNumberOfErrors());
+		assertEquals(2, validationInfo.getTotalNumberOfErrors());  // N403 validation added in fix18
 
 		HIPAAInterchangeValidationInfo interchangeValidationInfo = validationInfo.getInterchangeInfoList().iterator()
 				.next();
@@ -977,9 +977,9 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 		HIPAATransactionValidationInfo transactionValidationInfo = groupValidationInfo.getTransactionInfoList()
 				.iterator().next();
 		List<HIPAASegmentValidationInfo> segmentInfoList = transactionValidationInfo.getSegmentInfoList();
-		assertEquals(1, segmentInfoList.size());
+		assertEquals(2, segmentInfoList.size());  // N403 validation added in fix18
 
-		HIPAADataElementValidationInfo hipaaDataElementValidationInfo = segmentInfoList.get(0).getDataElementInfoList()
+		HIPAADataElementValidationInfo hipaaDataElementValidationInfo = segmentInfoList.get(1).getDataElementInfoList()
 				.iterator().next();
 		HipaaError hipaaError = hipaaDataElementValidationInfo.getErrors().iterator().next();
 		assertEquals(HIPAAErrorCodes.ERROR_HIPAA_FIELD_INVALID_DATA, hipaaError.getErrorCode());
@@ -996,7 +996,7 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 		String[] ia = (String[]) ValuesEmulator.get(validateOutput, "999");
 		String iaSegments = ia[0].substring(ia[0].indexOf("ST*"), ia[0].indexOf("GE*"));
 		assertEquals(
-				"ST*999*0001*005010X231A1~AK1*HC*20213*005010X222A1~AK2*837*0021*005010X222A1~IK3*CR1*29*2300*8~CTX*CLM01:26463774~IK4*6*380*I12*-10~IK5*R*I5~AK9*R*1*1*0~SE*9*0001~",
+				"ST*999*0001*005010X231A1~AK1*HC*20213*005010X222A1~AK2*837*0021*005010X222A1~IK3*N4*10*2010*8~IK4*3*116*I12*33111~IK3*CR1*29*2300*8~CTX*CLM01:26463774~IK4*6*380*I12*-10~IK5*R*I5~AK9*R*1*1*0~SE*11*0001~",
 				iaSegments);
 	}
 
@@ -1007,7 +1007,7 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 		// System.out.println(xmlReport);
 		String[] _999 = ValuesEmulator.getStringArray(validateOutput, "999");
 		HIPAAMessageValidationInfo validationInfo = HIPAAReportProcessor.getValidationInfo(xmlReport);
-		assertEquals(1, validationInfo.getTotalNumberOfErrors());
+		assertEquals(2, validationInfo.getTotalNumberOfErrors());  // N403 validation added in fix18
 
 		HIPAAInterchangeValidationInfo interchangeValidationInfo = validationInfo.getInterchangeInfoList().iterator()
 				.next();
@@ -1015,9 +1015,9 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 		HIPAATransactionValidationInfo transactionValidationInfo = groupValidationInfo.getTransactionInfoList()
 				.iterator().next();
 		List<HIPAASegmentValidationInfo> segmentInfoList = transactionValidationInfo.getSegmentInfoList();
-		assertEquals(1, segmentInfoList.size());
+		assertEquals(2, segmentInfoList.size());  // N403 validation added in fix18
 
-		HIPAADataElementValidationInfo hipaaDataElementValidationInfo = segmentInfoList.get(0).getDataElementInfoList()
+		HIPAADataElementValidationInfo hipaaDataElementValidationInfo = segmentInfoList.get(1).getDataElementInfoList()
 				.iterator().next();
 		HipaaError hipaaError = hipaaDataElementValidationInfo.getErrors().iterator().next();
 		assertEquals(HIPAAErrorCodes.ERROR_HIPAA_FIELD_INVALID_CODE, hipaaError.getErrorCode());
@@ -1035,7 +1035,7 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 		String[] ia = (String[]) ValuesEmulator.get(validateOutput, "999");
 		String iaSegments = ia[0].substring(ia[0].indexOf("ST*"), ia[0].indexOf("GE*"));
 		assertEquals(
-				"ST*999*0001*005010X231A1~AK1*HC*20213*005010X222A1~AK2*837*0021*005010X222A1~IK3*REF*29*2300*8~CTX*CLM01:26463774~IK4*2*127*7*INVALID~IK5*R*I5~AK9*R*1*1*0~SE*9*0001~",
+				"ST*999*0001*005010X231A1~AK1*HC*20213*005010X222A1~AK2*837*0021*005010X222A1~IK3*N4*10*2010*8~IK4*3*116*I12*33111~IK3*REF*29*2300*8~CTX*CLM01:26463774~IK4*2*127*7*INVALID~IK5*R*I5~AK9*R*1*1*0~SE*11*0001~",
 				iaSegments);
 	}
 
@@ -1046,7 +1046,7 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 		// System.out.println(xmlReport);
 		String[] _999 = ValuesEmulator.getStringArray(validateOutput, "999");
 		HIPAAMessageValidationInfo validationInfo = HIPAAReportProcessor.getValidationInfo(xmlReport);
-		assertEquals(2, validationInfo.getTotalNumberOfErrors());
+		assertEquals(3, validationInfo.getTotalNumberOfErrors());  // N403 validation added in fix18
 
 		HIPAAInterchangeValidationInfo interchangeValidationInfo = validationInfo.getInterchangeInfoList().iterator()
 				.next();
@@ -1054,9 +1054,9 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 		HIPAATransactionValidationInfo transactionValidationInfo = groupValidationInfo.getTransactionInfoList()
 				.iterator().next();
 		List<HIPAASegmentValidationInfo> segmentInfoList = transactionValidationInfo.getSegmentInfoList();
-		assertEquals(1, segmentInfoList.size());
+		assertEquals(2, segmentInfoList.size());  // N403 validation added in fix18
 
-		Iterator<HIPAADataElementValidationInfo> hipaaDataElementValidationInfoItr = segmentInfoList.get(0)
+		Iterator<HIPAADataElementValidationInfo> hipaaDataElementValidationInfoItr = segmentInfoList.get(1)
 				.getDataElementInfoList().iterator();
 		// Iterator<HipaaError> errorItr =
 		// hipaaDataElementValidationInfo.getErrors().iterator();
@@ -1088,7 +1088,7 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 		String[] ia = (String[]) ValuesEmulator.get(validateOutput, "999");
 		String iaSegments = ia[0].substring(ia[0].indexOf("ST*"), ia[0].indexOf("GE*"));
 		assertEquals(
-				"ST*999*0001*005010X231A1~AK1*HC*20213*005010X222A1~AK2*837*0021*005010X222A1~IK3*PWK*32*2400*8~CTX*CLM01:26463774~IK4*5*66*I9~CTX*SITUATIONAL TRIGGER*PWK*32*2400*2*756~IK4*6*67*I9~CTX*SITUATIONAL TRIGGER*PWK*32*2400*2*756~IK5*R*I5~AK9*R*1*1*0~SE*12*0001~",
+				"ST*999*0001*005010X231A1~AK1*HC*20213*005010X222A1~AK2*837*0021*005010X222A1~IK3*N4*10*2010*8~IK4*3*116*I12*33111~IK3*PWK*32*2400*8~CTX*CLM01:26463774~IK4*5*66*I9~CTX*SITUATIONAL TRIGGER*PWK*32*2400*2*756~IK4*6*67*I9~CTX*SITUATIONAL TRIGGER*PWK*32*2400*2*756~IK5*R*I5~AK9*R*1*1*0~SE*14*0001~",
 				iaSegments);
 	}
 
@@ -1099,7 +1099,7 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 		// System.out.println(xmlReport);
 		String[] _999 = ValuesEmulator.getStringArray(validateOutput, "999");
 		HIPAAMessageValidationInfo validationInfo = HIPAAReportProcessor.getValidationInfo(xmlReport);
-		assertEquals(2, validationInfo.getTotalNumberOfErrors());
+		assertEquals(3, validationInfo.getTotalNumberOfErrors()); // N403 validation added in fix18
 
 		HIPAAInterchangeValidationInfo interchangeValidationInfo = validationInfo.getInterchangeInfoList().iterator()
 				.next();
@@ -1107,9 +1107,9 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 		HIPAATransactionValidationInfo transactionValidationInfo = groupValidationInfo.getTransactionInfoList()
 				.iterator().next();
 		List<HIPAASegmentValidationInfo> segmentInfoList = transactionValidationInfo.getSegmentInfoList();
-		assertEquals(1, segmentInfoList.size());
+		assertEquals(2, segmentInfoList.size());
 
-		Iterator<HIPAADataElementValidationInfo> hipaaDataElementValidationInfoItr = segmentInfoList.get(0)
+		Iterator<HIPAADataElementValidationInfo> hipaaDataElementValidationInfoItr = segmentInfoList.get(1)
 				.getDataElementInfoList().iterator();
 		// Iterator<HipaaError> errorItr =
 		// hipaaDataElementValidationInfo.getErrors().iterator();
@@ -1141,7 +1141,7 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 		String[] ia = (String[]) ValuesEmulator.get(validateOutput, "999");
 		String iaSegments = ia[0].substring(ia[0].indexOf("ST*"), ia[0].indexOf("GE*"));
 		assertEquals(
-				"ST*999*0001*005010X231A1~AK1*HC*20213*005010X222A1~AK2*837*0021*005010X222A1~IK3*PWK*29*2300*8~CTX*CLM01:26463774~IK4*5*66*I9~CTX*SITUATIONAL TRIGGER*PWK*29*2300*2*756~IK4*6*67*I9~CTX*SITUATIONAL TRIGGER*PWK*29*2300*2*756~IK5*R*I5~AK9*R*1*1*0~SE*12*0001~",
+				"ST*999*0001*005010X231A1~AK1*HC*20213*005010X222A1~AK2*837*0021*005010X222A1~IK3*N4*10*2010*8~IK4*3*116*I12*33111~IK3*PWK*29*2300*8~CTX*CLM01:26463774~IK4*5*66*I9~CTX*SITUATIONAL TRIGGER*PWK*29*2300*2*756~IK4*6*67*I9~CTX*SITUATIONAL TRIGGER*PWK*29*2300*2*756~IK5*R*I5~AK9*R*1*1*0~SE*14*0001~",
 				iaSegments);
 	}
 
@@ -1152,7 +1152,7 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 		System.out.println(xmlReport);
 		String[] _999 = ValuesEmulator.getStringArray(validateOutput, "999");
 		HIPAAMessageValidationInfo validationInfo = HIPAAReportProcessor.getValidationInfo(xmlReport);
-		assertEquals(1, validationInfo.getTotalNumberOfErrors());
+		assertEquals(2, validationInfo.getTotalNumberOfErrors());  // N403 validation added in fix18
 
 		/*
 		 * HIPAAInterchangeValidationInfo interchangeValidationInfo =
@@ -1194,7 +1194,7 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 		String[] _999 = ValuesEmulator.getStringArray(validateOutput, "999");
 		HIPAAMessageValidationInfo validationInfo = HIPAAReportProcessor.getValidationInfo(xmlReport);
 		// Updated for the changes done for the missing error found as part of issue WMH-542, extra error for missing required REF segment
-		assertEquals(3, validationInfo.getTotalNumberOfErrors());
+		assertEquals(4, validationInfo.getTotalNumberOfErrors());  // N403 validation added in fix18
 
 		HIPAAInterchangeValidationInfo interchangeValidationInfo = validationInfo.getInterchangeInfoList().iterator()
 				.next();
@@ -1203,10 +1203,10 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 				.iterator().next();
 		List<HIPAASegmentValidationInfo> segmentInfoList = transactionValidationInfo.getSegmentInfoList();
 		// Updated for the changes done for the missing error found as part of issue WMH-542, extra error for missing required REF segment
-		assertEquals(2, segmentInfoList.size());
+		assertEquals(3, segmentInfoList.size());  // N403 validation added in fix18
 
 		// Updated for the changes done for the missing error found as part of issue WMH-542, extra error for missing required REF segment
-		HIPAADataElementValidationInfo hipaaDataElementValidationInfo = segmentInfoList.get(1).getDataElementInfoList()
+		HIPAADataElementValidationInfo hipaaDataElementValidationInfo = segmentInfoList.get(2).getDataElementInfoList()
 				.iterator().next();
 		HipaaError hipaaError = hipaaDataElementValidationInfo.getErrors().iterator().next();
 		assertEquals(HIPAAErrorCodes.ERROR_HIPAA_FIELD_INVALID_DATA, hipaaError.getErrorCode());
@@ -1224,7 +1224,7 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 		String iaSegments = ia[0].substring(ia[0].indexOf("ST*"), ia[0].indexOf("GE*"));
 		// Updated for the changes done for the missing error found as part of issue WMH-542, extra error for missing required REF segment
 		assertEquals(
-				"ST*999*0001*005010X231A1~AK1*HC*20213*005010X222A1~AK2*837*0021*005010X222A1~IK3*REF*11*2010*3~IK3*CLM*27*2300*8~CTX*CLM01:26463774~IK4*2*782*I12*10000000.999~IK4*2*782*I12*10000000.999~IK5*R*I5~AK9*R*1*1*0~SE*11*0001~",
+				"ST*999*0001*005010X231A1~AK1*HC*20213*005010X222A1~AK2*837*0021*005010X222A1~IK3*N4*10*2010*8~IK4*3*116*I12*33111~IK3*REF*11*2010*3~IK3*CLM*27*2300*8~CTX*CLM01:26463774~IK4*2*782*I12*10000000.999~IK4*2*782*I12*10000000.999~IK5*R*I5~AK9*R*1*1*0~SE*13*0001~",
 				iaSegments);
 	}
 
@@ -1236,7 +1236,7 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 		String[] _999 = ValuesEmulator.getStringArray(validateOutput, "999");
 		HIPAAMessageValidationInfo validationInfo = HIPAAReportProcessor.getValidationInfo(xmlReport);
 		// Updated for the changes done for the missing error found as part of issue WMH-542, extra error for missing required REF segment
-		assertEquals(2, validationInfo.getTotalNumberOfErrors());
+		assertEquals(3, validationInfo.getTotalNumberOfErrors()); // N403 validation added in fix18
 
 		HIPAAInterchangeValidationInfo interchangeValidationInfo = validationInfo.getInterchangeInfoList().iterator()
 				.next();
@@ -1245,9 +1245,9 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 				.iterator().next();
 		List<HIPAASegmentValidationInfo> segmentInfoList = transactionValidationInfo.getSegmentInfoList();
 		// Updated for the changes done for the missing error found as part of issue WMH-542, extra error for missing required REF segment
-		assertEquals(2, segmentInfoList.size());
+		assertEquals(3, segmentInfoList.size()); // N403 validation added in fix18
 
-		HIPAADataElementValidationInfo hipaaDataElementValidationInfo = segmentInfoList.get(1).getDataElementInfoList()
+		HIPAADataElementValidationInfo hipaaDataElementValidationInfo = segmentInfoList.get(2).getDataElementInfoList()
 				.iterator().next();
 		HipaaError hipaaError = hipaaDataElementValidationInfo.getErrors().iterator().next();
 		assertEquals(HIPAAErrorCodes.ERROR_HIPAA_MAX_LENGTH, hipaaError.getErrorCode());
@@ -1264,7 +1264,7 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 		String iaSegments = ia[0].substring(ia[0].indexOf("ST*"), ia[0].indexOf("GE*"));
 		// Updated for the changes done for the missing error found as part of issue WMH-542, extra error for missing required REF segment
 		assertEquals(
-				"ST*999*0001*005010X231A1~AK1*HC*20213*005010X222A1~AK2*837*0021*005010X222A1~IK3*REF*11*2010*3~IK3*CLM*27*2300*8~CTX*CLM01:264637741234567890123~IK4*1*1028*5*264637741234567890123~IK5*R*I5~AK9*R*1*1*0~SE*10*0001~",
+				"ST*999*0001*005010X231A1~AK1*HC*20213*005010X222A1~AK2*837*0021*005010X222A1~IK3*N4*10*2010*8~IK4*3*116*I12*33111~IK3*REF*11*2010*3~IK3*CLM*27*2300*8~CTX*CLM01:264637741234567890123~IK4*1*1028*5*264637741234567890123~IK5*R*I5~AK9*R*1*1*0~SE*12*0001~",
 				iaSegments);
 	}
 
@@ -1276,7 +1276,7 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 		// System.out.println(xmlReport);
 		String[] _999 = ValuesEmulator.getStringArray(validateOutput, "999");
 		HIPAAMessageValidationInfo validationInfo = HIPAAReportProcessor.getValidationInfo(xmlReport);
-		assertEquals(2, validationInfo.getTotalNumberOfErrors());
+		assertEquals(3, validationInfo.getTotalNumberOfErrors()); // N403 validation added in fix18
 
 		HIPAAInterchangeValidationInfo interchangeValidationInfo = validationInfo.getInterchangeInfoList().iterator()
 				.next();
@@ -1284,9 +1284,9 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 		HIPAATransactionValidationInfo transactionValidationInfo = groupValidationInfo.getTransactionInfoList()
 				.iterator().next();
 		List<HIPAASegmentValidationInfo> segmentInfoList = transactionValidationInfo.getSegmentInfoList();
-		assertEquals(1, segmentInfoList.size());
+		assertEquals(2, segmentInfoList.size()); // N403 validation added in fix18
 
-		Iterator<HIPAADataElementValidationInfo> hipaaDataElementValidationInfoItr = segmentInfoList.get(0)
+		Iterator<HIPAADataElementValidationInfo> hipaaDataElementValidationInfoItr = segmentInfoList.get(1)
 				.getDataElementInfoList().iterator();
 		// Iterator<HipaaError> errorItr =
 		// hipaaDataElementValidationInfo.getErrors().iterator();
@@ -1316,7 +1316,7 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 		String[] ia = (String[]) ValuesEmulator.get(validateOutput, "999");
 		String iaSegments = ia[0].substring(ia[0].indexOf("ST*"), ia[0].indexOf("GE*"));
 		assertEquals(
-				"ST*999*0001*005010X231A1~AK1*HC*20213*005010X222A1~AK2*837*0021*005010X222A1~IK3*NM1*17*2010*8~IK4*8*66*I9~CTX*SITUATIONAL TRIGGER*NM1*17*2010*2*1065~IK4*9*67*I9~CTX*SITUATIONAL TRIGGER*NM1*17*2010*2*1065~IK5*R*I5~AK9*R*1*1*0~SE*11*0001~",
+				"ST*999*0001*005010X231A1~AK1*HC*20213*005010X222A1~AK2*837*0021*005010X222A1~IK3*N4*10*2010*8~IK4*3*116*I12*33111~IK3*NM1*17*2010*8~IK4*8*66*I9~CTX*SITUATIONAL TRIGGER*NM1*17*2010*2*1065~IK4*9*67*I9~CTX*SITUATIONAL TRIGGER*NM1*17*2010*2*1065~IK5*R*I5~AK9*R*1*1*0~SE*13*0001~",
 				iaSegments);
 	}
 
@@ -1328,7 +1328,7 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 		String[] _999 = ValuesEmulator.getStringArray(validateOutput, "999");
 		HIPAAMessageValidationInfo validationInfo = HIPAAReportProcessor.getValidationInfo(xmlReport);
 		// Updated for the changes done for the missing error found as part of issue WMH-542, extra error for missing required REF segment
-		assertEquals(2, validationInfo.getTotalNumberOfErrors());
+		assertEquals(3, validationInfo.getTotalNumberOfErrors()); // N403 validation added in fix18
 
 		HIPAAInterchangeValidationInfo interchangeValidationInfo = validationInfo.getInterchangeInfoList().iterator()
 				.next();
@@ -1336,9 +1336,9 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 		HIPAATransactionValidationInfo transactionValidationInfo = groupValidationInfo.getTransactionInfoList()
 				.iterator().next();
 		List<HIPAASegmentValidationInfo> segmentInfoList = transactionValidationInfo.getSegmentInfoList();
-		assertEquals(1, segmentInfoList.size());
+		assertEquals(2, segmentInfoList.size()); // N403 validation added in fix18
 
-		HIPAADataElementValidationInfo hipaaDataElementValidationInfo = segmentInfoList.get(0).getDataElementInfoList()
+		HIPAADataElementValidationInfo hipaaDataElementValidationInfo = segmentInfoList.get(1).getDataElementInfoList()
 				.iterator().next();
 		HipaaError hipaaError = hipaaDataElementValidationInfo.getErrors().iterator().next();
 		assertEquals(HIPAAErrorCodes.ERROR_INVALID_ID_NUMBER, hipaaError.getErrorCode());
@@ -1358,7 +1358,7 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 		String iaSegments = ia[0].substring(ia[0].indexOf("ST*"), ia[0].indexOf("GE*"));
 		// Updated for the changes done for the missing error found as part of issue WMH-542, extra error for missing required REF segment
 		assertEquals(
-				"ST*999*0001*005010X231A1~AK1*HC*20213*005010X222A1~AK2*837*0021*005010X222A1~IK3*REF*11*2010*8~IK4*2*127*I12*587-65-4321~IK5*R*I5~AK9*R*1*1*0~SE*8*0001~",
+				"ST*999*0001*005010X231A1~AK1*HC*20213*005010X222A1~AK2*837*0021*005010X222A1~IK3*N4*10*2010*8~IK4*3*116*I12*33111~IK3*REF*11*2010*8~IK4*2*127*I12*587-65-4321~IK5*R*I5~AK9*R*1*1*0~SE*10*0001~",
 				iaSegments);
 	}
 
@@ -1369,7 +1369,7 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 		// System.out.println(xmlReport);
 		String[] _999 = ValuesEmulator.getStringArray(validateOutput, "999");
 		HIPAAMessageValidationInfo validationInfo = HIPAAReportProcessor.getValidationInfo(xmlReport);
-		assertEquals(1, validationInfo.getTotalNumberOfErrors());
+		assertEquals(2, validationInfo.getTotalNumberOfErrors()); // N403 validation added in fix18
 
 		HIPAAInterchangeValidationInfo interchangeValidationInfo = validationInfo.getInterchangeInfoList().iterator()
 				.next();
@@ -1377,9 +1377,9 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 		HIPAATransactionValidationInfo transactionValidationInfo = groupValidationInfo.getTransactionInfoList()
 				.iterator().next();
 		List<HIPAASegmentValidationInfo> segmentInfoList = transactionValidationInfo.getSegmentInfoList();
-		assertEquals(1, segmentInfoList.size());
+		assertEquals(2, segmentInfoList.size());  // N403 validation added in fix18
 
-		HIPAADataElementValidationInfo hipaaDataElementValidationInfo = segmentInfoList.get(0).getDataElementInfoList()
+		HIPAADataElementValidationInfo hipaaDataElementValidationInfo = segmentInfoList.get(1).getDataElementInfoList()
 				.iterator().next();
 		HipaaError hipaaError = hipaaDataElementValidationInfo.getErrors().iterator().next();
 		assertEquals(HIPAAErrorCodes.ERROR_INVALID_ID_NUMBER, hipaaError.getErrorCode());
@@ -1397,7 +1397,7 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 		String[] ia = (String[]) ValuesEmulator.get(validateOutput, "999");
 		String iaSegments = ia[0].substring(ia[0].indexOf("ST*"), ia[0].indexOf("GE*"));
 		assertEquals(
-				"ST*999*0001*005010X231A1~AK1*HC*20213*005010X222A1~AK2*837*0021*005010X222A1~IK3*REF*11*2010*8~IK4*2*127*I12*587-65-4321~IK5*R*I5~AK9*R*1*1*0~SE*8*0001~",
+				"ST*999*0001*005010X231A1~AK1*HC*20213*005010X222A1~AK2*837*0021*005010X222A1~IK3*N4*10*2010*8~IK4*3*116*I12*33111~IK3*REF*11*2010*8~IK4*2*127*I12*587-65-4321~IK5*R*I5~AK9*R*1*1*0~SE*10*0001~",
 				iaSegments);
 	}
 
@@ -1408,7 +1408,7 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 		// System.out.println(xmlReport);
 		String[] _999 = ValuesEmulator.getStringArray(validateOutput, "999");
 		HIPAAMessageValidationInfo validationInfo = HIPAAReportProcessor.getValidationInfo(xmlReport);
-		assertEquals(2, validationInfo.getTotalNumberOfErrors());
+		assertEquals(3, validationInfo.getTotalNumberOfErrors()); // N403 validation added in fix18
 
 		HIPAAInterchangeValidationInfo interchangeValidationInfo = validationInfo.getInterchangeInfoList().iterator()
 				.next();
@@ -1416,9 +1416,9 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 		HIPAATransactionValidationInfo transactionValidationInfo = groupValidationInfo.getTransactionInfoList()
 				.iterator().next();
 		List<HIPAASegmentValidationInfo> segmentInfoList = transactionValidationInfo.getSegmentInfoList();
-		assertEquals(1, segmentInfoList.size());
+		assertEquals(2, segmentInfoList.size()); // N403 validation added in fix18
 
-		HIPAADataElementValidationInfo hipaaDataElementValidationInfo = segmentInfoList.get(0).getDataElementInfoList()
+		HIPAADataElementValidationInfo hipaaDataElementValidationInfo = segmentInfoList.get(1).getDataElementInfoList()
 				.iterator().next();
 		HipaaError hipaaError = hipaaDataElementValidationInfo.getErrors().iterator().next();
 		assertEquals(HIPAAErrorCodes.ERROR_HIPAA_FIELD_INVALID_DATA, hipaaError.getErrorCode());
@@ -1435,20 +1435,20 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 		String[] ia = (String[]) ValuesEmulator.get(validateOutput, "999");
 		String iaSegments = ia[0].substring(ia[0].indexOf("ST*"), ia[0].indexOf("GE*"));
 		assertEquals(
-				"ST*999*0001*005010X231A1~AK1*HC*20213*005010X222A1~AK2*837*0021*005010X222A1~IK3*CLM*27*2300*8~CTX*CLM01:26463774~IK4*2*782*I12*-100~IK4*2*782*I12*-100~IK5*R*I5~AK9*R*1*1*0~SE*10*0001~",
+				"ST*999*0001*005010X231A1~AK1*HC*20213*005010X222A1~AK2*837*0021*005010X222A1~IK3*N4*10*2010*8~IK4*3*116*I12*33111~IK3*CLM*27*2300*8~CTX*CLM01:26463774~IK4*2*782*I12*-100~IK4*2*782*I12*-100~IK5*R*I5~AK9*R*1*1*0~SE*12*0001~",
 				iaSegments);
 
 	}
 
 	public void testParseValidateCorrectData() throws Exception {
 		HIPAAMessageValidationInfo validationInfo = validateMessageAndGetValidationInfo(hipaaFileCorrectData);
-		assertEquals(0, validationInfo.getTotalNumberOfErrors());
+		assertEquals(1, validationInfo.getTotalNumberOfErrors()); // N403 validation added in fix18
 	}
 
 	public void testParseValidateInvalidREFRequiredMissing() throws Exception {
 		HIPAAMessageValidationInfo validationInfo = validateMessageAndGetValidationInfo(
 				hipaaFileREFRequiredMissingFail);
-		assertEquals(1, validationInfo.getTotalNumberOfErrors());
+		assertEquals(2, validationInfo.getTotalNumberOfErrors());  // N403 validation added in fix18
 
 		HIPAAInterchangeValidationInfo interchangeValidationInfo = validationInfo.getInterchangeInfoList().iterator()
 				.next();
@@ -1456,9 +1456,9 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 		HIPAATransactionValidationInfo transactionValidationInfo = groupValidationInfo.getTransactionInfoList()
 				.iterator().next();
 		List<HIPAASegmentValidationInfo> segmentInfoList = transactionValidationInfo.getSegmentInfoList();
-		assertEquals(1, segmentInfoList.size());
+		assertEquals(2, segmentInfoList.size());  // N403 validation added in fix18
 
-		HIPAADataElementValidationInfo hipaaDataElementValidationInfo = segmentInfoList.get(0).getDataElementInfoList()
+		HIPAADataElementValidationInfo hipaaDataElementValidationInfo = segmentInfoList.get(1).getDataElementInfoList()
 				.iterator().next();
 		HipaaError hipaaError = hipaaDataElementValidationInfo.getErrors().iterator().next();
 		assertEquals(HIPAAErrorCodes.ERROR_HIPAA_REQUIRED, hipaaError.getErrorCode());
@@ -1467,15 +1467,18 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 
 	public void testParseValidateInvalidDMGPairedMissing() throws Exception {
 		HIPAAMessageValidationInfo validationInfo = validateMessageAndGetValidationInfo(hipaaFileDMGPairedMissingFail);
-		assertEquals(2, validationInfo.getTotalNumberOfErrors());
+		assertEquals(3, validationInfo.getTotalNumberOfErrors()); // N403 validation added in fix18
 
 		HIPAAInterchangeValidationInfo interchangeValidationInfo = validationInfo.getInterchangeInfoList().iterator()
 				.next();
 		HIPAAGroupValidationInfo groupValidationInfo = interchangeValidationInfo.getGroupInfoList().iterator().next();
 		HIPAATransactionValidationInfo transactionValidationInfo = groupValidationInfo.getTransactionInfoList()
 				.iterator().next();
-		HIPAASegmentValidationInfo segmentInfo = transactionValidationInfo.getSegmentInfoList().iterator().next();
-		assertEquals(1, segmentInfo.getNoOfSegmentErrors());
+		Iterator<HIPAASegmentValidationInfo> segmentItr = transactionValidationInfo.getSegmentInfoList().iterator();
+		segmentItr.next(); // N403 validation added in fix18
+		//HIPAASegmentValidationInfo segmentInfo = transactionValidationInfo.getSegmentInfoList().iterator().next();
+		HIPAASegmentValidationInfo segmentInfo = segmentItr.next();
+		assertEquals(1, segmentInfo.getNoOfSegmentErrors()); // N403 validation added in fix18
 		Iterator<HIPAADataElementValidationInfo> dataElementItr = segmentInfo.getDataElementInfoList().iterator();
 
 		HIPAADataElementValidationInfo hipaaDataElementValidationInfo = dataElementItr.next();
@@ -1493,14 +1496,17 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 
 	public void testParseValidateInvalidSV2Missing() throws Exception {
 		HIPAAMessageValidationInfo validationInfo = validateMessageAndGetValidationInfo(hipaaFileSV1MissingFail);
-		assertEquals(2, validationInfo.getTotalNumberOfErrors());
+		assertEquals(3, validationInfo.getTotalNumberOfErrors()); // N403 validation added in fix18
 
 		HIPAAInterchangeValidationInfo interchangeValidationInfo = validationInfo.getInterchangeInfoList().iterator()
 				.next();
 		HIPAAGroupValidationInfo groupValidationInfo = interchangeValidationInfo.getGroupInfoList().iterator().next();
 		HIPAATransactionValidationInfo transactionValidationInfo = groupValidationInfo.getTransactionInfoList()
 				.iterator().next();
-		HIPAASegmentValidationInfo segmentInfo = transactionValidationInfo.getSegmentInfoList().iterator().next();
+		Iterator<HIPAASegmentValidationInfo> segmentItr = transactionValidationInfo.getSegmentInfoList().iterator();
+		segmentItr.next(); // N403 validation added in fix18
+		//HIPAASegmentValidationInfo segmentInfo = transactionValidationInfo.getSegmentInfoList().iterator().next();
+		HIPAASegmentValidationInfo segmentInfo = segmentItr.next();
 		assertEquals(1, segmentInfo.getNoOfSegmentErrors());
 		Iterator<HIPAADataElementValidationInfo> dataElementItr = segmentInfo.getDataElementInfoList().iterator();
 		HIPAADataElementValidationInfo hipaaDataElementValidationInfo = dataElementItr.next();
@@ -1520,15 +1526,15 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 
 	public void testParseValidatePairedAndRequired() throws Exception {
 		HIPAAMessageValidationInfo validationInfo = validateMessageAndGetValidationInfo(hipaaFileRequiredAndPairedFail);
-		assertEquals(2, validationInfo.getTotalNumberOfErrors());
+		assertEquals(3, validationInfo.getTotalNumberOfErrors()); // N403 validation added in fix18
 		List<HIPAAInterchangeValidationInfo> interchangeInfoList = validationInfo.getInterchangeInfoList();
 		HIPAAInterchangeValidationInfo interchangeValidationInfo = interchangeInfoList.iterator().next();
-		assertEquals(2, interchangeValidationInfo.getNoOfInterchangeErrors());
+		assertEquals(3, interchangeValidationInfo.getNoOfInterchangeErrors());
 		HIPAAGroupValidationInfo groupValidationInfo = interchangeValidationInfo.getGroupInfoList().iterator().next();
-		assertEquals(2, groupValidationInfo.getNoOfGroupErrors());
+		assertEquals(3, groupValidationInfo.getNoOfGroupErrors());
 		HIPAATransactionValidationInfo transactionValidationInfo = groupValidationInfo.getTransactionInfoList()
 				.iterator().next();
-		assertEquals(2, transactionValidationInfo.getNoOfTransactionErrors());
+		assertEquals(3, transactionValidationInfo.getNoOfTransactionErrors());
 		HIPAASegmentValidationInfo segmentInfo = transactionValidationInfo.getSegmentInfoList().iterator().next();
 		assertEquals(1, segmentInfo.getNoOfSegmentErrors());
 		Iterator<HIPAADataElementValidationInfo> dataElementItr = segmentInfo.getDataElementInfoList().iterator();
@@ -1552,7 +1558,7 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 		HIPAATransactionValidationInfo transactionValidationInfo = groupValidationInfo.getTransactionInfoList()
 				.iterator().next();
 		List<HIPAASegmentValidationInfo> segmentInfoList = transactionValidationInfo.getSegmentInfoList();
-		assertEquals(1, segmentInfoList.size());
+		assertEquals(2, segmentInfoList.size()); // N403 validation added in fix18
 
 		Iterator<HIPAASegmentValidationInfo> segmentIterator = segmentInfoList.iterator();
 		HIPAASegmentValidationInfo segmentValidationInfo = segmentIterator.next();
@@ -1590,6 +1596,7 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 		List<HIPAASegmentValidationInfo> segmentInfoList = transactionValidationInfo.getSegmentInfoList();
 
 		Iterator<HIPAASegmentValidationInfo> segmentIterator = segmentInfoList.iterator();
+		segmentIterator.next(); // N403 validation added in fix18
 		HIPAASegmentValidationInfo segmentValidationInfo = segmentIterator.next();
 		HIPAADataElementValidationInfo dataElementValidationInfo = segmentValidationInfo.getDataElementInfoList()
 				.iterator().next();
@@ -1612,6 +1619,7 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 		List<HIPAASegmentValidationInfo> segmentInfoList = transactionValidationInfo.getSegmentInfoList();
 
 		Iterator<HIPAASegmentValidationInfo> segmentIterator = segmentInfoList.iterator();
+		segmentIterator.next(); // N403 validation added in fix18
 		HIPAASegmentValidationInfo segmentValidationInfo = segmentIterator.next();
 		HIPAADataElementValidationInfo dataElementValidationInfo = segmentValidationInfo.getDataElementInfoList()
 				.iterator().next();
@@ -1635,6 +1643,7 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 		List<HIPAASegmentValidationInfo> segmentInfoList = transactionValidationInfo.getSegmentInfoList();
 
 		Iterator<HIPAASegmentValidationInfo> segmentIterator = segmentInfoList.iterator();
+		segmentIterator.next(); // N403 validation added in fix18
 		HIPAASegmentValidationInfo segmentValidationInfo = segmentIterator.next();
 		HIPAADataElementValidationInfo dataElementValidationInfo = segmentValidationInfo.getDataElementInfoList()
 				.iterator().next();
@@ -1658,6 +1667,7 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 		List<HIPAASegmentValidationInfo> segmentInfoList = transactionValidationInfo.getSegmentInfoList();
 
 		Iterator<HIPAASegmentValidationInfo> segmentIterator = segmentInfoList.iterator();
+		segmentIterator.next(); // N403 validation added in fix18
 		HIPAASegmentValidationInfo segmentValidationInfo = segmentIterator.next();
 		HIPAADataElementValidationInfo dataElementValidationInfo = segmentValidationInfo.getDataElementInfoList()
 				.iterator().next();
@@ -1700,6 +1710,7 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 		// WMH-519 extra errors due to new validation checks
 		segmentIterator.next();
 		segmentIterator.next();
+		segmentIterator.next(); // N403 validation added in fix18
 		HIPAASegmentValidationInfo segmentValidationInfo = segmentIterator.next();
 		HIPAADataElementValidationInfo dataElementValidationInfo = segmentValidationInfo.getDataElementInfoList()
 				.iterator().next();
@@ -1771,6 +1782,7 @@ public class TestValidate837ProfessionalCases extends HIPAABaseTest {
 		List<HIPAASegmentValidationInfo> segmentInfoList = transactionValidationInfo.getSegmentInfoList();
 
 		Iterator<HIPAASegmentValidationInfo> segmentIterator = segmentInfoList.iterator();
+		segmentIterator.next(); // N403 validation added in fix18
 		HIPAASegmentValidationInfo segmentValidationInfo = segmentIterator.next();
 		HIPAADataElementValidationInfo dataElementValidationInfo = segmentValidationInfo.getDataElementInfoList().get(2);
 			

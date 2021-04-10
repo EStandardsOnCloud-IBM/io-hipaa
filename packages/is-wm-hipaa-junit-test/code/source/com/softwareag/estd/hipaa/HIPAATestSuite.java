@@ -1,5 +1,6 @@
 package com.softwareag.estd.hipaa;
 
+import com.softwareag.estd.hipaa.itrac.*;
 import org.junit.runner.RunWith;
 import org.junit.runners.Suite;
 import org.junit.runners.Suite.SuiteClasses;
@@ -16,13 +17,6 @@ import com.softwareag.estd.hipaa.common.TestRoundOffFormat;
 import com.softwareag.estd.hipaa.core.AssertUtilsTest;
 import com.softwareag.estd.hipaa.core.doctype.DocTypesRepoTest;
 import com.softwareag.estd.hipaa.core.services.TransportServicesTest;
-import com.softwareag.estd.hipaa.itrac.TestHipaaITracWMH96;
-import com.softwareag.estd.hipaa.itrac.TestHipaaITrac_190To300;
-import com.softwareag.estd.hipaa.itrac.TestHipaaITrac_1To50;
-import com.softwareag.estd.hipaa.itrac.TestHipaaITrac_300To350;
-import com.softwareag.estd.hipaa.itrac.TestHipaaITrac_351To450;
-import com.softwareag.estd.hipaa.itrac.TestHipaaITrac_451To550;
-import com.softwareag.estd.hipaa.itrac.TestHipaaITrac_51To189;
 import com.softwareag.estd.hipaa.parser.TestHipaaDataElement;
 import com.softwareag.estd.hipaa.parser.TestHipaaMessage;
 import com.softwareag.estd.hipaa.parser.TestHipaaMessageDelimiters;
@@ -116,7 +110,7 @@ import com.softwareag.estd.hipaa.validation.validate837Professional.TestValidate
         , TestHipaa277A.class, TestHIPAASplit.class, TestHipaaITrac_300To350.class,
         TestHipaaITrac_351To450.class, TestIDNumberFormatRegex.class, TestHipaaITrac_451To550.class,
         TestValidate276Cases.class, TestValidate277Cases.class, TestValidate271Cases.class,
-        TestRoundOffFormat.class
+        TestRoundOffFormat.class, TestHipaaITrac_551To650.class
 })
 public class HIPAATestSuite {
 
