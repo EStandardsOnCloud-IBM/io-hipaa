@@ -1,6 +1,8 @@
 package com.softwareag.estd.hipaa.validation.validators;
 
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 
 import com.softwareag.estd.hipaa.common.HIPAAConstants;
@@ -44,6 +46,7 @@ public class ValidatorFactory {
 	private static Map<String, RuleValidator> segmentValidatorInstanceMap = new LinkedHashMap<String, RuleValidator>();
 	private static HIPAASegmentCountValidator hipaaSegmentCountValidator = new HIPAASegmentCountValidator();
 	private static HIPAAFieldContentValidator hipaaFieldContentValidator = new HIPAAFieldContentValidator();
+	private static List<String> newInstanceValidatorList = new ArrayList<String>(); // Added for issue WMH-558 
 	
 	public static HIPAAISAGroupSegmentValidator getHipaaISAGroupSegmentValidator() {
 		return  new HIPAAISAGroupSegmentValidator() ;
@@ -75,7 +78,7 @@ public class ValidatorFactory {
 		segmentValidatorInstanceMap.put(HIPAAConstants.VALIDATOR_RULE_CATAGORY_REQUIRED, new HIPAARequiredValidator());
 		segmentValidatorInstanceMap.put(HIPAAConstants.VALIDATOR_RULE_CATAGORY_DATEFORMAT, new HIPAASegmentDateValidator());
 		segmentValidatorInstanceMap.put(HIPAAConstants.VALIDATOR_RULE_CATAGORY_CODESOURCE , new HIPAASegmentCodeSourceValidator());
-		segmentValidatorInstanceMap.put(HIPAAConstants.VALIDATOR_RULE_FIELD_CONTENT , new HIPAAFieldContentValidator());
+		//segmentValidatorInstanceMap.put(HIPAAConstants.VALIDATOR_RULE_FIELD_CONTENT , new HIPAAFieldContentValidator());
 		segmentValidatorInstanceMap.put(HIPAAConstants.VALIDATOR_RULE_CATAGORY_LISTCONDITIONAL, new HIPAAListConditionalValidator());
 		segmentValidatorInstanceMap.put(HIPAAConstants.VALIDATOR_RULE_SITUATIONAL_REQUIRED, new HIPAASituationalRequiredValidator());
 		segmentValidatorInstanceMap.put(HIPAAConstants.VALIDATOR_RULE_SITUATIONAL_FIXED_VALUE, new HIPAASituationalFixedValueValidator());
@@ -85,12 +88,14 @@ public class ValidatorFactory {
 		segmentValidatorInstanceMap.put(HIPAAConstants.VALIDATOR_RULE_SITUATIONAL_UNIQUEVALUE , new HIPAASegmentUniqueValueValidator());
 		segmentValidatorInstanceMap.put(HIPAAConstants.VALIDATOR_RULE_SERIAL_OCCURENCE , new HIPAASerialOccurenceValidator());
 		
-		
+		newInstanceValidatorList.add(HIPAAConstants.VALIDATOR_RULE_FIELD_CONTENT);
+	
 		
 	}
 	
 	public static RuleValidator getValidator(String validatorIdentifier) {
-		RuleValidator validatorInstance = fieldValidatorInstanceMap.get(validatorIdentifier);
+		//RuleValidator validatorInstance = fieldValidatorInstanceMap.get(validatorIdentifier);
+		RuleValidator validatorInstance = newInstanceValidatorList.contains(validatorIdentifier) ? createNewValidatorInstance(validatorIdentifier) : fieldValidatorInstanceMap.get(validatorIdentifier);
 		if(validatorInstance == null) {
 			validatorInstance = segmentValidatorInstanceMap.get(validatorIdentifier);			
 			if(validatorInstance == null) {
@@ -109,4 +114,15 @@ public class ValidatorFactory {
 		return new HIPAATransactionValidator();
 	}
 
+	// WMH-558 
+	// This method creates new instance of the validator which requires unique instance in multi threaded environment
+	// as they are setting the validation data from caller method and can cause issues.
+	private static RuleValidator createNewValidatorInstance(String validatorIdentifier) {
+		switch (validatorIdentifier) {
+		case HIPAAConstants.VALIDATOR_RULE_FIELD_CONTENT:
+			return  new HIPAAFieldContentValidator();
+		default:
+			return null;
+		}
+	}
 }

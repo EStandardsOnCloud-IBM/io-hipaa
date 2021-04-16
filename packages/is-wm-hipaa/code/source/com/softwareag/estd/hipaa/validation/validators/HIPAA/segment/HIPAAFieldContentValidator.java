@@ -30,12 +30,12 @@ import com.wm.data.IDataUtil;
 import com.wm.data.ValuesEmulator;
 
 public class HIPAAFieldContentValidator extends HIPAASegmentValidator {
-	static IData initialData;
-	static Map<Integer, Integer> segmentNumberMap;
+	private IData initialData;
+	private Map<Integer, Integer> segmentNumberMap;
 
-	private static HIPAATransactionValidationInfo validateInfo;
-	private static TPATransactionInfo tpaInfo;
-	private static String parentNode;
+	private  HIPAATransactionValidationInfo validateInfo;
+	private  TPATransactionInfo tpaInfo;
+	private  String parentNode;
 
 	@Override
 	public HipaaError validate(IData data, HIPAARuleInfo ruleInfo, HIPAAXSDValidationInfo hipaaValidationInfo) {
@@ -67,17 +67,18 @@ public class HIPAAFieldContentValidator extends HIPAASegmentValidator {
 			}
 			String[] fieldKeys = ValuesEmulator.getKeys(ruleFieldValuesIdata);
 			IData field[] = new IData[fieldKeys.length];
+			
 			List<IData> listOfFields = new ArrayList<IData>();
 			for (int i = 0; i < fieldKeys.length; i++) {
 				Object fieldValue = (Object) ValuesEmulator.get(ruleFieldValuesIdata, fieldKeys[i]);
 				if (fieldValue != null) {
-					if (i ==0 && fieldValue instanceof IData) {
+					if (i == 0 && fieldValue instanceof IData) {
 						field[i] = (IData) fieldValue;
 						//listOfFields.add(field[i]);
 					} else if (i == 1 && fieldValue instanceof IData) {
 						//field[i] = (IData) fieldValue;
-						listOfFields.add((IData)fieldValue);
-					}else if (fieldValue instanceof IData[]) {
+						listOfFields.add((IData) fieldValue);
+					} else if (fieldValue instanceof IData[]) {
 						IData[] fieldList = (IData[]) fieldValue;
 						for (IData fields : fieldList) {
 							listOfFields.add(fields);
@@ -91,6 +92,7 @@ public class HIPAAFieldContentValidator extends HIPAASegmentValidator {
 			if (!listOfFields.isEmpty()) {
 				fieldRangeValidation(field, listOfFields, hipaaValidationInfo, syntaxFieldMap);
 			}
+			
 		}
 		return null;
 	}
@@ -104,6 +106,7 @@ public class HIPAAFieldContentValidator extends HIPAASegmentValidator {
 		} else {
 			segmentName = fieldName;
 		}
+
 		List<IData> data = HIPAASegmentValidationUtils.getSegmentsData(initialData, segmentName);
 		IData[] segmentListIdata = new IData[data.size()];
 		segmentListIdata = data.toArray(segmentListIdata);
@@ -115,13 +118,12 @@ public class HIPAAFieldContentValidator extends HIPAASegmentValidator {
 			List<Integer> compositeFieldValues = getCompositeFieldValues(fieldListIdata[i]);
 			if (compositeFieldValues != null) {
 				checkCompositeFieldinValidRange(fieldCount, segmentListIdata[i], compositeFieldValues, hipaaValidationInfo,
-					fieldName);
+						fieldName);
 			}
 		}
-
 	}
 
-	public static void checkCompositeFieldinValidRange(int fieldCount, IData segmentListIdata,
+	public void checkCompositeFieldinValidRange(int fieldCount, IData segmentListIdata,
 			List<Integer> compositeFieldVlaues, HIPAAXSDValidationInfo hipaaValidationInfo, String fieldName) {
 		int i = 0;
 		HIPAADataElementValidationInfo dataElementInfo = new HIPAADataElementValidationInfo();
@@ -134,7 +136,7 @@ public class HIPAAFieldContentValidator extends HIPAASegmentValidator {
 
 	}
 
-	private static void updateComponentError(HIPAAXSDValidationInfo hipaaValidationInfo, HIPAADataElementValidationInfo dataElementInfo, int fieldCount, IData segmentIdata,
+	private void updateComponentError(HIPAAXSDValidationInfo hipaaValidationInfo, HIPAADataElementValidationInfo dataElementInfo, int fieldCount, IData segmentIdata,
 			int compositeFieldValue, int compositeFieldPos, String fieldName) {
 		HipaaMessageDelimiters hipaaMsgDelimiters = new HipaaMessageDelimiters();
 		String errorFieldName = null;
@@ -169,7 +171,7 @@ public class HIPAAFieldContentValidator extends HIPAASegmentValidator {
 		validateInfo.addSegmentInfo(segmentValidationInfo);
 	}
 
-	public static int getFieldCountFromSegment(IData segmenData) {
+	public int getFieldCountFromSegment(IData segmenData) {
 		String[] keys = ValuesEmulator.getKeys(segmenData);
 		int count = 0;
 		for (String key : keys) {
@@ -181,7 +183,7 @@ public class HIPAAFieldContentValidator extends HIPAASegmentValidator {
 		return count;
 	}
 
-	public static List<Integer> getCompositeFieldValues(IData fieldData) {
+	public List<Integer> getCompositeFieldValues(IData fieldData) {
 		if (fieldData== null) {
 			return null;
 		}
@@ -206,7 +208,7 @@ public class HIPAAFieldContentValidator extends HIPAASegmentValidator {
 		this.tpaInfo = tpaInfo;
 	}
 
-	private static IData removeNullFields(IData inIData, boolean removeEmpty, boolean trimFields) {
+	private IData removeNullFields(IData inIData, boolean removeEmpty, boolean trimFields) {
 		IData outIData = IDataFactory.create();
 		IDataCursor outCursor = outIData.getCursor();
 		IDataCursor inCursor = inIData.getCursor();
@@ -257,7 +259,7 @@ public class HIPAAFieldContentValidator extends HIPAASegmentValidator {
 		return outIData;
 	}
 
-	public static IData[] removeNullValues(IData[] idataArray) {
+	public IData[] removeNullValues(IData[] idataArray) {
 		IData[] outputIdata = null;
 		ArrayList<IData> idataList = new ArrayList<>();
 		for (IData idata : idataArray) {

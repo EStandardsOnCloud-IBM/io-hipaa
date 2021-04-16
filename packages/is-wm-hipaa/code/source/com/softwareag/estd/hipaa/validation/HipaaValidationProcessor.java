@@ -70,7 +70,8 @@ public class HipaaValidationProcessor {
 
 	// This contains all the snip level 3 Validators for the uniquely identified loop
 	private HIPAASNIPLevel3Validator snipLevel3Validator;
-	private List<String> ignoredSeverityLevelList;
+	//private List<String> ignoredSeverityLevelList;	
+	private Map<String, List<String>> ignoredSeverityLevelListMap;
 
 	public void setSegmentNumberMap(Map<Integer, Integer> segmentNumberMap) {
 		this.segmentNumberMap = segmentNumberMap;
@@ -96,8 +97,10 @@ public class HipaaValidationProcessor {
 		this.tpaTransaction = tpaTransaction;
 		this.hipaaData = hipaaData; 
 		this.validationInfo = info;
-		if (tpaTransaction != null && tpaTransaction.getSeverityDefinition() != null) 
-			this.ignoredSeverityLevelList = tpaTransaction.getSeverityDefinition().getIgnoredSeverityLevelSNIPList();
+		if (tpaTransaction != null && tpaTransaction.getSeverityDefinition() != null) {
+			//this.ignoredSeverityLevelList = tpaTransaction.getSeverityDefinition().getIgnoredSeverityLevelSNIPList();
+			this.ignoredSeverityLevelListMap = tpaTransaction.getSeverityDefinition().getIgnoredSeverityLevelSNIPMap();
+		}
 		schemaValidationMap = HIPAAXSDCacheManager.getXsdValidationInfoMap().get(schemaLocation);
 		if(schemaValidationMap ==null) {
 			HIPAAXSDCacheManager.loadValidationInfo(schemaLocation);
@@ -119,7 +122,9 @@ public class HipaaValidationProcessor {
 			nodeNameList = new ArrayList<String>();
 			validate(null, hipaaData, null);
 			// WMH-445: Ignoring validation for SNIP 3 if it is set to ignored in TPA.
-			if (snipLevel3Validator != null && (ignoredSeverityLevelList != null && !ignoredSeverityLevelList.contains("3"))) {
+			List<String> errorIdList = this.ignoredSeverityLevelListMap!= null ? this.ignoredSeverityLevelListMap.get("3") : null;
+			//if (snipLevel3Validator != null && (ignoredSeverityLevelList != null && !ignoredSeverityLevelList.contains("3"))) {
+			if (snipLevel3Validator != null && !(errorIdList !=null)) {
 				// Currently its implemented as per requirement for 837,it can be extended further for other
 				// snip level 3 errors
 				snipLevel3Validator.validate();
@@ -217,8 +222,10 @@ public class HipaaValidationProcessor {
 		HIPAAXSDValidationInfo hipaaValidationInfo = schemaValidationMap.get(nodeName);
 		// If it has balance validation info present
 		// WMH-445: Ignoring validation for SNIP 3 if it is set to ignored in TPA.
+		List<String> errorIdList = this.ignoredSeverityLevelListMap!= null ? this.ignoredSeverityLevelListMap.get("3") : null;
+		//if (hipaaValidationInfo != null && hipaaValidationInfo.getHipaaBalanceValidationInfo() != null
 		if (hipaaValidationInfo != null && hipaaValidationInfo.getHipaaBalanceValidationInfo() != null
-				&& (ignoredSeverityLevelList != null && !ignoredSeverityLevelList.contains("3"))) {
+				&& !(errorIdList !=null)) {
 			if (snipLevel3Validator == null) {
 				snipLevel3Validator = new HIPAASNIPLevel3Validator();
 			}
@@ -358,7 +365,10 @@ public class HipaaValidationProcessor {
 		nodeName = HIPAAUtils.processNamePrefix(nodeName);
 		HIPAAXSDValidationInfo hipaaValidationInfo = schemaValidationMap.get(nodeName);
 		// WMH-445: Ignoring validation for SNIP 3 if it is set to ignored in TPA.
-		if (hipaaValidationInfo != null && (ignoredSeverityLevelList != null && !ignoredSeverityLevelList.contains("3"))) {
+		List<String> errorIdList = this.ignoredSeverityLevelListMap!= null ? this.ignoredSeverityLevelListMap.get("3") : null;
+		//if (hipaaValidationInfo != null && (ignoredSeverityLevelList != null && !ignoredSeverityLevelList.contains("3"))) {
+		if (hipaaValidationInfo != null && !(errorIdList !=null)) {
+
 			HIPAABalanceValidationInfo balanceValidInfo = hipaaValidationInfo.getHipaaBalanceValidationInfo();
 			if (balanceValidInfo != null) {
 				if (snipLevel3Validator == null) {
@@ -485,7 +495,10 @@ public class HipaaValidationProcessor {
 		for (int i = 0; i < rules.size(); i++) {
 			HIPAARuleInfo ruleInfo = rules.get(i);
 			String snipLevel = ruleInfo.getSNIPLevel();
-			if (!HipaaStringUtils.isEmpty(snipLevel) && ignoredSeverityLevelList!= null && ignoredSeverityLevelList.contains(snipLevel)) {
+			
+			//if (!HipaaStringUtils.isEmpty(snipLevel) && ignoredSeverityLevelList!= null && ignoredSeverityLevelList.contains(snipLevel)) {
+			List<String> errorIdList = this.ignoredSeverityLevelListMap!= null ? this.ignoredSeverityLevelListMap.get(snipLevel) : null;
+			if (!HipaaStringUtils.isEmpty(snipLevel) && errorIdList !=null && errorIdList.isEmpty()) {
 				continue;
 			}
 			String category = ruleInfo.getCategory();
@@ -540,7 +553,9 @@ public class HipaaValidationProcessor {
 		for (int i = 0; i < filedInfoRules.size(); i++) {
 			FieldInfo ruleInfo = filedInfoRules.get(i);
 			String snipLevel = ruleInfo.getSNIPLevel();
-			if (!HipaaStringUtils.isEmpty(snipLevel) && ignoredSeverityLevelList!= null && ignoredSeverityLevelList.contains(snipLevel)) {
+			//if (!HipaaStringUtils.isEmpty(snipLevel) && ignoredSeverityLevelList!= null && ignoredSeverityLevelList.contains(snipLevel)) {
+			List<String> errorIdList = this.ignoredSeverityLevelListMap!= null ? this.ignoredSeverityLevelListMap.get(snipLevel) : null;
+			if (!HipaaStringUtils.isEmpty(snipLevel) && errorIdList !=null && errorIdList.isEmpty()) {
 				continue;
 			}
 			String category = ruleInfo.getCategory();
@@ -570,7 +585,9 @@ public class HipaaValidationProcessor {
 			if (ruleInfo != null) {
 				String category = ruleInfo.getCategory();
 				String snipLevel = ruleInfo.getSNIPLevel();
-				if (!HipaaStringUtils.isEmpty(snipLevel) && ignoredSeverityLevelList != null && ignoredSeverityLevelList.contains(snipLevel)) {
+				//if (!HipaaStringUtils.isEmpty(snipLevel) && ignoredSeverityLevelList != null && ignoredSeverityLevelList.contains(snipLevel)) {
+				List<String> errorIdList = this.ignoredSeverityLevelListMap!= null ? this.ignoredSeverityLevelListMap.get(snipLevel) : null;
+				if (!HipaaStringUtils.isEmpty(snipLevel) && errorIdList !=null && errorIdList.isEmpty()) {
 					return;
 				}
 				
@@ -642,7 +659,9 @@ public class HipaaValidationProcessor {
 			RuleValidator ruleValidator = entry.getValue();
 			// TODO need to make snip level check for ignored errors generic as off now not checking snip 1 and 2.
 			if (ruleValidator instanceof HIPAACodeSourceValidator) {			
-				if (!HipaaStringUtils.isEmpty(snipLevel) && ignoredSeverityLevelList != null && ignoredSeverityLevelList.contains(snipLevel)) {
+				//if (!HipaaStringUtils.isEmpty(snipLevel) && ignoredSeverityLevelList != null && ignoredSeverityLevelList.contains(snipLevel)) {
+				List<String> errorIdList = this.ignoredSeverityLevelListMap!= null ? this.ignoredSeverityLevelListMap.get(snipLevel) : null;
+				if (!HipaaStringUtils.isEmpty(snipLevel) && errorIdList !=null && errorIdList.isEmpty()) {
 					continue;
 				}
 			}

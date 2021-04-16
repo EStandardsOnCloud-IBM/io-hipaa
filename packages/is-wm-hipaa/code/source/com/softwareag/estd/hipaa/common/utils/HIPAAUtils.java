@@ -1,6 +1,8 @@
 package com.softwareag.estd.hipaa.common.utils;
 
 import java.io.IOException;
+import java.io.PrintWriter;
+import java.io.StringWriter;
 import java.math.RoundingMode;
 import java.nio.charset.Charset;
 import java.text.DecimalFormat;
@@ -415,4 +417,12 @@ public class HIPAAUtils {
 		}
 		return true;
 	}*/
+
+	public static String getStackTraceMessage (Exception exc) {
+		if (exc == null)
+			return "";
+		StringWriter st = new StringWriter();
+		exc.printStackTrace(new PrintWriter(st));
+		return st.toString();
+	}
 }

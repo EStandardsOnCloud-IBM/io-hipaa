@@ -10,11 +10,15 @@ import com.softwareag.estd.hipaa.common.HipaaStringUtils;
 import com.softwareag.estd.hipaa.common.utils.HIPAAUtils;
 import com.softwareag.estd.hipaa.common.utils.HIPAAXMLUtils;
 import com.softwareag.estd.hipaa.exception.HipaaException;
+import com.softwareag.estd.hipaa.logging.BaseLogger;
 import com.softwareag.estd.hipaa.logging.LoggerFactory;
 import com.wm.app.b2b.server.ServiceException;
 import com.wm.app.tn.doc.BizDocContentPart;
 import com.wm.data.IData;
 import com.wm.data.ValuesEmulator;
+
+import java.io.PrintWriter;
+import java.io.StringWriter;
 // --- <<IS-START-IMPORTS>> ---
 // --- <<IS-END-IMPORTS>> ---
 
@@ -193,6 +197,7 @@ public final class hipaaImpl
 		}
 		catch (Exception he)
 		{
+			LoggerFactory.getValidationLogger().logError(HIPAAUtils.getStackTraceMessage(he), he);
 			ValuesEmulator.put(pipeline, "errorMessage", he.getLocalizedMessage());
 			// throw new ServiceException(he);
 		}

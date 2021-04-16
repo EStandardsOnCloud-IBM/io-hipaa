@@ -1,8 +1,12 @@
 package com.softwareag.estd.hipaa.validation.tpa;
 
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
+import com.softwareag.estd.hipaa.common.HipaaStringUtils;
 import com.wm.data.IData;
 import com.wm.data.ValuesEmulator;
 
@@ -71,6 +75,26 @@ public class TPASeverityDefinitionInfo {
 			}
 		}		
 		return ignoredSeverityLevelSNIPList;
+	}
+	
+	public Map<String, List<String>> getIgnoredSeverityLevelSNIPMap() {
+		Map<String, List<String>> ignoredSeverityLevelSNIPMap= new HashMap<String, List<String>>();
+		IData severityConfig = (IData)ValuesEmulator.get(severityDefinition, SEVERITY_CONFIG);
+		if (severityConfig != null) {
+			IData[] snips = (IData[])ValuesEmulator.get(severityConfig, "SNIP");
+			if (snips != null ) {
+				for (int i = 0; i < snips.length; i++) {
+					IData snip = snips[i];
+					String severity = (String) ValuesEmulator.get(snip, SEVERITY);
+					String snipLevel = (String)ValuesEmulator.get(snip, VALIDATION_LEVEL);
+					if ("Ignore".equalsIgnoreCase(severity)) {
+						String[] errorIDs = (String[])ValuesEmulator.get(snip, ERROR_IDS);
+						ignoredSeverityLevelSNIPMap.put(snipLevel, (errorIDs != null ? Arrays.asList(errorIDs) : new ArrayList<String>()));
+					}
+				}
+			}
+		}		
+		return ignoredSeverityLevelSNIPMap;
 	}
 
 }
