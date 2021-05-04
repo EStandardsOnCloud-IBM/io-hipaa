@@ -117,10 +117,10 @@ public class HIPAAISAGroupSegmentValidator {
 			if(position.length()==1) {
 				position = "0"+i;
 			}
-			logger.logDebug(8001,"ISA");
+			logger.logTrace(8001,"ISA");
 		String isaField= null;
 		String[] codeList = null;
-		logger.logDebug(8007,position,"ISA");
+		logger.logTrace(8007,position,"ISA");
 		switch(position)
 		{
 		case "01": isaField = isaSegment.getAuthInfoQualifierISA01();
@@ -278,7 +278,7 @@ public class HIPAAISAGroupSegmentValidator {
 				}
 			}
 		}
-		logger.logDebug(8002,"ISA");	
+		logger.logTrace(8002,"ISA");	
 	}
 
 	private boolean hasOnlySpaces(String isaField) {
@@ -349,10 +349,10 @@ public class HIPAAISAGroupSegmentValidator {
 	private void validateIEAFields(
 			HIPAAInterchangeValidationInfo interchangeValidationInfo) {
 		for (int i = 1; i <= 2; i++) {
-			logger.logDebug(8001, "IEA");
+			logger.logTrace(8001, "IEA");
 			String ieaField = null;
 			String position = "0" + i;
-			logger.logDebug(8007, position, "IEA");
+			logger.logTrace(8007, position, "IEA");
 			switch (position) {
 			case "01":
 				ieaField = ieaSegment.getIEA01();
@@ -394,7 +394,7 @@ public class HIPAAISAGroupSegmentValidator {
 						ieaField, ieaSegment.constructSegment(), "IEA", position,
 						validationinfo, interchangeValidationInfo, true);
 			}
-			logger.logDebug(8002, "IEA");
+			logger.logTrace(8002, "IEA");
 		}
 	}
 

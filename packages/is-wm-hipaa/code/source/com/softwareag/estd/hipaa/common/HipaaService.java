@@ -334,8 +334,10 @@ public final class HipaaService	implements HIPAAConstants{
 				groupValidationInfo.setVersion(group.getGs_Segment().getVersion_GS08());
 				iinterchangeValidationInfo.getGroupInfoList().add(groupValidationInfo);
 			}
-			HipaaTA1 ta1Ack = new HipaaTA1(iinterchangeValidationInfo,errorCode);
-			String ta1Message = ta1Ack.getTA1Message();
+			/*
+			 * HipaaTA1 ta1Ack = new HipaaTA1(iinterchangeValidationInfo,errorCode); String
+			 * ta1Message = ta1Ack.getTA1Message();
+			 */
 			
 			String controlVersion = iinterchangeValidationInfo.getEnvelopeWrapper().getIsaSegment().getControlVersionNumberISA12(); 
 			String senderQualifierID = iinterchangeValidationInfo.getEnvelopeWrapper().getIsaSegment().getIDQualifierISA05(); //IDType value
@@ -346,12 +348,15 @@ public final class HipaaService	implements HIPAAConstants{
 			String receiverInternalID = HIPAAUtils.getPartnerInternalID(receiverQualifierID, receiverID); //InternalID of receiver partner
 			TPAInterchangeInfo tpaInterchangeInfo = TPAHandler.getInstance().getTPAInterchangeInfo(senderInternalID, receiverInternalID, controlVersion);
 			
-			boolean ta1Add = isTA1Required(senderID, receiverID, controlVersion, !"000".equals(errorCode));
-			logger.logDebug("isTA1Required ? " + ta1Add);
+			//boolean ta1Add = isTA1Required(senderID, receiverID, controlVersion, !"000".equals(errorCode));
+			boolean ta1Add = isTA1Required(tpaInterchangeInfo, !"000".equals(errorCode));
+			logger.logInfo(1000, "isTA1Required ? " + ta1Add);
 			if (ta1Add) {
+				HipaaTA1 ta1Ack = new HipaaTA1(iinterchangeValidationInfo,errorCode);
+				String ta1Message = ta1Ack.getTA1Message();
 				ta1OutputList.add(ta1Message);
-			}
-			logger.logInfo(1003);
+				logger.logInfo(1003);
+			}			
 			if("000".equals(errorCode))
 			{
 				splitDataProcessor.addISAAndIEASegment(iinterchangeValidationInfo.getEnvelopeWrapper());
@@ -471,6 +476,7 @@ public final class HipaaService	implements HIPAAConstants{
 		GenerateHTML htmlGnerator = new GenerateHTML();
 		htmlGnerator.generateHTML(validationOutput, xmlReport);
 		
+		logger.logInfo(1002);
 		// Clean resources
 		messageValidationInfo.getInterchangeInfoList().clear();
 	}
@@ -580,7 +586,7 @@ public final class HipaaService	implements HIPAAConstants{
 		}
 		catch(Exception e){
 			//Log an error and continue with validation service as we don't generate 277A response if some error occurs
-			LoggerFactory.getGeneralLogger().logError(4003, e.getMessage());
+			LoggerFactory.getGeneralLogger().logTrace(4003, e.getMessage());
 		}
 	}
 
@@ -623,7 +629,7 @@ public final class HipaaService	implements HIPAAConstants{
 		try {
 			tpaInterchangeInfo = TPAHandler.getInstance().getTPAInterchangeInfo(senderID, receiverID, controlVersion);
 			String ta1 = tpaInterchangeInfo.getTA1();
-			logger.logDebug("TA1 value set in tpa : " + ta1);
+			logger.logTrace("TA1 value set in tpa : " + ta1);
 			if(ALWAYS_VAR.equals(ta1)) {
 				retVal = true;
 			} else if (ERROR_VAR.equals(ta1) && error) {
@@ -631,11 +637,30 @@ public final class HipaaService	implements HIPAAConstants{
 			}
 		} catch (Exception e) {
 			//Log an error and continue assuming TA1 is not required
-			LoggerFactory.getGeneralLogger().logError(4003, senderID, receiverID, controlVersion, e.getMessage());
+			LoggerFactory.getGeneralLogger().logError(4003, senderID, receiverID, controlVersion, HIPAAUtils.getStackTraceMessage(e));
 		}
 		return retVal;
 	}
 
+	
+	private boolean isTA1Required(TPAInterchangeInfo tpaInterchangeInfo, boolean error) {
+		boolean retVal = false;
+		try {
+			String ta1 = tpaInterchangeInfo.getTA1();
+			logger.logTrace("TA1 value set in tpa : " + ta1);
+			if(ALWAYS_VAR.equals(ta1)) {
+				retVal = true;
+			} else if (ERROR_VAR.equals(ta1) && error) {
+				retVal = true;
+			}
+		} catch (Exception e) {
+			//Log an error and continue assuming TA1 is not required
+			LoggerFactory.getGeneralLogger().logDebug(4003, tpaInterchangeInfo.getSenderID(), tpaInterchangeInfo.getReceiverID(),
+					tpaInterchangeInfo.getControlVersion(), e.getMessage());
+		}
+		return retVal;
+	}
+	
 	private boolean is997Required(TPAGroupInfo groupInfo, boolean error) {
 		boolean retVal = false;
 		String is997 = groupInfo.get997();
@@ -890,15 +915,19 @@ public final class HipaaService	implements HIPAAConstants{
 		String documentType = null;
 		try {
 			ISASegment isaSegment = transactionWrapper.getGroupWrapper().getEnvelopeWrapper().getIsaSegment();
+			String senderQualifierID = isaSegment.getIDQualifierISA05(); //IDType value
 			String senderID = isaSegment.getSenderIDISA06(); 
+			String receiverQualifierID = isaSegment.getIDQualifierISA07(); //IDType value
 			String receiverID = isaSegment.getReceiverIDISA08();
+			String senderInternalID = HIPAAUtils.getPartnerInternalID(senderQualifierID, senderID); //InternalID of sender partner
+			String receiverInternalID = HIPAAUtils.getPartnerInternalID(receiverQualifierID, receiverID); //InternalID of receiver partner
 			String controlVersion= isaSegment.getControlVersionNumberISA12();
 			String groupVersion = transactionWrapper.getGroupWrapper().getGs_Segment().getVersion_GS08();
 			String transactionID = transactionWrapper.getST_Segment().getTxnSetIDCode_ST01();
-			TPATransactionInfo tpaTransactionInfo = TPAHandler.getInstance().getTPATransactionInfo(senderID, receiverID, controlVersion, groupVersion, transactionID+transactionWrapper.getMessageReader().get278ReqRes());
+			TPATransactionInfo tpaTransactionInfo = TPAHandler.getInstance().getTPATransactionInfo(senderInternalID, receiverInternalID, controlVersion, groupVersion, transactionID+transactionWrapper.getMessageReader().get278ReqRes());
 			documentType = tpaTransactionInfo .getISDocPath();
 		} catch (HipaaException hpe) {
-			LoggerFactory.getGeneralLogger().logError(hpe);
+			LoggerFactory.getGeneralLogger().logTrace(HIPAAUtils.getStackTraceMessage(hpe));
 		}
 		return documentType;
 	}

@@ -4,6 +4,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
 
+import com.softwareag.estd.hipaa.common.utils.HIPAAUtils;
 import com.softwareag.estd.hipaa.exception.HipaaApplicationException;
 import com.softwareag.estd.hipaa.exception.HipaaException;
 import com.softwareag.estd.hipaa.logging.LoggerFactory;
@@ -337,7 +338,9 @@ public class TPAHandler {
 	public void reloadTPACache() {
 		
 		Set<String> cacheTPAKeys = tpaInfoData.keySet();
+		LoggerFactory.getGeneralLogger().logDebug("Refreshing tpa cache, existing tpa in cache: " + cacheTPAKeys);
 		for (String cachedTPAKey : cacheTPAKeys) {
+			
 			String keyComp[] = cachedTPAKey.split("_");
 			String sender = keyComp[0];
 			String receiver = keyComp[1];
@@ -349,7 +352,7 @@ public class TPAHandler {
 					tpaInfoData.put(cachedTPAKey, newTPA);
 				}
 			} catch (Exception e) {
-				LoggerFactory.getGeneralLogger().logDebug(e.getMessage());
+				LoggerFactory.getGeneralLogger().logDebug(HIPAAUtils.getStackTraceMessage(e));
 			}
 		}
 	}

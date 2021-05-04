@@ -69,7 +69,7 @@ public class HIPAASegmentCodeSourceValidator extends HIPAASegmentValidator {
 			isPresent = manager.isCodePresent(secondFieldValue, codeSource);
 		} catch(Exception e) {
 			errMsg = VALIDATION_LOGGER.getMessage(9015, secondFieldValue, codeSource);
-			VALIDATION_LOGGER.logDebug(9015, errMsg);
+			VALIDATION_LOGGER.logTrace(9015, errMsg);
 			isPresent = false;
 			errMsg = e.getMessage();
 		}

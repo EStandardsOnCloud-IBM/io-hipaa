@@ -57,7 +57,7 @@ public class HIPAASerialOccurenceValidator extends HIPAASegmentValidator {
 					}
 				}	
 			} catch (Exception e) {		
-				LoggerFactory.getValidationLogger().logDebug("Exception in HIPAASerialOccurenceValidator.validateFieldMinOccurs. Details : " + e.getMessage());
+				LoggerFactory.getValidationLogger().logTrace("Exception in HIPAASerialOccurenceValidator.validateFieldMinOccurs. Details : " + HIPAAUtils.getStackTraceMessage(e));
 			}
 		}
 		int minOccur = -1;
@@ -66,7 +66,7 @@ public class HIPAASerialOccurenceValidator extends HIPAASegmentValidator {
 			minOccur = fieldInfo.getMinOccur() != null ? Integer.parseInt(fieldInfo.getMinOccur()): -1;
 			maxOccur = fieldInfo.getMaxOccur() != null ? Integer.parseInt(fieldInfo.getMaxOccur()) : -1;
 		} catch (NumberFormatException e){
-			LoggerFactory.getValidationLogger().logDebug("Exception in HIPAASerialOccurenceValidator.validateFieldMinOccurs. Details : " + e.getMessage());
+			LoggerFactory.getValidationLogger().logTrace("Exception in HIPAASerialOccurenceValidator.validateFieldMinOccurs. Details : " + HIPAAUtils.getStackTraceMessage(e));
 		}
 		if (fieldPosInData != -1 && ((minOccur != -1 && occurenenceCounter < minOccur) || (maxOccur != -1 && occurenenceCounter > maxOccur))) {
 			String errMsg = LoggerFactory.getValidationLogger().getMessage(9083,segName);	

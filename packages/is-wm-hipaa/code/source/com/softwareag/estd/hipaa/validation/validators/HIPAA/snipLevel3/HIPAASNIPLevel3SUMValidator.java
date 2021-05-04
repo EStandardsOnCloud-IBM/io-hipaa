@@ -34,7 +34,7 @@ public class HIPAASNIPLevel3SUMValidator implements HIPAASNIPLevel3ValidatorInte
 				try {
 					finalCalculatedValue = Double.parseDouble(val) + finalCalculatedValue;
 				} catch (Exception exc) {
-					LoggerFactory.getValidationLogger().logDebug(exc.getMessage());
+					LoggerFactory.getValidationLogger().logTrace(HIPAAUtils.getStackTraceMessage(exc));
 				}
 				segmentName = balInfoElem.getElementName();
 			}

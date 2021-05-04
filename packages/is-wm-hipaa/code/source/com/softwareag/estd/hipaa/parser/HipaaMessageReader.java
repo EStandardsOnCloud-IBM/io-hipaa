@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.regex.Pattern;
 
 import com.softwareag.estd.hipaa.common.HIPAAConstants;
+import com.softwareag.estd.hipaa.common.utils.HIPAAUtils;
 import com.softwareag.estd.hipaa.envelopes.SE_Segment;
 import com.softwareag.estd.hipaa.envelopes.ST_Segment;
 import com.softwareag.estd.hipaa.exception.HipaaException;
@@ -183,7 +184,7 @@ public class HipaaMessageReader implements HIPAAConstants {
 			} catch (HipaaException he){
 				// Some exception occured while reading data from the stream, either IO or no data to read or 
 				// end of stream, in any case the HipaaMessageReader couldn't be initialized. So return null.
-				LoggerFactory.getGeneralLogger().logError(he);
+				LoggerFactory.getGeneralLogger().logError(HIPAAUtils.getStackTraceMessage(he),he);
 				return hipaaMessageReader;
 			}
 			

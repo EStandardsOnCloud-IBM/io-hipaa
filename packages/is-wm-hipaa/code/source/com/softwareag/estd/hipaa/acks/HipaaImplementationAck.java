@@ -110,12 +110,12 @@ public class HipaaImplementationAck extends HipaaAckProcessor {
 			
 		HipaaMessage envelopeMessage = new HipaaMessage();
 		//Add ISA segment for Ack
-		logger.logDebug(8010,"ISA");
+		logger.logTrace(8010,"ISA");
 		envelopeMessage.append(getISASegmentForAck(isaSegment));
 		//Add GS for Ack
-		logger.logDebug(8010,"GS");
+		logger.logTrace(8010,"GS");
 		envelopeMessage.append(getGS_SegmentForAck(gsSegment));
-		logger.logDebug(8010,"ST");
+		logger.logTrace(8010,"ST");
 		
 		// WMH-397 : Modified ST segment for correct ST03 Field.
 		ST_Segment ST_segment = getStSegmentForAck("999");
@@ -125,15 +125,15 @@ public class HipaaImplementationAck extends HipaaAckProcessor {
 		
 		envelopeMessage.append(faForEachGroup);
 		//Add GE
-		logger.logDebug(8010,"SE");
+		logger.logTrace(8010,"SE");
 		//No of Ak* segments plus st and se segments)
 		envelopeMessage.append(getSeSegmentForAck(faForEachGroup.getNoOfSegments()+2));
-		logger.logDebug(8010,"GE");
+		logger.logTrace(8010,"GE");
 		envelopeMessage.append(getGeSegmentForAck());
 		IEASegment faIeaSegment = new IEASegment("IEA", delimiters);
 		faIeaSegment.setIEA01("1");
 		faIeaSegment.setIEA02ControlNumber(isaSegment.getControlNumberISA13());
-		logger.logDebug(8010,"IEA");
+		logger.logTrace(8010,"IEA");
 		envelopeMessage.append(faIeaSegment);
 		buisenessIdentifierSegmentIndex.clear();
 		return envelopeMessage.toString();
@@ -161,7 +161,7 @@ public class HipaaImplementationAck extends HipaaAckProcessor {
 			position = dataElementValidationInfo.getIdentifier();
 		}
 		
-		logger.logDebug(8015,IK401, position);
+		logger.logTrace(8015,IK401, position);
 		
 		// If position is not identified then skip adding IK4 segment.
 		if ("0".equals(position)) 
@@ -171,7 +171,7 @@ public class HipaaImplementationAck extends HipaaAckProcessor {
 			ik4Segment.setDataElement(new HipaaDataElement(IK401,""+Integer.parseInt(position)));
 		HIPAASTDInfo hipaaSTDInfo = getSTDInfo(error, null);
 		String dataElementRefNumber = hipaaSTDInfo != null ? hipaaSTDInfo.getNumber() : "";
-		logger.logDebug(8015,IK402,dataElementRefNumber);
+		logger.logTrace(8015,IK402,dataElementRefNumber);
 		ik4Segment.setDataElement(new HipaaDataElement(IK402,dataElementRefNumber));
 		ik4Segment.setDataElement(new HipaaDataElement(IK403,HipaaFunctionalAckErrorCodes.getDataElementErrorCode(error)));
 		String errorData = error.getErrorFieldData();
@@ -196,7 +196,7 @@ public class HipaaImplementationAck extends HipaaAckProcessor {
 			ik4Segment.setDataElement(new HipaaDataElement(IK401, componentList_IK401));
 		HIPAASTDInfo hipaaSTDInfo = getSTDInfo(error, null);
 		String dataElementRefNumber = hipaaSTDInfo != null ? hipaaSTDInfo.getNumber() : "";
-		logger.logDebug(8015,IK402,dataElementRefNumber);
+		logger.logTrace(8015,IK402,dataElementRefNumber);
 		ik4Segment.setDataElement(new HipaaDataElement(IK402,dataElementRefNumber));
 		
 		ik4Segment.setDataElement(new HipaaDataElement(IK403,HipaaFunctionalAckErrorCodes.getDataElementErrorCode(error)));
@@ -279,7 +279,7 @@ public class HipaaImplementationAck extends HipaaAckProcessor {
 				i++;
 				continue;
 			}
-			logger.logDebug(8015,"IK50"+count, errorCode);	
+			logger.logTrace(8015,"IK50"+count, errorCode);	
 			ak5Segment.setDataElement(new HipaaDataElement("IK50"+count, errorCode));
 			i++;
 			count++;
@@ -434,7 +434,7 @@ public class HipaaImplementationAck extends HipaaAckProcessor {
 
 		if(errorInfo != null && errorInfo.getStdInfo() !=null && hipaaSTDInfo == null)
 		{
-			logger.logDebug(8016, errorInfo.getElementName(), IK402);
+			logger.logTrace(8016, errorInfo.getElementName(), IK402);
 			hipaaSTDInfo = errorInfo.getStdInfo();		
 		}
 		return hipaaSTDInfo;

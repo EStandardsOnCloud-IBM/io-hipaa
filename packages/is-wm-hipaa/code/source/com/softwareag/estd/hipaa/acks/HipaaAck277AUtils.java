@@ -143,7 +143,7 @@ public class HipaaAck277AUtils implements HIPAAConstants
 				dtpElems.add(dateFormat.parse(dtp03Range));
 			}
 		}catch(Exception e){
-			LoggerFactory.getGeneralLogger().logError(1000,e.getMessage());// exception while parsing DTP*472 range
+			LoggerFactory.getGeneralLogger().logTrace(1000,e.getMessage());// exception while parsing DTP*472 range
 		}
 	}
 }

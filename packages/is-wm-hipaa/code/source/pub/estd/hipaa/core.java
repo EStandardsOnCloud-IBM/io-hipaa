@@ -4,6 +4,7 @@ package pub.estd.hipaa;
 //--- <<IS-START-IMPORTS>> ---
 
 import com.softwareag.estd.hipaa.common.HipaaService;
+import com.softwareag.estd.hipaa.common.utils.HIPAAUtils;
 import com.softwareag.estd.hipaa.core.CoreTransportException;
 import com.softwareag.estd.hipaa.core.services.CoreServicesFactory;
 import com.softwareag.estd.hipaa.logging.BaseLogger;
@@ -52,7 +53,7 @@ public class core {
 		try {
 		CoreServicesFactory.getTransportServices().send(pipeline, PUB_ESTD_TRANSPORT_SEND);
 		} catch (CoreTransportException ct) {
-			LOGGER.logError(ct);
+			LOGGER.logError(HIPAAUtils.getStackTraceMessage(ct),ct);
 		}
 		// --- <<IS-END>> ---
 
@@ -82,7 +83,7 @@ public class core {
 		} catch (ServiceException he) {
 			ValuesEmulator.put(pipeline, "errorCode", 73);
 			ValuesEmulator.put(pipeline, "errorMessage", "Invalid/Missing Name");
-			LOGGER.logError(he);
+			LOGGER.logError(HIPAAUtils.getStackTraceMessage(he),he);
 		}
 
 		// --- <<IS-END>> ---

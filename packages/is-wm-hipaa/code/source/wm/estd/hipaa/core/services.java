@@ -9,6 +9,7 @@ import java.io.InputStream;
 
 import javax.mail.internet.MimeMultipart;
 
+import com.softwareag.estd.hipaa.common.utils.HIPAAUtils;
 import com.softwareag.estd.hipaa.core.CoreConstants;
 import com.softwareag.estd.hipaa.core.CoreTransportException;
 import com.softwareag.estd.hipaa.core.TransportUtils;
@@ -129,7 +130,7 @@ public final class services
 			ValuesEmulator.put(pipeline, CoreConstants.CORE_RESPONSE_TYPE, CoreConstants.CORE_REALTIME_RESPONSE_ENVELOPE);
 			ValuesEmulator.put(pipeline, CoreConstants.CORE_REALTIME_RESPONSE_ENVELOPE, responseCoreObject.getResponseCoreIData());
 		} catch (CoreTransportException ct) {
-			LOGGER.logError(ct);
+			LOGGER.logError(HIPAAUtils.getStackTraceMessage(ct),ct);
 		}
 		LOGGER.logDebug("Exiting realTimeTransaction()");
 		// --- <<IS-END>> ---
@@ -170,7 +171,7 @@ public final class services
 				LOGGER.error("ContentStream not present in the incoming data", new CoreTransportException(""));
 			}
 		} catch (CoreTransportException ct) {
-			LOGGER.logError(ct);
+			LOGGER.logError(HIPAAUtils.getStackTraceMessage(ct),ct);
 		}
 		LOGGER.logDebug("Exiting receiveRealtimeHTTPCoreMessage()");
 		// --- <<IS-END>> ---

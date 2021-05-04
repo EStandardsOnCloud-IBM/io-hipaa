@@ -136,8 +136,15 @@ public class HIPAAUtils {
 		// WMH-321: Modified the logic for creation of X12 TA1 ACK doctype to avoid generating the exception.
 		try {
 			BizDocType bizDocType = BizDocTypeStore.getByName("X12 TA1 ACK", false, true);
+			// WMH-561			
+			bizDocType = bizDocType == null ? BizDocTypeStore.get("EDITechnicalAck---------", true, true) : bizDocType;
 			IData iData = IDataFactory.create();
 			if (bizDocType != null) {
+				// WMH-561
+				if (bizDocType instanceof FFDocType && !"X12 TA1 ACK".equalsIgnoreCase(bizDocType.getName())) {
+					FFDocType ffDoc = (FFDocType) bizDocType;
+					ffDoc.setName("X12 TA1 ACK");
+				}
 				ValuesEmulator.put(iData, "type", bizDocType);
 				TransportUtils.executeService("wm.tn.doctype:update", iData);
 			} else {
@@ -175,6 +182,11 @@ public class HIPAAUtils {
 									for (int k = 0; k < transactionList.length; k++) {
 										TPATransactionInfo transactionInfo = createTPATransactionInfo(transactionList[k], groupVerNum);
 										schemaPath = transactionInfo.getSchemaPath();
+										if (HipaaStringUtils.isEmpty(schemaPath)) {
+											LoggerFactory.getGeneralLogger().logDebug(1000, "schema path is emmpty, skipping schema loading at startup for Interchange: " 
+													+ interchangeVerNum + " group: " + groupVerNum + " transaction: " + transactionInfo.getTransactionID());
+											continue;
+										}	
 										HIPAAXSDCacheManager.loadValidationInfo(schemaPath);
 									}
 									
@@ -185,7 +197,8 @@ public class HIPAAUtils {
 				}
 			}
 		} catch (Exception ex) {
-			LoggerFactory.getGeneralLogger().logInfo(1000, ex.getMessage());
+			//LoggerFactory.getGeneralLogger().logError(1000, ex.getMessage());
+			throw ex;
 		}
 	}
 
@@ -284,7 +297,7 @@ public class HIPAAUtils {
 				return df.format(data);
 			} 
 		} catch (Exception e) {	
-			LoggerFactory.getGeneralLogger().logDebug(1000, "An exception occured while rounding off using pattern, for data : "
+			LoggerFactory.getGeneralLogger().logTrace(1000, "An exception occured while rounding off using pattern, for data : "
 					+ data + " pattern : " + pattern + " error : " + e.getMessage());
 		}
 		return HIPAAConstants.EMPTY_STRING;
@@ -326,7 +339,7 @@ public class HIPAAUtils {
 			//df.setRoundingMode(RoundingMode.UP);
 			return df.format(data);
 		} catch (Exception e) {
-			LoggerFactory.getGeneralLogger().logDebug(1000, "An exception occured while rounding off using source, for data : "
+			LoggerFactory.getGeneralLogger().logTrace(1000, "An exception occured while rounding off using source, for data : "
 					+ data + " decimalPartLen : " + decimalPartLen + " error : " + e.getMessage());
 		}
 		return HIPAAConstants.EMPTY_STRING;
@@ -418,7 +431,7 @@ public class HIPAAUtils {
 		return true;
 	}*/
 
-	public static String getStackTraceMessage (Exception exc) {
+	public static String getStackTraceMessage (Throwable exc) {
 		if (exc == null)
 			return "";
 		StringWriter st = new StringWriter();

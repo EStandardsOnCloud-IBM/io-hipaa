@@ -147,8 +147,8 @@ public class HipaaStringUtils {
 	    try { 
 	        Integer.parseInt(s); 
 	    } catch(NumberFormatException e) { 
-	    	String message = GENERAL_LOGGER.getMessage(2014, s);
-	    	GENERAL_LOGGER.logDebug(2014, message);
+	    	//String message = GENERAL_LOGGER.getMessage(2014, s);
+	    	//GENERAL_LOGGER.logTrace(2014, message);
 	        return false; 
 	    }
 	    // only got here if we didn't return false

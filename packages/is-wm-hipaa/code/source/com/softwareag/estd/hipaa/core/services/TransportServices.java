@@ -6,6 +6,7 @@ import java.io.InputStream;
 import javax.mail.internet.MimeMultipart;
 
 import com.softwareag.estd.hipaa.common.HipaaStringUtils;
+import com.softwareag.estd.hipaa.common.utils.HIPAAUtils;
 import com.softwareag.estd.hipaa.core.AssertUtils;
 import com.softwareag.estd.hipaa.core.CoreConstants;
 import com.softwareag.estd.hipaa.core.CoreTransactionStatus;
@@ -208,7 +209,7 @@ public class TransportServices
 			ValuesEmulator.put(pipeline, CoreConstants.CORE_RESPONSE_TYPE, CoreConstants.CORE_REALTIME__HTTP_RESPONSE);
 		}catch(CoreTransportException ct){
 			// Handle errors here
-			LOGGER.logError(ct);
+			LOGGER.logError(HIPAAUtils.getStackTraceMessage(ct), ct);
 			Throwable cause = ct.getCause();
 			if(cause!=null && cause instanceof NetException){
 				InputStream errorStream = ((NetException)cause).getResponseInputStream();

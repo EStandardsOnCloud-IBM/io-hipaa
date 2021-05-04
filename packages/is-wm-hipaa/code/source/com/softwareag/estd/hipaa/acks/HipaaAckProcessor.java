@@ -287,7 +287,7 @@ public abstract class HipaaAckProcessor {
 					i++;
 					continue;
 				}
-				logger.logDebug(8015,"AK90"+count, errorCode);	
+				logger.logTrace(8015,"AK90"+count, errorCode);	
 				ak9Segment.setDataElement(new HipaaDataElement("AK90"+count, errorCode));
 				i++;
 				count++;
@@ -299,7 +299,7 @@ public abstract class HipaaAckProcessor {
 	public HipaaMessage generateAckPerGroup(HIPAAGroupValidationInfo grpValidationInfo,GS_Segment gsSegment)
 	{
 		HipaaMessage currentGroup = new HipaaMessage();
-		logger.logDebug(8010,"AK1");
+		logger.logTrace(8010,"AK1");
 		currentGroup.append(generateAK1(gsSegment));
 		int txnErrorsForCurrentGrp =0;
 
@@ -311,9 +311,9 @@ public abstract class HipaaAckProcessor {
 			{
 				// WMH-443 : Resetting flag for next transaction set.
 				this.isImplGuideErr = false;
-				logger.logDebug(8011,eachTxnvalidationInfo.getIdentifier());
+				logger.logTrace(8011,eachTxnvalidationInfo.getIdentifier());
 				ST_Segment stSegment = eachTxnvalidationInfo.getTransactionWrapper().getST_Segment();
-				logger.logDebug(8010,"AK2");
+				logger.logTrace(8010,"AK2");
 				currentGroup.append(generateAK2(stSegment));
 				Set<HipaaError> txnErrors = eachTxnvalidationInfo.getErrors();
 				int segmentErrorsForCurrentTxn = 0; 
@@ -340,7 +340,7 @@ public abstract class HipaaAckProcessor {
 							}
 						}
 						
-						logger.logDebug(8012,eachTxnvalidationInfo.getIdentifier());
+						logger.logTrace(8012,eachTxnvalidationInfo.getIdentifier());
 						String currentSegmentName = hipaaSegmentValidationInfo.getSegmentName();
 						String loopId = null;
 						
@@ -353,7 +353,7 @@ public abstract class HipaaAckProcessor {
 						Collections.sort(dataElementValidationInfoList); // WMH-443 : sorting the errors in order based on identifier
 							if(dataElementValidationInfoList != null && !dataElementValidationInfoList.isEmpty()){
 								for (HIPAADataElementValidationInfo hipaaDataElementValidationInfo : dataElementValidationInfoList) {
-									logger.logDebug(8013,hipaaDataElementValidationInfo.getIdentifier());
+									logger.logTrace(8013,hipaaDataElementValidationInfo.getIdentifier());
 									if(hipaaDataElementValidationInfo != null)
 									{	
 										List<HIPAAComponentValidationInfo> componentValidationInfoList = hipaaDataElementValidationInfo.getComponentInfoList();
@@ -362,7 +362,7 @@ public abstract class HipaaAckProcessor {
 										{
 											//There are components to this dataelement, check for errors
 											for (HIPAAComponentValidationInfo hipaaComponentValidationInfo : componentValidationInfoList) {
-												logger.logDebug(8014,hipaaComponentValidationInfo.getIdentifier());
+												logger.logTrace(8014,hipaaComponentValidationInfo.getIdentifier());
 												Set<HipaaError> componentErrors =  hipaaComponentValidationInfo.getErrors();
 												if(componentErrors != null && !componentErrors.isEmpty())
 												{
@@ -415,7 +415,7 @@ public abstract class HipaaAckProcessor {
 		 														loopId = identifier.substring(identifier.lastIndexOf(HIPAAConstants.FIELD_NAME_EXTRACTOR)+1);
 		 													}
 		 												}
-														logger.logDebug(8010,"IK4");
+														logger.logTrace(8010,"IK4");
 														// WMH-443 : Added check for the error severity, skipping ignored errors in TPA.
 														if (!"Ignore".equals(componentError.getSeverity())) {
 															if (!componentError.getErrorCode().equals(HIPAAErrorCodes.EXTRA_COMPONENT_DELIMETER)) {
@@ -493,7 +493,7 @@ public abstract class HipaaAckProcessor {
 	 														loopId = identifier.substring(identifier.lastIndexOf(HIPAAConstants.FIELD_NAME_EXTRACTOR)+1);
 	 													}
 	 												}
-	 												logger.logDebug(8010,"IK4");
+	 												logger.logTrace(8010,"IK4");
 	 												
 	 												//  WMH-443 : Added check for the error severity, skipping ignored errors in TPA.
 	 												if (!"Ignore".equals(dataElementError.getSeverity())) {
@@ -529,7 +529,7 @@ public abstract class HipaaAckProcessor {
 									segmentErrorsForCurrentTxn++;
 								if (dataElementwarningErrors > 0) 
 									warningErrorsForCurrentTxn++;
-								logger.logDebug(8010,"IK3");
+								logger.logTrace(8010,"IK3");
 								currentGroup.append(generateSegmentError(hipaaSegmentValidationInfo,"8",loopId,currentSegmentName));
 								currentGroup.append(generateContextSegment(eachTxnvalidationInfo, loopId, hipaaSegmentValidationInfo.getIdentifier()));
 								currentGroup.append(currentSegmentAck);
@@ -585,7 +585,7 @@ public abstract class HipaaAckProcessor {
 											warningErrorsForCurrentTxn++;
 										segmentErrorsForCurrentTxn++;
 									}
-									logger.logDebug(8010,"IK3");
+									logger.logTrace(8010,"IK3");
 									//  WMH-443 : Added check for the error severity, skipping ignored errors in TPA.
 									if (!"Ignore".equals(segmentError.getSeverity()) && !"Information".equals(segmentError.getSeverity())) {
 										currentGroup.append(generateSegmentError(hipaaSegmentValidationInfo,segmentErrorCode,loopId,currentSegmentName));
@@ -606,7 +606,7 @@ public abstract class HipaaAckProcessor {
 						txnErrorsForCurrentGrp++;
 					}
 				}
-				logger.logDebug(8010,"IK5");
+				logger.logTrace(8010,"IK5");
 				currentGroup.append(generateTransactionSetTrailer(txnErrors,(segmentErrorsForCurrentTxn >0 || warningErrorsForCurrentTxn > 0),eachTxnvalidationInfo));
 			}
 		}

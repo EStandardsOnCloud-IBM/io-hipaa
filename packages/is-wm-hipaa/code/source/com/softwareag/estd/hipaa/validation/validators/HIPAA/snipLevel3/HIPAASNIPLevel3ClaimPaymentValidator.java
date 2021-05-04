@@ -89,7 +89,7 @@ public class HIPAASNIPLevel3ClaimPaymentValidator implements HIPAASNIPLevel3Vali
 								+ Double.parseDouble((String) values[12]) + Double.parseDouble((String) values[15])
 								+ Double.parseDouble((String) values[18]);
 						} catch (Exception exc) {
-							LoggerFactory.getValidationLogger().logDebug(exc.getMessage());
+							LoggerFactory.getValidationLogger().logTrace(HIPAAUtils.getStackTraceMessage(exc));
 						}
 					}
 				}

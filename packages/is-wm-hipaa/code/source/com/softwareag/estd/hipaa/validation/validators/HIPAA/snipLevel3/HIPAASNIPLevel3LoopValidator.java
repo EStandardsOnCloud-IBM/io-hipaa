@@ -251,7 +251,7 @@ public class HIPAASNIPLevel3LoopValidator {
 				}
 			}
 
-			LoggerFactory.getGeneralLogger().logDebug(1000, "Pattern used for round off is : " + pattern);
+			LoggerFactory.getGeneralLogger().logTrace(1000, "Pattern used for round off is : " + pattern);
 			double roundedOffSrc = 0;
 			double roundedOffCal = 0;
 			// Rounding off using the pattern set using configuration and comparing the
@@ -274,8 +274,8 @@ public class HIPAASNIPLevel3LoopValidator {
 						obj2, obj3);
 			}
 		} catch (Exception e) {
-			LoggerFactory.getGeneralLogger().logDebug(1000, "An exception occured while comparing calculatedVal : "
-					+ calculatedVal + " soruceValue : " + srcVal + " error : " + e.getMessage());
+			LoggerFactory.getGeneralLogger().logTrace(1000, "An exception occured while comparing calculatedVal : "
+					+ calculatedVal + " soruceValue : " + srcVal + " error : " + HIPAAUtils.getStackTraceMessage(e));
 		}
 		return errorMsg;
 	}

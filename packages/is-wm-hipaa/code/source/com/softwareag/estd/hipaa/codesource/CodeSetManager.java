@@ -13,6 +13,7 @@ import com.softwareag.estd.hipaa.codesource.extractors.CodeSetData;
 import com.softwareag.estd.hipaa.codesource.extractors.ICodeSetHandler;
 import com.softwareag.estd.hipaa.codesource.extractors.MetaDataReader;
 import com.softwareag.estd.hipaa.common.HipaaStringUtils;
+import com.softwareag.estd.hipaa.common.utils.HIPAAUtils;
 import com.softwareag.estd.hipaa.exception.HipaaApplicationException;
 import com.softwareag.estd.hipaa.exception.HipaaException;
 import com.softwareag.estd.hipaa.logging.LoggerFactory;
@@ -125,7 +126,7 @@ public class CodeSetManager {
 				if (iVersion > latestVersion) {
 					latestVersion = iVersion;
 				} else if (iVersion == -1) {
-					LoggerFactory.getCodeSourceLogger().logDebug(5036, name);
+					LoggerFactory.getCodeSourceLogger().logTrace(5036, name);
 				}
 			}
 		}
@@ -229,7 +230,7 @@ public class CodeSetManager {
 			//next access happens.
 			removeFromCache(codeSourceId);
 		} catch (Exception e) {
-			LoggerFactory.getCodeSourceLogger().logError(5025, codeSourceId, version, e.getMessage());
+			LoggerFactory.getCodeSourceLogger().logError(5025, codeSourceId, version, HIPAAUtils.getStackTraceMessage(e));
 			String errorMsg = LoggerFactory.getCodeSourceLogger().getMessage(5041, "deleting custom");
 			throw new HipaaException(errorMsg);
 		}
@@ -253,7 +254,7 @@ public class CodeSetManager {
 			//next access happens.
 			removeFromCache(codeSourceId);
 		} catch (Exception e) {
-			LoggerFactory.getCodeSourceLogger().logError(5025, codeSourceId, version, e.getMessage());
+			LoggerFactory.getCodeSourceLogger().logError(5025, codeSourceId, version,HIPAAUtils.getStackTraceMessage(e));
 			String errorMsg = LoggerFactory.getCodeSourceLogger().getMessage(5041, "adding custom");
 			throw new HipaaException(errorMsg);
 		}
@@ -302,7 +303,7 @@ public class CodeSetManager {
 				ValuesEmulator.put(resultData , STATUS, "Success");
 				result.add(resultData);
 			} catch (Exception e) {
-				LoggerFactory.getCodeSourceLogger().logError(5003, handlerClass, codeSource, version, e.getMessage());
+				LoggerFactory.getCodeSourceLogger().logError(5003, handlerClass, codeSource, version, HIPAAUtils.getStackTraceMessage(e));
 				String errorMsg = LoggerFactory.getCodeSourceLogger().getMessage(5041, "importing");
 				ValuesEmulator.put(resultData , STATUS, "Error");
 				ValuesEmulator.put(resultData , "errorMsg", errorMsg);
@@ -325,7 +326,7 @@ public class CodeSetManager {
 			ICodeSetHandler codeSetHandler = getCodeSetHandlerInstance(reader);
 			codeSet = codeSetHandler.searchFromDB(codeSourceId, searchString, reader.getTableName());
 		} catch(Exception e) {
-			LoggerFactory.getCodeSourceLogger().logDebug(5014, codeSourceId, version,e.getMessage());
+			LoggerFactory.getCodeSourceLogger().logTrace(5014, codeSourceId, version,e.getMessage());
 		}
 		return codeSet;
 	}
@@ -352,7 +353,7 @@ public class CodeSetManager {
 			
 		} catch (Exception e) {
 			String errMsg = LoggerFactory.getCodeSourceLogger().getMessage(5007, codeSourceId, e);
-			LoggerFactory.getCodeSourceLogger().logDebug(5007, codeSourceId, e.getMessage());
+			LoggerFactory.getCodeSourceLogger().logTrace(5007, codeSourceId, e.getMessage());
 			return null;
 			//throw new HipaaException(errMsg);
 		}
@@ -418,7 +419,7 @@ public class CodeSetManager {
 		try {
 			codeSet = codeSetHandler.readFromDB(codeSourceId, reader.getTableName(), startIndex, (endIndex - startIndex + 1));
 		} catch (Exception e) {
-			LoggerFactory.getCodeSourceLogger().logDebug(5014, codeSourceId, version,e.getMessage());
+			LoggerFactory.getCodeSourceLogger().logTrace(5014, codeSourceId, version,e.getMessage());
 			String errorMsg = LoggerFactory.getCodeSourceLogger().getMessage(5041, "retreiving");
 			//throw new HipaaApplicationException(errorMsg);
 			return null;
@@ -469,13 +470,13 @@ public class CodeSetManager {
 			codeSetMap = codeSetHandler.readCodesFromDB(codeSourceId, reader.getTableName());
 			HipaaCacheManager cachemanager = HipaaCacheManager.getInstance();
 			String lookupKey = CODESOURCE + codeSourceId;
-			LoggerFactory.getCodeSourceLogger().logDebug(5017, codeSourceId);
+			LoggerFactory.getCodeSourceLogger().logTrace(5017, codeSourceId);
 			// WMH-270 : Modified cache value from Set<CodeSetValue> to Map<String, String>.
 			cachemanager.put(HipaaCacheManager.CACHE_KEY_CODESOURCE , lookupKey, codeSetMap);
 			cachemanager.put(codeSourceId + CACHED, "true");
 			retVal = true;
 		} catch(Exception e) {
-			LoggerFactory.getCodeSourceLogger().logDebug(5014, codeSourceId, version,e.getMessage());
+			LoggerFactory.getCodeSourceLogger().logTrace(5014, codeSourceId, version,e.getMessage());
 		}
 		return retVal;
 	}
@@ -491,10 +492,10 @@ public class CodeSetManager {
 				throw new HipaaException(msg);
 			}
 		} catch (HipaaException e) {
-			LoggerFactory.getGeneralLogger().logDebug(1000, e.getLocalizedMessage());
+			LoggerFactory.getGeneralLogger().logTrace(1000, e.getLocalizedMessage());
 			throw e;
 		} catch (Exception e) {
-			LoggerFactory.getGeneralLogger().logDebug(1000, e.getLocalizedMessage());
+			LoggerFactory.getGeneralLogger().logTrace(1000, e.getLocalizedMessage());
 			String errorMsg = LoggerFactory.getCodeSourceLogger().getMessage(5042);
 			throw new HipaaException(errorMsg);
 		} finally {
@@ -534,7 +535,7 @@ public class CodeSetManager {
 			ICodeSetHandler codeSetHandler = getCodeSetHandlerInstance(reader);
 			description = codeSetHandler.getCodeDescription(code, reader.getTableName());
 		} catch (Exception e) {
-			LoggerFactory.getCodeSourceLogger().logDebug(5007, codeSourceId, e.getMessage());
+			LoggerFactory.getCodeSourceLogger().logTrace(5007, codeSourceId, e.getMessage());
 			return null;
 		}
 		return description;

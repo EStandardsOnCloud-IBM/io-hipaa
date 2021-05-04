@@ -19,6 +19,7 @@ import javax.mail.util.ByteArrayDataSource;
 import javax.xml.bind.DatatypeConverter;
 
 import com.softwareag.estd.hipaa.common.HipaaStringUtils;
+import com.softwareag.estd.hipaa.common.utils.HIPAAUtils;
 import com.softwareag.estd.hipaa.core.CoreConstants;
 import com.softwareag.estd.hipaa.core.CoreTransportException;
 import com.softwareag.estd.hipaa.core.logging.CoreLogMessages;
@@ -317,7 +318,7 @@ public class CoreValidatorUtils {
 					bodyPart = new MimeBodyPart(header, value.getBytes());
 					mm.addBodyPart(bodyPart);
 				} catch (MessagingException e) {
-					LOGGER.logError(e);
+					LOGGER.logError(HIPAAUtils.getStackTraceMessage(e),e);
 					throw new CoreTransportException(LOGGER.getMessage(CoreLogMessages.MIME_PROCESSING_FAILED), e);
 				}
 			}
@@ -361,7 +362,7 @@ public class CoreValidatorUtils {
 			// dataStream = null;
 			data = null;
 		} catch (IOException e) {
-			LOGGER.logError(e);
+			LOGGER.logError(HIPAAUtils.getStackTraceMessage(e),e);
 			throw new CoreTransportException(LOGGER.getMessage(CoreLogMessages.MIME_INPUTSTREAM_BYTESTREAM), e);
 		}
 		LOGGER.logDebug("Exiting createReservationIfRequired()");
@@ -399,7 +400,7 @@ public class CoreValidatorUtils {
 						LOGGER.logDebug("BodyName:-" + name + "\n" + "BodyContent:-" + bodyContent);
 					}
 				} catch (IOException e) {
-					LOGGER.logError(e);
+					LOGGER.logError(HIPAAUtils.getStackTraceMessage(e),e);
 					throw new CoreTransportException(LOGGER.getMessage(CoreLogMessages.MIME_INPUTSTREAM_IDATA), e);
 
 				} finally {
@@ -424,7 +425,7 @@ public class CoreValidatorUtils {
 				}
 			}
 		} catch (MessagingException e) {
-			LOGGER.logError(e);
+			LOGGER.logError(HIPAAUtils.getStackTraceMessage(e),e);
 			throw new CoreTransportException(LOGGER.getMessage(CoreLogMessages.MIME_PROCESSING_FAILED), e);
 		}
 		LOGGER.logDebug("Exiting createMIMEPartPipelineData()");

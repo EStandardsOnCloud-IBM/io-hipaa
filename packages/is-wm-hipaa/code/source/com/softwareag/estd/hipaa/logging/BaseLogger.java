@@ -26,6 +26,14 @@ public class BaseLogger {
 	public void logDebug(final String defaultMessage) {
 		HipaaLogger.log(BUNDLE_NAME, HipaaLogger.DEBUG, FACILITY_CODE, 1000, new String[] { defaultMessage }, null);
 	}
+	
+	public void logTrace(final int minor, final String... arg) {
+		HipaaLogger.log(BUNDLE_NAME, HipaaLogger.TRACE, FACILITY_CODE, minor,  arg, null);
+	}
+
+	public void logTrace(final String defaultMessage) {
+		HipaaLogger.log(BUNDLE_NAME, HipaaLogger.TRACE, FACILITY_CODE, 1000, new String[] { defaultMessage }, null);
+	}
 
 	public void logWarning(final int minor, final String... arg) {
 		HipaaLogger.log(BUNDLE_NAME, HipaaLogger.WARNING, FACILITY_CODE, minor,  arg , null);

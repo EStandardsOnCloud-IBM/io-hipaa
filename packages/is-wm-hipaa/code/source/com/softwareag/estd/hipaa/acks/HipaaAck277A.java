@@ -69,18 +69,18 @@ public class HipaaAck277A extends HipaaAckProcessor implements HIPAAConstants{
 		
 		try{
 			GS_Segment gsSegment = grpValidationInfo.getGroupWrapper().getGs_Segment();
-			logger.logDebug(8051,HIPAA_SEGMENT_ISA);
+			logger.logTrace(8051,HIPAA_SEGMENT_ISA);
 			envelopeMessage.append(getISASegmentForAck(isaSegment));
 			
-			logger.logDebug(8051,HIPAA_SEGMENT_GS);
+			logger.logTrace(8051,HIPAA_SEGMENT_GS);
 			envelopeMessage.append(getGS_SegmentFor277Ack(gsSegment));
 			
 			generate277AmessageForAllSTsegment();
 			
-			logger.logDebug(8051,HIPAA_SEGMENT_GE);
+			logger.logTrace(8051,HIPAA_SEGMENT_GE);
 			envelopeMessage.append(getGeSegmentForAck());
 
-			logger.logDebug(8051,HIPAA_SEGMENT_IEA);
+			logger.logTrace(8051,HIPAA_SEGMENT_IEA);
 			IEASegment faIeaSegment = new IEASegment(HIPAA_SEGMENT_IEA, delimiters);
 			faIeaSegment.setIEA01(STR_VALUE_ONE);
 			faIeaSegment.setIEA02ControlNumber(IEA_CONTROL_NUMBER);
@@ -116,7 +116,7 @@ public class HipaaAck277A extends HipaaAckProcessor implements HIPAAConstants{
 				generate2000CBillProviderDetails(hipaaAck277AModel.getListOf2000CSegmentLoop());// generating all segment list of map here only which is used in generate2000DPatientDetails()
 				generate2000DPatientDetails(hipaaAck277AModel.getListOf2000DSegmentLoop());
 			}
-			logger.logDebug(8051,HIPAA_SEGMENT_SE);
+			logger.logTrace(8051,HIPAA_SEGMENT_SE);
 			SE_Segment seSegmentForAck = new SE_Segment(HIPAA_SEGMENT_SE,delimiters);
 			seSegmentForAck.setnoOfSegments_SE01(String.valueOf(noOfSegment));
 			seSegmentForAck.setTxnSetCtrlNum_SE02(VALUE_00+stSegmentNumber);
@@ -129,8 +129,8 @@ public class HipaaAck277A extends HipaaAckProcessor implements HIPAAConstants{
 	 */
 	private void generateHeader277()
 	{
-		logger.logDebug(8051,"Header");
-		logger.logDebug(8051,HIPAA_SEGMENT_ST);
+		logger.logTrace(8051,"Header");
+		logger.logTrace(8051,HIPAA_SEGMENT_ST);
 		
 		ST_Segment stSegmentForAck = new ST_Segment(HIPAA_SEGMENT_ST,delimiters);
 		stSegmentForAck.setTxnSetIDCode_ST01(TRANSACTION_VALUE_277);
@@ -148,7 +148,7 @@ public class HipaaAck277A extends HipaaAckProcessor implements HIPAAConstants{
 	private void generateLoop2000AInfoSrcDetails(String hipaaFieldnm140)
 	{
 		
-		logger.logDebug(8051,"Information source detail 2000A Loop");
+		logger.logTrace(8051,"Information source detail 2000A Loop");
 		String hierarachId = (++hlCounter).toString();
 		HipaaSegment hlSegment = generateSegment(HIPAA_SEGMENT_HL, hierarachId, EMPTY_STRING, VALUE_20, STR_VALUE_ONE);
 		envelopeMessage.append(hlSegment);
@@ -171,7 +171,7 @@ public class HipaaAck277A extends HipaaAckProcessor implements HIPAAConstants{
 	 */
 	private boolean generate2000BInfoRecDetails(HipaaAck277AModel hipaaAck277AModel)
 	{
-		logger.logDebug(8051,"receiver detail 2000B Loop");
+		logger.logTrace(8051,"receiver detail 2000B Loop");
 		
 		String hierarachId = Integer.valueOf(hlCounter+1).toString();
 		String parentId = (hlCounter++).toString(); // that is hierarachId of previous HL segment
@@ -222,7 +222,7 @@ public class HipaaAck277A extends HipaaAckProcessor implements HIPAAConstants{
 		Integer hlParent = hlCounter; // parent id is same for all loop 
 		for(String nm1Segment : listOf2000CSegmentLoop)
 		{
-			logger.logDebug(8051,"billing provider of service datials 2000C Loop");
+			logger.logTrace(8051,"billing provider of service datials 2000C Loop");
 			String hierarachId = Integer.valueOf(++hlCounter).toString();
 			HipaaSegment hl2000CSegment = generateSegment(HIPAA_SEGMENT_HL, hierarachId, hlParent.toString(),VALUE_19,STR_VALUE_ONE);
 			envelopeMessage.append(hl2000CSegment);
@@ -238,7 +238,7 @@ public class HipaaAck277A extends HipaaAckProcessor implements HIPAAConstants{
 	 */
 	private void generate2000DPatientDetails(ArrayList<HashMap<String,String>> listOf2000DSegmentLoop)
 	{
-		logger.logDebug(8051,"patient detail 2000D Loop");
+		logger.logTrace(8051,"patient detail 2000D Loop");
 		for (HashMap<String,String> segmentMap : listOf2000DSegmentLoop)
 		{
 			String dtpServiceDateRange = segmentMap.get(HIPAA_SEGMENT_DTP_472);
@@ -291,7 +291,7 @@ public class HipaaAck277A extends HipaaAckProcessor implements HIPAAConstants{
 		String totalClaimStr;
 		int otherSubscriber = 0 ;
 		String hipaaFieldBht03 = null;
-		logger.logDebug(8051,"patient detail 2000D Loop");
+		logger.logTrace(8051,"patient detail 2000D Loop");
 		//local variables to store required data for single 2000D loop
 		String nm1_IL = null, nm1_QC = null, clm = null, ref_d9 = null, dtp_Service_date_range = null;
 		Integer totalClaim = 0 ;

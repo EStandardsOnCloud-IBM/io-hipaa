@@ -51,9 +51,8 @@ public class transport
 			CoreServicesFactory.getTnServices().installDocTypes();
 			HipaaConfig.reloadProperties(HIPAAConstants.CONFIGURATION_FILE_PATH);
 		} catch (Exception e) {
-			LoggerFactory.getGeneralLogger().logInfo(1000, e.getMessage());
+			LoggerFactory.getGeneralLogger().logError(1000, HIPAAUtils.getStackTraceMessage(e));
+			
 		}
-		
-
 	}
 }

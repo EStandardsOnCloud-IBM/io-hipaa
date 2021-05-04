@@ -18,6 +18,8 @@ import com.softwareag.estd.hipaa.common.utils.HIPAAUtils;
 import com.softwareag.estd.hipaa.common.utils.HIPAAXMLUtils;
 import com.softwareag.estd.hipaa.envelopes.HL_Segment;
 import com.softwareag.estd.hipaa.exception.HipaaException;
+import com.softwareag.estd.hipaa.logging.BaseLogger;
+import com.softwareag.estd.hipaa.logging.LoggerFactory;
 import com.softwareag.estd.hipaa.parser.HipaaElementType;
 import com.softwareag.estd.hipaa.parser.HipaaMessage;
 import com.softwareag.estd.hipaa.parser.HipaaMessageDelimiters;
@@ -58,6 +60,7 @@ import com.wm.data.ValuesEmulator;
 
 public class HipaaValidationProcessor {
 
+	BaseLogger logger = LoggerFactory.getValidationLogger();
 	Document document = null;
 	TPATransactionInfo tpaTransaction = null;
 	IData hipaaData = null;
@@ -103,6 +106,7 @@ public class HipaaValidationProcessor {
 		}
 		schemaValidationMap = HIPAAXSDCacheManager.getXsdValidationInfoMap().get(schemaLocation);
 		if(schemaValidationMap ==null) {
+			logger.logDebug(1000, "Schema validation map is not loaded yet, loading here for schema location " + schemaValidationMap);
 			HIPAAXSDCacheManager.loadValidationInfo(schemaLocation);
 			schemaValidationMap = HIPAAXSDCacheManager.getXsdValidationInfoMap().get(schemaLocation);
 			if(schemaValidationMap ==null) {
@@ -482,8 +486,12 @@ public class HipaaValidationProcessor {
 		}
 		
 		segmentName = HIPAAUtils.processNamePrefix(segmentName);
-
-		HIPAAXSDValidationInfo hipaaValidationInfo = schemaValidationMap.get(segmentName);
+		HIPAAXSDValidationInfo hipaaValidationInfo = schemaValidationMap.get(segmentName);		
+		  if (hipaaValidationInfo == null) {
+			  logger.logDebug(1000,  "Warning- Validation info not found for segmentName " + segmentName+ ", skipping validation."); 
+			  return;
+		  }
+		 
 		HIPAASegmentRules segmentRules = hipaaValidationInfo.getSegmentRules();
 		
 		if(segmentRules == null || (segmentRules.getRules().size()==0 && segmentRules.getFieldInfoRules().size() == 0)) {
@@ -578,7 +586,6 @@ public class HipaaValidationProcessor {
 			return;
 		}
 		segmentName = HIPAAUtils.processNamePrefix(segmentName);
-
 		HIPAAXSDValidationInfo hipaaValidationInfo = schemaValidationMap.get(segmentName);
 		if (hipaaValidationInfo != null) {
 			HIPAARuleInfo ruleInfo = hipaaValidationInfo.getRuleInfo();
@@ -649,6 +656,11 @@ public class HipaaValidationProcessor {
 
 		nodeName = HIPAAUtils.processNamePrefix(nodeName);
 		HIPAAXSDValidationInfo hipaaValidationInfo = schemaValidationMap.get(nodeName);
+		if (hipaaValidationInfo == null) { 
+			logger.logDebug(1000,  "Warning- Validation info not found for nodeName " + nodeName+ ", skipping validation."); 
+			return;
+		}
+		 
 		HIPAARuleInfo ruleInfo = hipaaValidationInfo.getRuleInfo();
 		String snipLevel = ruleInfo != null ? ruleInfo.getSNIPLevel() : null;
 

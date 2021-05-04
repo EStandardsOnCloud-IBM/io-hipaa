@@ -56,26 +56,26 @@ public class HipaaFunctionalAck extends HipaaAckProcessor {
 		HipaaMessage faForEachGroup = generateAckPerGroup(grpValidationInfo,gsSegment);
 		HipaaMessage envelopeMessage = new HipaaMessage();
 		//Add ISA segment for Ack
-		logger.logDebug(8010,"ISA");
+		logger.logTrace(8010,"ISA");
 		envelopeMessage.append(getISASegmentForAck(isaSegment));
 		//Add GS for Ack
-		logger.logDebug(8010,"GS");
+		logger.logTrace(8010,"GS");
 		envelopeMessage.append(getGS_SegmentForAck(gsSegment));
-		logger.logDebug(8010,"ST");
+		logger.logTrace(8010,"ST");
 		envelopeMessage.append(getStSegmentForAck("997"));
 		//Add the ack segments for each txn
 		
 		envelopeMessage.append(faForEachGroup);
 		//Add GE
-		logger.logDebug(8010,"SE");
+		logger.logTrace(8010,"SE");
 		//No of Ak* segments plus st and se segments)
 		envelopeMessage.append(getSeSegmentForAck(faForEachGroup.getNoOfSegments()+2));
-		logger.logDebug(8010,"GE");
+		logger.logTrace(8010,"GE");
 		envelopeMessage.append(getGeSegmentForAck());
 		IEASegment faIeaSegment = new IEASegment("IEA", delimiters);
 		faIeaSegment.setIEA01("1");
 		faIeaSegment.setIEA02ControlNumber("000000000");
-		logger.logDebug(8010,"IEA");
+		logger.logTrace(8010,"IEA");
 		envelopeMessage.append(faIeaSegment);
 		return envelopeMessage.toString();
 	}
@@ -98,7 +98,7 @@ public class HipaaFunctionalAck extends HipaaAckProcessor {
 		if(position == null) {
 			position = error.getPosition();
 		}
-		logger.logDebug(8015,AK401, position);	
+		logger.logTrace(8015,AK401, position);	
 		ak4Segment.setDataElement(new HipaaDataElement(AK401,position));
 		HIPAAXSDValidationInfo errorInfo = error.getXsdInfo();
 		
@@ -106,10 +106,10 @@ public class HipaaFunctionalAck extends HipaaAckProcessor {
 		{
 			HIPAASTDInfo hipaaSTDInfo = errorInfo.getStdInfo();
 			if(hipaaSTDInfo == null) {
-				logger.logDebug(8016, errorInfo.getElementName() , AK402);
+				logger.logTrace(8016, errorInfo.getElementName() , AK402);
 			}
 			String dataElementRefNumber = hipaaSTDInfo != null ? hipaaSTDInfo.getNumber() : "";
-			logger.logDebug(8015,AK402,dataElementRefNumber);
+			logger.logTrace(8015,AK402,dataElementRefNumber);
 			ak4Segment.setDataElement(new HipaaDataElement(AK402,dataElementRefNumber));
 		}
 		ak4Segment.setDataElement(new HipaaDataElement(AK403,HipaaFunctionalAckErrorCodes.getDataElementErrorCode(error)));
@@ -129,7 +129,7 @@ public class HipaaFunctionalAck extends HipaaAckProcessor {
 		HIPAAXSDValidationInfo errorInfo = error.getXsdInfo();
 		if(errorInfo != null && errorInfo.getStdInfo() != null)
 		{
-			logger.logDebug(8015,AK402,errorInfo.getStdInfo().getNumber());
+			logger.logTrace(8015,AK402,errorInfo.getStdInfo().getNumber());
 			ak4Segment.setDataElement(new HipaaDataElement(AK402,errorInfo.getStdInfo().getNumber()));
 		}
 		
@@ -173,7 +173,7 @@ public class HipaaFunctionalAck extends HipaaAckProcessor {
 					i++;
 					continue;
 				}
-				logger.logDebug(8015,"AK50"+count, errorCode);	
+				logger.logTrace(8015,"AK50"+count, errorCode);	
 				ak5Segment.setDataElement(new HipaaDataElement("AK50"+count, errorCode));
 				i++;
 				count++;

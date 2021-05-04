@@ -122,23 +122,28 @@ public class HIPAATransactionValidator {
 				continue;
 			}
 			String transactionID = transactionWrapper.getST_Segment().getTxnSetIDCode_ST01();
+			logger.logDebug(1000, "Loading TPA for senderID " + senderInternalID + " receiverInternalID " + receiverInternalID +
+								" controlVersion " + controlVersion + " transactionVersion " + transactionVersion + " transactionID " +
+								transactionID);
 			TPATransactionInfo transaction =
 					TPAHandler.getInstance().getTPATransactionInfo(senderInternalID, receiverInternalID, controlVersion,
 							transactionVersion, transactionID+transactionWrapper.getMessageReader().get278ReqRes());
 			transactionValidationInfo.setTpaTransactionInfo(transaction);
 			String schemaPath = transaction.getSchemaPath();
+			logger.logDebug(1000, "Sechema path in loaded tpa " + schemaPath);
 			HashMap<String, HIPAAXSDValidationInfo> xsdInfo = HIPAAXSDCacheManager.getXsdValidationInfoMap().get(schemaPath);
 			if(null == xsdInfo)
 			{
+				logger.logDebug(1000, "Schema not loaded in startup, loading xsd schema now in transaction validator for schemaPath " + schemaPath + " txnSetControlNumber " + txnSetControlNumber);
 				HIPAAXSDCacheManager.loadValidationInfo(schemaPath);
 				xsdInfo = HIPAAXSDCacheManager.getXsdValidationInfoMap().get(schemaPath);
 			}
 			InboundParser parser =
 			        new InboundParser(transactionWrapper.resetAndGetMessageReader(), hipaaNode,
 			                transactionValidationInfo, xsdInfo);
-			logger.logInfo(1000, "Parsing started for txn control " + txnSetControlNumber);
+			logger.logDebug(1000, "Parsing started for txn control " + txnSetControlNumber);
 			IData messageData = parser.deserialize(true); // parser needs to validate.
-			logger.logInfo(1000, "Parsing completed for txn control " + txnSetControlNumber);
+			logger.logDebug(1000, "Parsing completed for txn control " + txnSetControlNumber);
 			// Optimizing the IData creation for validate service
 			transactionWrapper.setTransactionIData(messageData);
 			Map<Integer, Integer> segmentNumberMap = parser.getSegmentNumberMap();
@@ -151,9 +156,9 @@ public class HIPAATransactionValidator {
 			HipaaValidationProcessor proc =
 			        new HipaaValidationProcessor(messageData, schemaPath, transaction, transactionValidationInfo,
 			                hipaaMessageWrapper.getDelimiters());
-			logger.logInfo(1000, "Validation started for txn control " + txnSetControlNumber);
+			logger.logDebug(1000, "Validation started for txn control " + txnSetControlNumber);
 			proc.validate(segmentNumberMap);
-			logger.logInfo(1000, "Validation completed for txn control " + txnSetControlNumber);
+			logger.logDebug(1000, "Validation completed for txn control " + txnSetControlNumber);
 			// Update split processor for splitting
 			splitDataProcessor.updateData(proc, groupIdentifier, transactionWrapper);
 		}
@@ -283,7 +288,7 @@ public class HIPAATransactionValidator {
 			                transactionID+transactionWrapper.getMessageReader().get278ReqRes());
 			documentType = tpaTransactionInfo.getISDocPath();
 		} catch (HipaaException hpe) {
-			LoggerFactory.getGeneralLogger().logError(hpe);
+			LoggerFactory.getGeneralLogger().logTrace(HIPAAUtils.getStackTraceMessage(hpe));
 		}
 		return documentType;
 	}

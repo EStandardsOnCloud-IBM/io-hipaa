@@ -41,7 +41,7 @@ public class OutboundParser {
 	public HipaaMessage parseIData() throws HipaaException
 	{
 		
-		 parsingLogger.logDebug(1000);
+		 parsingLogger.logTrace(1000);
 		 IData[] isaSegments = (IData[]) ValuesEmulator.get(hipaaData, "ISA");
 		 
 		 if(isaSegments != null)
@@ -202,7 +202,7 @@ public class OutboundParser {
 					if(segment != null && !currentElementName.equals(segment.getSegmentName()) && currentElementName.startsWith(segment.getSegmentName()))
 					{
 						//this is a dataelement with components, get all the components of this data element
-						parsingLogger.logDebug(1001,currentElementName);
+						parsingLogger.logTrace(1001,currentElementName);
 						
 						IDataCursor dataElementCursor = ((IData) currentObject).getCursor();
 						LinkedHashMap<String, String> componentList = new LinkedHashMap<String, String>();
@@ -211,7 +211,7 @@ public class OutboundParser {
 							//Eg for Componentname :ns:SVC01_01_ProductOrServiceIDQualifier
 							String componentName = dataElementCursor.getKey();
 							String componentValue = (String)dataElementCursor.getValue();
-							parsingLogger.logDebug(1002,componentValue, currentElementName);
+							parsingLogger.logTrace(1002,componentValue, currentElementName);
 							if(componentValue == null) {
 								continue;
 							}
@@ -242,7 +242,7 @@ public class OutboundParser {
 						HipaaDataElement dataElement = new HipaaDataElement(currentElementName,componentList);
 						//Setting the Data element in the corresponding segment.
 						segment.setDataElement(dataElement);
-						parsingLogger.logDebug(1003,segmentName,currentElementName);
+						parsingLogger.logTrace(1003,segmentName,currentElementName);
 						this.parseIData(dataElementCursor,segment,hipaaMessage);        
 					}
 					else
@@ -250,7 +250,7 @@ public class OutboundParser {
 						//Creating a new segment object and parsing it
 						
 						currentSegment = new HipaaSegment(segmentName,delimiters);
-						parsingLogger.logDebug(1004, segmentName);
+						parsingLogger.logTrace(1004, segmentName);
 						this.parseIData(((IData) currentObject).getCursor(),currentSegment,hipaaMessage);
 						
 					}
@@ -285,7 +285,7 @@ public class OutboundParser {
 				{
 					segment.setDataElement(dataElement);
 				}
-				parsingLogger.logDebug(1003,segmentName,currentElementName);
+				parsingLogger.logTrace(1003,segmentName,currentElementName);
 			}
 			else if(currentObject instanceof String[])
 			{
@@ -295,13 +295,13 @@ public class OutboundParser {
 				{
 					segment.setDataElement(dataElement);
 				}
-				parsingLogger.logDebug(1003,segmentName,currentElementName);
+				parsingLogger.logTrace(1003,segmentName,currentElementName);
 			}
 			if(!currentIData.hasMoreData() && segment != null)
 			{
 				//End of the current idata cursor, construct the segment
 					String constructedSegment = segment.constructSegment();
-					parsingLogger.logDebug(1005, constructedSegment);
+					parsingLogger.logTrace(1005, constructedSegment);
 					hipaaMessage.append(constructedSegment);
 			}
 		}
@@ -316,7 +316,7 @@ public class OutboundParser {
 	 */
 	 public void setDelimiters(HipaaMessageDelimiters delimiters)
 	 {
-		 parsingLogger.logDebug(1006);
+		 parsingLogger.logTrace(1006);
 		 this.delimiters=delimiters;
 	 }
 }

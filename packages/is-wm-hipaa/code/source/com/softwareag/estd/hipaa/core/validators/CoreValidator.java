@@ -5,6 +5,7 @@ import java.util.Arrays;
 import com.softwareag.estd.hipaa.common.HIPAAConstants;
 import com.softwareag.estd.hipaa.common.HipaaService;
 import com.softwareag.estd.hipaa.common.HipaaStringUtils;
+import com.softwareag.estd.hipaa.common.utils.HIPAAUtils;
 import com.softwareag.estd.hipaa.core.CoreConstants;
 import com.softwareag.estd.hipaa.core.CoreTransactionStatus;
 import com.softwareag.estd.hipaa.core.CoreTransportException;
@@ -157,7 +158,7 @@ public abstract class CoreValidator {
 		try {
 			HipaaService.getInstance().validate(payload, null, outputIData);
 		} catch (Exception e) {
-			LOGGER.logError(e.getLocalizedMessage(), e);
+			LOGGER.logError(HIPAAUtils.getStackTraceMessage(e),e);
 			throw new CoreTransportException(CoreLogger.getInstance()
 					.getMessage(CoreLogMessages.SERVICE_EXECUTION_FAILED, "Validate message payload"), e);
 		}

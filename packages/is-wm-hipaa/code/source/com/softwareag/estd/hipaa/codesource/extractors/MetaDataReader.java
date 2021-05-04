@@ -7,6 +7,7 @@ import java.io.InputStream;
 import java.util.Properties;
 
 import com.softwareag.estd.hipaa.common.HipaaStringUtils;
+import com.softwareag.estd.hipaa.common.utils.HIPAAUtils;
 import com.softwareag.estd.hipaa.common.utils.ServerUtils;
 import com.softwareag.estd.hipaa.exception.HipaaException;
 import com.softwareag.estd.hipaa.logging.LoggerFactory;
@@ -205,7 +206,7 @@ public class MetaDataReader {
 			try {
 				retVal = Integer.valueOf(val).intValue();
 			} catch (NumberFormatException nfe) {
-				LoggerFactory.getCodeSourceLogger().logError("Input Value cannot be converted to number",nfe);
+				LoggerFactory.getCodeSourceLogger().logTrace("Input Value cannot be converted to number"+ HIPAAUtils.getStackTraceMessage(nfe));
 				retVal = -1;
 			}
 		}

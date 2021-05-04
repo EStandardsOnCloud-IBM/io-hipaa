@@ -68,7 +68,7 @@ public class HipaaSegment {
 			indexOfPreviousElement = previousDataElement.getDataElementIndex();
 		}	
 		int positionDifference = indexOfCurrentElement - indexOfPreviousElement;
-		parsingLogger.logDebug(1007, Integer.toString(positionDifference-1),Integer.toString(indexOfCurrentElement),Integer.toString(indexOfPreviousElement),segmentName);
+		parsingLogger.logTrace(1007, Integer.toString(positionDifference-1),Integer.toString(indexOfCurrentElement),Integer.toString(indexOfPreviousElement),segmentName);
 		
 		//If there is a difference in the position of the current data element and the previous data element,
 		//create entries for the missing data elements with the name as the two digits of the position and an empty value.
@@ -91,7 +91,7 @@ public class HipaaSegment {
 	 * @return The constructed Segment
 	 */
 	public String constructSegment() {
-		parsingLogger.logDebug(1008, segmentName);
+		parsingLogger.logTrace(1008, segmentName);
 		StringBuilder completeSegment = new StringBuilder();
 		char segmentDelimiterLocal = this.segmentDelimiter;
 		char dataElementDelimiterLocal = this.dataElementDelimiter;
@@ -111,7 +111,7 @@ public class HipaaSegment {
 			
 			HipaaDataElement eachDataElement = (HipaaDataElement)allDataElements[j];
 			
-			parsingLogger.logDebug(1009,Integer.toString(j),segmentName);
+			parsingLogger.logTrace(1009,Integer.toString(j),segmentName);
 			//For the last data element do not append the data element separator
 			if(j==allDataElements.length-1) // This means this is the last data element
 			{
@@ -121,7 +121,7 @@ public class HipaaSegment {
 			//Check if the data element has components (sub-feilds)
 			if(eachDataElement.hasComponents()) 
 			{
-				parsingLogger.logDebug(1001, eachDataElement.getDataElementName());
+				parsingLogger.logTrace(1001, eachDataElement.getDataElementName());
 				Map<String, String> componentList = eachDataElement.getComponentList();
 				Object[] componentValues =  componentList.values().toArray();
 				

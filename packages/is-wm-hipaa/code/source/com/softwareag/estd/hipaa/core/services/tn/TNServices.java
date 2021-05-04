@@ -6,6 +6,7 @@ import java.util.Collection;
 import java.util.List;
 
 import com.softwareag.estd.hipaa.common.HipaaStringUtils;
+import com.softwareag.estd.hipaa.common.utils.HIPAAUtils;
 import com.softwareag.estd.hipaa.core.CoreConstants;
 import com.softwareag.estd.hipaa.core.CoreTransportException;
 import com.softwareag.estd.hipaa.core.TransportUtils;
@@ -52,7 +53,7 @@ public class TNServices {
 			return bizDocEnvelope;
 		} catch (Throwable e) {
 			// e.printStackTrace();
-			LOGGER.logError(CoreLogMessages.TN_SUBMISSION_FAILED, e);
+			LOGGER.logError(CoreLogMessages.TN_SUBMISSION_FAILED, HIPAAUtils.getStackTraceMessage((Exception)e));
 			throw new CoreTransportException(e);
 		}
 	}
@@ -205,7 +206,7 @@ public class TNServices {
 			addProcessingRule("Core Payload Response Rule", docTypeList.toArray(new String[docTypeList.size()]), "async",
 					"pub.estd.hipaa:attachResponsePayload");
 		} catch (Throwable e) {
-			LOGGER.logError(CoreLogMessages.INSTALL_DOCTYPE_FAILED, e);
+			LOGGER.logError(CoreLogMessages.INSTALL_DOCTYPE_FAILED, HIPAAUtils.getStackTraceMessage(e));
 			throw new CoreTransportException(e);
 		}
 
