@@ -70,7 +70,7 @@ public final class HipaaCacheManager {
 			//m_cache.shutdown();
 			m_cache = null;
 			manager = null;
-			LoggerFactory.getGeneralLogger().logInfo(1005);
+			//LoggerFactory.getGeneralLogger().logInfo(1005);
 		}
 	}
 

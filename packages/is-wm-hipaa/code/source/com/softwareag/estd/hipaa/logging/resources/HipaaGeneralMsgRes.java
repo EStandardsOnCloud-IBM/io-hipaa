@@ -37,6 +37,8 @@ public class HipaaGeneralMsgRes extends ListResourceBundle {
 		{"3001", "Searching for CodeSource using the key {0} from ehcache."},
 		{"2001", "Unsupported java charset encoding \"{0}\"."},
 		{"1000", "{0}"},
-		{"2000", "input parameter cannot be null for {0}"}
+		{"2000", "input parameter cannot be null for {0}"},
+		{"2016", "Either default TPA is missing or not in active state.\""},
+		{"2017", "Unable to find active TPA for sender : {0} receiver : {1}. Loading default TPA."}
     };
 }

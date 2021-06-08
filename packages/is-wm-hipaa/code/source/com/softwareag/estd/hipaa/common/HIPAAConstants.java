@@ -261,4 +261,5 @@ public interface HIPAAConstants {
 	public final static String LX_LINE_COUNTER_FORMAT_INCREMENTAL = VALIDATOR_RULE_INCREMENTAL;
 	public final static String LX_LINE_COUNTER_FORMAT_UNIQUE = "Unique";
 	public final static String VALIDATOR_RULE_SERIAL_OCCURENCE = "SerialOccurence";
+	public final static String SNIP_ERR_SEVERITY_IGNORE = "Ignore";
 }

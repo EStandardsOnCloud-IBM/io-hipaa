@@ -77,20 +77,29 @@ public class TPASeverityDefinitionInfo {
 		return ignoredSeverityLevelSNIPList;
 	}
 	
-	public Map<String, List<String>> getIgnoredSeverityLevelSNIPMap() {
-		Map<String, List<String>> ignoredSeverityLevelSNIPMap= new HashMap<String, List<String>>();
+	public Map<String, Map<String, List<String>>> getIgnoredSeverityLevelSNIPMap() {
+		Map<String, Map<String, List<String>>> ignoredSeverityLevelSNIPMap= new HashMap<String, Map<String, List<String>>> ();
 		IData severityConfig = (IData)ValuesEmulator.get(severityDefinition, SEVERITY_CONFIG);
 		if (severityConfig != null) {
 			IData[] snips = (IData[])ValuesEmulator.get(severityConfig, "SNIP");
 			if (snips != null ) {
+				//Map<String, List<String>> errorIDsMap =  new HashMap();
+				//List<String> errorIDList = new ArrayList<String>();
 				for (int i = 0; i < snips.length; i++) {
 					IData snip = snips[i];
 					String severity = (String) ValuesEmulator.get(snip, SEVERITY);
 					String snipLevel = (String)ValuesEmulator.get(snip, VALIDATION_LEVEL);
-					if ("Ignore".equalsIgnoreCase(severity)) {
-						String[] errorIDs = (String[])ValuesEmulator.get(snip, ERROR_IDS);
-						ignoredSeverityLevelSNIPMap.put(snipLevel, (errorIDs != null ? Arrays.asList(errorIDs) : new ArrayList<String>()));
+					String[] errorIDs = (String[])ValuesEmulator.get(snip, ERROR_IDS);
+					Map<String, List<String>> errorIDsMap = ignoredSeverityLevelSNIPMap.containsKey(snipLevel) ?
+							ignoredSeverityLevelSNIPMap.get(snipLevel) : new HashMap();
+					List<String> errorIDList = errorIDsMap.containsKey(severity) ?
+							errorIDsMap.get(severity) : new ArrayList<String>();
+					if (errorIDs != null) {
+						errorIDList.addAll(Arrays.asList(errorIDs));
 					}
+					errorIDsMap.put(severity, errorIDList);
+					ignoredSeverityLevelSNIPMap.put(snipLevel, errorIDsMap);
+					//}
 				}
 			}
 		}		
