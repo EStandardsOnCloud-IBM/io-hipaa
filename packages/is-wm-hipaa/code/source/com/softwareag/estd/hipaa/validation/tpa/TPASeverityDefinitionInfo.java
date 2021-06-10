@@ -6,6 +6,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import com.softwareag.estd.hipaa.common.HIPAAConstants;
 import com.softwareag.estd.hipaa.common.HipaaStringUtils;
 import com.wm.data.IData;
 import com.wm.data.ValuesEmulator;
@@ -45,11 +46,12 @@ public class TPASeverityDefinitionInfo {
 								String severity = (String) ValuesEmulator.get(snip, SEVERITY);
 								String customErrorMessage = (String) ValuesEmulator.get(snip, CUSTOM_ERROR_MESSAGE);
 								customSeverity = new CustomSeverity(severity, customErrorMessage);
+								return customSeverity;
 							}
 						}
-					} 
-					if (customSeverity == null) {
-						String severity = (String) ValuesEmulator.get(snip, SEVERITY);
+					}
+					 String severity = (String) ValuesEmulator.get(snip, SEVERITY);
+					if (customSeverity == null || !HIPAAConstants.SNIP_ERR_SEVERITY_IGNORE.equalsIgnoreCase(severity)) {
 						String customErrorMessage = (String) ValuesEmulator.get(snip, CUSTOM_ERROR_MESSAGE);
 						customSeverity = new CustomSeverity(severity, customErrorMessage);
 					}
