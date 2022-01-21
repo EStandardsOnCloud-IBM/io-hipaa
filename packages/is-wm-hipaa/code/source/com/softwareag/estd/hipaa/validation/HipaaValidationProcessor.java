@@ -68,6 +68,7 @@ public class HipaaValidationProcessor {
 	HipaaMessageDelimiters hipaaMsgDelimiters ;
 	HIPAATransactionValidationInfo validationInfo;
 	Map<Integer, Integer> segmentNumberMap = new LinkedHashMap<Integer, Integer>();
+	private static Object lock = new Object();
 
 	private List<String> nodeNameList;
 
@@ -687,11 +688,19 @@ public class HipaaValidationProcessor {
 				}
 			}
 			if(ruleValidator instanceof FieldValidator) {
+				HipaaError error = null;
 				if (ruleValidator instanceof HIPAAImplFieldFormatValidator) {
-					HIPAAImplFieldFormatValidator implFldFormtValidtor = (HIPAAImplFieldFormatValidator) ruleValidator;
-					implFldFormtValidtor.setSegmentInfo(originalNodeName, validationInfo, segmentNumberMap, this.tpaTransaction, hipaaMsgDelimiters, segmentData, parentSegment);
+					synchronized (lock) {
+						HIPAAImplFieldFormatValidator implFldFormtValidtor = (HIPAAImplFieldFormatValidator) ruleValidator;
+						implFldFormtValidtor.setSegmentInfo(originalNodeName, validationInfo, segmentNumberMap,
+								this.tpaTransaction, hipaaMsgDelimiters, segmentData, parentSegment);
+						error = ((FieldValidator) ruleValidator).validate(data, hipaaValidationInfo);
+						ruleValidator = null;
+					}
+				} else {
+					error = ((FieldValidator) ruleValidator).validate(data, hipaaValidationInfo);
 				}
-				HipaaError error = ((FieldValidator)ruleValidator).validate(data, hipaaValidationInfo);
+				
 				if(error!=null) {
 					HIPAAComponentValidationInfo compInfo = null;			
 					//check weather error occurred for sub fields if subfield then change segment data and node name to parent as current data will have IDATA for subfields
