@@ -83,8 +83,10 @@ public class HipaaImplementationAck extends HipaaAckProcessor {
 		gsSegmentForAck.setFunctionalID_GS01("FA");
 		gsSegmentForAck.setSenderID_GS02(gs_segment.getReceiverID_GS03());
 		gsSegmentForAck.setReceiverID_GS03(gs_segment.getSenderID_GS02());
-		
-		SimpleDateFormat format = new SimpleDateFormat("YYYYMMdd");
+
+		// WMH-579 : Changing date format for year from 'YYYY' is WEEK YEAR instead of year as 'yyyy'
+		// https://docs.oracle.com/javase/7/docs/api/java/text/SimpleDateFormat.html
+		SimpleDateFormat format = new SimpleDateFormat("yyyyMMdd");
 		gsSegmentForAck.setDate_GS04(format.format(new Date()));
 		
 		format = new SimpleDateFormat("HHmm");

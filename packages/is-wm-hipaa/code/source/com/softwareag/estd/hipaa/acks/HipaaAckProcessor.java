@@ -109,8 +109,10 @@ public abstract class HipaaAckProcessor {
 		
 		isaSegmentForAck.setIDQualifierISA07(isaSegment.getIDQualifierISA05());
 		isaSegmentForAck.setReceiverIDISA08(isaSegment.getSenderIDISA06());
-		
-		SimpleDateFormat format = new SimpleDateFormat("YYMMdd");
+
+		// WMH-579 : Changing date format for year from 'YY' is WEEK YEAR instead of year as 'yy'
+		// https://docs.oracle.com/javase/7/docs/api/java/text/SimpleDateFormat.html
+		SimpleDateFormat format = new SimpleDateFormat("yyMMdd");
 		isaSegmentForAck.setDateISA09(format.format(new Date()));
 		
 		format = new SimpleDateFormat("HHmm");
@@ -138,8 +140,10 @@ public abstract class HipaaAckProcessor {
 		gsSegmentForAck.setFunctionalID_GS01("FA");
 		gsSegmentForAck.setSenderID_GS02(gs_segment.getReceiverID_GS03());
 		gsSegmentForAck.setReceiverID_GS03(gs_segment.getSenderID_GS02());
-		
-		SimpleDateFormat format = new SimpleDateFormat("YYMMdd");
+
+		// WMH-579 : Changing date format for year from 'YY' is WEEK YEAR instead of year as 'yy'
+		// https://docs.oracle.com/javase/7/docs/api/java/text/SimpleDateFormat.html
+		SimpleDateFormat format = new SimpleDateFormat("yyMMdd");
 		gsSegmentForAck.setDate_GS04(format.format(new Date()));
 		
 		format = new SimpleDateFormat("HHmm");
