@@ -81,7 +81,7 @@ public interface HIPAAConstants {
 	public static final String FTIN_REGEX = "^\\\\d{3}-\\\\d{2}-\\\\d{4}$|^\\\\d{2}-\\\\d{7}$|^\\\\d{9}$";
 	public static final String GT1_REGEX = "^[2-9][0-9]*$";
 	public static final String VALUE_EMAIL_ADDRESS = "EMAILADDRESS";
-	public static final String EMAIL_REGEX = "^([a-zA-Z0-9_\\-\\.]+)@([a-zA-Z0-9_\\-\\.]+)\\.([a-zA-Z]{2,5})$";
+	public static final String EMAIL_REGEX = "^([a-zA-Z0-9_\\-\\.]+)@([a-zA-Z0-9_\\-\\.]+)\\.([a-zA-Z]+)$";
 	public static final String ZIPCODE_REGEX = "^(\\d{5}(?:\\d{4})?$)";
 	public static final String USZIPPLUS4 = "USZIPPLUS4";
 	public static final String USZIPPLUS4_REGEX = EIN_REGEX_837;
