@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.Set;
 
 import pub.estd.hipaaImpl;
-import sun.misc.IOUtils;
+//import sun.misc.IOUtils;
 
 import com.softwareag.estd.hipaa.HIPAABaseTest;
 import com.softwareag.estd.hipaa.common.HipaaService;
@@ -246,7 +246,7 @@ public class TestHipaaITrac_51To189 extends HIPAABaseTest {
 		while (iterator.hasNext()) {
 			HipaaError error = iterator.next();
 			if (error.getErrorCode().equals(HIPAAErrorCodes.ERROR_HIPAA_INVALID_HL_SEGMENT)) {
-				assertEquals("\nHL*1**22*1", error.getHipaaData());
+				assertEquals("\r\nHL*1**22*1", error.getHipaaData());
 				assertEquals("22", error.getErrorFieldData());
 				assertEquals("1", error.getSnipLevel());
 			} else if (error.getErrorCode().equals(HIPAAErrorCodes.ERROR_HIPAA_UNIDENTIFIEDDATA)) {
@@ -272,7 +272,7 @@ public class TestHipaaITrac_51To189 extends HIPAABaseTest {
 		while (iterator.hasNext()) {
 			HipaaError error = iterator.next();
 			if (error.getErrorCode().equals(HIPAAErrorCodes.ERROR_HIPAA_INVALID_HL_SEGMENT)) {
-				assertEquals("\nHL*1***1", error.getHipaaData());
+				assertEquals("\r\nHL*1***1", error.getHipaaData());
 				assertEquals("1", error.getSnipLevel());
 			} else if (error.getErrorCode().equals(HIPAAErrorCodes.ERROR_HIPAA_UNIDENTIFIEDDATA)) {
 				assertEquals("1", error.getSnipLevel());
@@ -395,7 +395,8 @@ public class TestHipaaITrac_51To189 extends HIPAABaseTest {
 	public  void testWMH59() throws Exception {
 		IData pipeline = IDataFactory.create();
 		InputStream stream = HIPAAXMLUtils.readFileDataAsStream(itracWMH56);
-		byte[] bytes = IOUtils.readFully(stream, -1, false);
+		//byte[] bytes = IOUtils.readFully(stream, -1, false);
+		byte[] bytes = convertInputStreamToByteArray(stream);
 		BizDocContentPart ediContentPart = new BizDocContentPart("EDIData",null,bytes,0,949,null,null);
 		ValuesEmulator.put(pipeline, "ediDataContentPart", ediContentPart);
 		hipaaImpl.validate(pipeline);
@@ -417,7 +418,8 @@ public class TestHipaaITrac_51To189 extends HIPAABaseTest {
 	public  void testWMH105() throws Exception {
 		IData pipeline = IDataFactory.create();
 		InputStream stream = HIPAAXMLUtils.readFileDataAsStream(itracWMH105);
-		byte[] bytes = IOUtils.readFully(stream, -1, false);
+		//byte[] bytes = IOUtils.readFully(stream, -1, false);
+		byte[] bytes = convertInputStreamToByteArray(stream);
 		BizDocContentPart ediContentPart = new BizDocContentPart("EDIData",null,bytes,0,949,null,null);
 		ValuesEmulator.put(pipeline, "ediDataContentPart", ediContentPart);
 		hipaaImpl.validate(pipeline);
@@ -439,7 +441,8 @@ public class TestHipaaITrac_51To189 extends HIPAABaseTest {
 	public  void testWMH112() throws Exception {
 		IData pipeline = IDataFactory.create();
 		InputStream stream = HIPAAXMLUtils.readFileDataAsStream(itracWMH112);
-		byte[] bytes = IOUtils.readFully(stream, -1, false);
+		//byte[] bytes = IOUtils.readFully(stream, -1, false);
+		byte[] bytes = convertInputStreamToByteArray(stream);
 		BizDocContentPart ediContentPart = new BizDocContentPart("EDIData",null,bytes,0,949,null,null);
 		ValuesEmulator.put(pipeline, "ediDataContentPart", ediContentPart);
 		hipaaImpl.validate(pipeline);
@@ -460,7 +463,8 @@ public class TestHipaaITrac_51To189 extends HIPAABaseTest {
 	public  void testWMH111() throws Exception {
 		IData pipeline = IDataFactory.create();
 		InputStream stream = HIPAAXMLUtils.readFileDataAsStream(itracWMH111);
-		byte[] bytes = IOUtils.readFully(stream, -1, false);
+		//byte[] bytes = IOUtils.readFully(stream, -1, false);
+		byte[] bytes = convertInputStreamToByteArray(stream);
 		BizDocContentPart ediContentPart = new BizDocContentPart("EDIData",null,bytes,0,949,null,null);
 		ValuesEmulator.put(pipeline, "ediDataContentPart", ediContentPart);
 		hipaaImpl.validate(pipeline);
@@ -639,7 +643,7 @@ public class TestHipaaITrac_51To189 extends HIPAABaseTest {
 		assertEquals(HIPAAErrorCodes.ERROR_X12_ENUM, error1.getErrorCode());
 		assertEquals("HC1", error1.getErrorFieldData());
 		assertEquals("2", error1.getSnipLevel());
-		assertEquals("\nSVC*HC1:99204*800*****12", error1.getHipaaData());
+		assertEquals("\r\nSVC*HC1:99204*800*****12", error1.getHipaaData());
 		segmentValidationInfo = transSegmentIterator.next();
 		dataElementValidationInfo = segmentValidationInfo.getDataElementInfoList().iterator().next();
 		errors = dataElementValidationInfo.getComponentInfoList().iterator().next().getErrors();
@@ -739,7 +743,8 @@ public class TestHipaaITrac_51To189 extends HIPAABaseTest {
 	public void testWMH167() throws Exception {
 		IData pipeline = IDataFactory.create();
 		InputStream stream = HIPAAXMLUtils.readFileDataAsStream(itracWMH167);
-		byte[] bytes = IOUtils.readFully(stream, -1, false);
+		//byte[] bytes = IOUtils.readFully(stream, -1, false);
+		byte[] bytes = convertInputStreamToByteArray(stream);
 		BizDocContentPart ediContentPart = new BizDocContentPart("EDIData", null, bytes, 0, 949, null, null);
 		ValuesEmulator.put(pipeline, "ediDataContentPart", ediContentPart);
 		hipaaImpl.validate(pipeline);

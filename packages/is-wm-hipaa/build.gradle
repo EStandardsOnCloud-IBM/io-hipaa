@@ -29,9 +29,11 @@ pkg {
 dependencies {
 
 	providedCompile files('../../build/depend_9_8/wm-scg-core.jar')
-	providedCompile files('../../build/depend_9_8/wm-isclient.jar')
-	providedCompile files('../../build/depend_9_8/wm-isserver.jar')
+	providedCompile(group: 'com.softwareag.mom.is', name: 'is-client', version: "${dependentsVersion}", transitive: false)
+	providedCompile(group: 'com.softwareag.mom.is', name: 'is-server', version: "${dependentsVersion}")
 	providedCompile files('../../build/depend_9_8/slf4j-api.jar')
+	providedCompile(group: 'org.glassfish.javax.xml.bind', name: 'jaxb-api', version: '2.3.1')
+	providedCompile(group: 'javax.activation', name: 'activation', version: 'latest.release')
 	providedCompile(group: 'com.softwareag.b2b.tn', name: 'tn-core', version: "${dependentsVersion}", transitive: false)
 	providedCompile(group: 'com.softwareag.g11n', name: 'g11n-utils', version: "$is.version", transitive: false)
 	providedCompile(group: 'javax.mail', name: 'mail', version: 'latest.release', transitive: false)

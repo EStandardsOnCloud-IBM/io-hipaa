@@ -516,11 +516,11 @@ public class TestHipaaITrac_351To450 extends HIPAABaseTest {
 		Set<HipaaError> errors  = dataElementValidationInfo.getErrors();	
 		HipaaError error = errors.iterator().next();
 		assertEquals(HIPAAErrorCodes.ERROR_HIPAA_DATATYPE_ALPHANUMERIC, error.getErrorCode());
-		assertEquals("The data [PLEASE SEE PDF FOR TRIP DETAILS\n] is not in AN format", error.getErrorMsg());
+		assertEquals("The data [PLEASE SEE PDF FOR TRIP DETAILS\r\n] is not in AN format", error.getErrorMsg());
 		assertEquals("1", error.getSnipLevel());
 		assertEquals("NTE_LineNote_2400%%NTE02__LineNoteText", error.getSegmentName());	
-		assertEquals("PLEASE SEE PDF FOR TRIP DETAILS\n", error.getErrorFieldData());	
-		assertEquals("NTE*ADD*PLEASE SEE PDF FOR TRIP DETAILS\n" + 
+		assertEquals("PLEASE SEE PDF FOR TRIP DETAILS\r\n", error.getErrorFieldData());	
+		assertEquals("NTE*ADD*PLEASE SEE PDF FOR TRIP DETAILS\r\n" + 
 				"~", error.getHipaaData());	
 		assertEquals("02", error.getPosition());
 		
@@ -529,12 +529,12 @@ public class TestHipaaITrac_351To450 extends HIPAABaseTest {
 		errors  = dataElementValidationInfo.getErrors();	
 		error = errors.iterator().next();
 		assertEquals(HIPAAErrorCodes.ERROR_HIPAA_DATATYPE_ALPHANUMERIC, error.getErrorCode());
-		assertEquals("The data [PLEASE SEE PDF FOR TRIP DETAILS\n" + 
+		assertEquals("The data [PLEASE SEE PDF FOR TRIP DETAILS\r\n" + 
 				"] is not in AN format", error.getErrorMsg());
 		assertEquals("1", error.getSnipLevel());
 		assertEquals("NTE_LineNote_2400%%NTE02__LineNoteText", error.getSegmentName());	
-		assertEquals("PLEASE SEE PDF FOR TRIP DETAILS\n", error.getErrorFieldData());	
-		assertEquals("NTE*ADD*PLEASE SEE PDF FOR TRIP DETAILS\n" + 
+		assertEquals("PLEASE SEE PDF FOR TRIP DETAILS\r\n", error.getErrorFieldData());	
+		assertEquals("NTE*ADD*PLEASE SEE PDF FOR TRIP DETAILS\r\n" + 
 				"~", error.getHipaaData());	
 		assertEquals("02", error.getPosition());
 		
@@ -543,12 +543,12 @@ public class TestHipaaITrac_351To450 extends HIPAABaseTest {
 		errors  = dataElementValidationInfo.getErrors();	
 		error = errors.iterator().next();
 		assertEquals(HIPAAErrorCodes.ERROR_HIPAA_DATATYPE_ALPHANUMERIC, error.getErrorCode());
-		assertEquals("The data [PLEASE SEE PDF FOR TRIP DETAILS\n" + 
+		assertEquals("The data [PLEASE SEE PDF FOR TRIP DETAILS\r\n" + 
 				"] is not in AN format", error.getErrorMsg());
 		assertEquals("1", error.getSnipLevel());
 		assertEquals("NTE_LineNote_2400%%NTE02__LineNoteText", error.getSegmentName());	
-		assertEquals("PLEASE SEE PDF FOR TRIP DETAILS\n", error.getErrorFieldData());	
-		assertEquals("NTE*ADD*PLEASE SEE PDF FOR TRIP DETAILS\n" + 
+		assertEquals("PLEASE SEE PDF FOR TRIP DETAILS\r\n", error.getErrorFieldData());	
+		assertEquals("NTE*ADD*PLEASE SEE PDF FOR TRIP DETAILS\r\n" + 
 				"~", error.getHipaaData());	
 		assertEquals("02", error.getPosition());
 		
@@ -557,12 +557,12 @@ public class TestHipaaITrac_351To450 extends HIPAABaseTest {
 		errors  = dataElementValidationInfo.getErrors();	
 		error = errors.iterator().next();
 		assertEquals(HIPAAErrorCodes.ERROR_HIPAA_DATATYPE_ALPHANUMERIC, error.getErrorCode());
-		assertEquals("The data [PLEASE SEE PDF FOR TRIP DETAILS\n" + 
+		assertEquals("The data [PLEASE SEE PDF FOR TRIP DETAILS\r\n" + 
 				"] is not in AN format", error.getErrorMsg());
 		assertEquals("1", error.getSnipLevel());
 		assertEquals("NTE_LineNote_2400%%NTE02__LineNoteText", error.getSegmentName());	
-		assertEquals("PLEASE SEE PDF FOR TRIP DETAILS\n", error.getErrorFieldData());	
-		assertEquals("NTE*ADD*PLEASE SEE PDF FOR TRIP DETAILS\n" + 
+		assertEquals("PLEASE SEE PDF FOR TRIP DETAILS\r\n", error.getErrorFieldData());	
+		assertEquals("NTE*ADD*PLEASE SEE PDF FOR TRIP DETAILS\r\n" + 
 				"~", error.getHipaaData());	
 		assertEquals("02", error.getPosition());
 
@@ -705,7 +705,7 @@ public class TestHipaaITrac_351To450 extends HIPAABaseTest {
 					assertEquals("1", error.getSnipLevel());
 					assertEquals("N3_SubscriberAddress_2010BA", error.getSegmentName());	
 					assertEquals("ATTN", error.getErrorFieldData());	
-					assertEquals("\nN3*ATTN: 225 Main Street", error.getHipaaData());	
+					assertEquals("\r\nN3*ATTN: 225 Main Street", error.getHipaaData());	
 					assertEquals("01", error.getPosition());
 
 					
@@ -717,7 +717,7 @@ public class TestHipaaITrac_351To450 extends HIPAABaseTest {
 					assertEquals("1", error.getSnipLevel());
 					assertEquals("N3_SubscriberAddress_2010BA", error.getSegmentName());	
 					assertEquals(" 225 Main Street", error.getErrorFieldData());	
-					assertEquals("\nN3*ATTN: 225 Main Street", error.getHipaaData());	
+					assertEquals("\r\nN3*ATTN: 225 Main Street", error.getHipaaData());	
 					assertEquals("01", error.getPosition());
 				}
 			} else if ("125955".equals(transactionValidationInfo.getIdentifier())) {
@@ -733,7 +733,7 @@ public class TestHipaaITrac_351To450 extends HIPAABaseTest {
 					assertEquals("1", error.getSnipLevel());
 					assertEquals("N3_SubscriberAddress_2010BA", error.getSegmentName());	
 					assertEquals("PENNINGTON", error.getErrorFieldData());	
-					assertEquals("\nN3*225 Main Street*Barkley Building*PENNINGTON", error.getHipaaData());	
+					assertEquals("\r\nN3*225 Main Street*Barkley Building*PENNINGTON", error.getHipaaData());	
 					assertEquals("3", error.getPosition());
 				}
 			}
@@ -780,7 +780,7 @@ public class TestHipaaITrac_351To450 extends HIPAABaseTest {
 				assertEquals("1", error.getSnipLevel());
 				assertEquals("REF_BillingProviderTaxIdentification_2010AA", error.getSegmentName());	
 				assertEquals("EXTRA ELEMENT REF05", error.getErrorFieldData());	
-				assertEquals("\nREF*EI*460323281***EXTRA ELEMENT REF05", error.getHipaaData());	
+				assertEquals("\r\nREF*EI*460323281***EXTRA ELEMENT REF05", error.getHipaaData());	
 				assertEquals("5", error.getPosition());
 				
 				segmentValidationInfo = segmentValidationInfoItr.next();
@@ -793,7 +793,7 @@ public class TestHipaaITrac_351To450 extends HIPAABaseTest {
 				assertEquals("1", error.getSnipLevel());
 				assertEquals("CLM05_HealthCareServiceLocationInformation_2300", error.getSegmentName());	
 				assertEquals("EXTRA SUBELEMENT CLM05-4", error.getErrorFieldData());	
-				assertEquals("\nCLM*A37YH556*70.79***11:B:1:EXTRA SUBELEMENT CLM05-4*Y*A*Y*Y*P", error.getHipaaData());	
+				assertEquals("\r\nCLM*A37YH556*70.79***11:B:1:EXTRA SUBELEMENT CLM05-4*Y*A*Y*Y*P", error.getHipaaData());	
 				assertEquals("4", error.getPosition());
 				
 				segmentValidationInfo = segmentValidationInfoItr.next();
@@ -806,7 +806,7 @@ public class TestHipaaITrac_351To450 extends HIPAABaseTest {
 				assertEquals("1", error.getSnipLevel());
 				assertEquals("NM1_ServiceFacilityLocationName_2310C", error.getSegmentName());	
 				assertEquals("XX", error.getErrorFieldData());	
-				assertEquals("\nNM1*77*2*ADDICTION RECOVEY CENTERS OF BH*****XX:EXTRA SUBELEMENT NM108-2*1666666668", error.getHipaaData());	
+				assertEquals("\r\nNM1*77*2*ADDICTION RECOVEY CENTERS OF BH*****XX:EXTRA SUBELEMENT NM108-2*1666666668", error.getHipaaData());	
 				assertEquals("08", error.getPosition());
 				
 				dataElementValidationInfo = dataElementValidationInfoItr.next();
@@ -817,7 +817,7 @@ public class TestHipaaITrac_351To450 extends HIPAABaseTest {
 				assertEquals("1", error.getSnipLevel());
 				assertEquals("NM1_ServiceFacilityLocationName_2310C", error.getSegmentName());	
 				assertEquals("EXTRA SUBELEMENT NM108-2", error.getErrorFieldData());	
-				assertEquals("\nNM1*77*2*ADDICTION RECOVEY CENTERS OF BH*****XX:EXTRA SUBELEMENT NM108-2*1666666668", error.getHipaaData());	
+				assertEquals("\r\nNM1*77*2*ADDICTION RECOVEY CENTERS OF BH*****XX:EXTRA SUBELEMENT NM108-2*1666666668", error.getHipaaData());	
 				assertEquals("08", error.getPosition());
 				//}
 			}

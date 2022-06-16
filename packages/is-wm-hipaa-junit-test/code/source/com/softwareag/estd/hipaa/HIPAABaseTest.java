@@ -1,6 +1,9 @@
 package com.softwareag.estd.hipaa;
 
+import java.io.ByteArrayOutputStream;
 import java.io.File;
+import java.io.IOException;
+import java.io.InputStream;
 import java.lang.reflect.Field;
 import java.util.LinkedHashMap;
 import java.util.Properties;
@@ -176,6 +179,19 @@ public class HIPAABaseTest extends TestCase {
 		CodeSetManager.getInstance().importCodeSources(codeSourceList, false, hipaaData);
 
 	}
+	
+	public static byte[] convertInputStreamToByteArray(InputStream streamData) throws IOException {
+		ByteArrayOutputStream buffer = new ByteArrayOutputStream();
+		int nRead;
+		byte[] data = new byte[512];
+		
+		while ((nRead = streamData.read(data, 0, data.length)) != -1) {
+			buffer.write(data, 0, nRead);
+		}
+		buffer.flush();
+		
+		return buffer.toByteArray();
+	}
 
 	protected void mockEhCache()
 	{
@@ -296,7 +312,7 @@ public class HIPAABaseTest extends TestCase {
 					String codeSetFilePath = (String) props.get(MetaDataReader.METADATA_CODESET_FILE);
 					codeSetFilePath = codeSetFilePath.replaceAll("\\\\", "/");
 					String homeDirLocation = System.getProperty(HIPAA_JUNIT_IS_HOME_DIR);
-					// System.out.println("HomeDir:-" + homeDirLocation);
+					//System.out.println("HomeDir:-" + homeDirLocation);
 					if(StringUtils.isNotBlank(homeDirLocation) && codeSetFilePath.contains("/packages"))
 					{
 						String fullPath =

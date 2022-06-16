@@ -5,6 +5,7 @@ import org.junit.runner.RunWith;
 import org.junit.runners.Suite;
 import org.junit.runners.Suite.SuiteClasses;
 
+import com.softwareag.estd.hipaa.TestHIPAAMessageWrapper;
 import com.softwareag.estd.hipaa.acks.TestHipaa277A;
 import com.softwareag.estd.hipaa.acks.TestHipaaFunctionalAck;
 import com.softwareag.estd.hipaa.acks.TestHipaaImplementationAck;

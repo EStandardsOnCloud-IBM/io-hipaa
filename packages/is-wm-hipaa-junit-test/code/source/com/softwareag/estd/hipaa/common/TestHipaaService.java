@@ -1,7 +1,5 @@
 package com.softwareag.estd.hipaa.common;
 
-import java.io.File;
-import java.io.FileInputStream;
 import java.io.IOException;
 
 import org.junit.Test;
@@ -145,11 +143,13 @@ public class TestHipaaService extends HIPAABaseTest{
 		IData pipeline = IDataFactory.create();
 		ValuesEmulator.put(pipeline, "hipaaMessage", message);
 		ValuesEmulator.put(pipeline, "documentType", rootNode276);
-
+		String idataString = "[Lcom.wm.data.IData;";
 		try {
 			hipaaImpl.convertHipaaToIData(pipeline);
 			IData hipaaIData = (IData)ValuesEmulator.get(pipeline,"hipaaIData");
-			assertEquals(">>>BasicData:ISA=<<<",hipaaIData.toString());
+			String actual = hipaaIData.toString();
+			actual = actual.contains(idataString) ? actual.replace(actual.substring(actual.indexOf(idataString),actual.indexOf("<<<")),""): actual;
+			assertEquals(">>>BasicData:ISA=<<<",actual);
 		} catch (ServiceException se){
 			assertEquals("com.softwareag.estd.hipaa.exception.HipaaException: Not a valid X12 message", se.getMessage());
 		}

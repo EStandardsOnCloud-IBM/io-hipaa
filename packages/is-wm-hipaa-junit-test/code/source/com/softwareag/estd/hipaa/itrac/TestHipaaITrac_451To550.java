@@ -510,7 +510,8 @@ public class TestHipaaITrac_451To550 extends HIPAABaseTest {
 		assertEquals("Loop_2010AA", error.getSegmentName());
 		assertEquals("2", error.getSnipLevel());
 		assertEquals("9", error.getPosition());
-		assertEquals("\nHL*2*1*22*0", error.getErrorFieldData());
+		assertEquals("\r\n"
+				+ "HL*2*1*22*0", error.getErrorFieldData());
 	}
 	
 	// Missing mandatory Loop_2010AA in one transaction set in multiple transaction set message.
@@ -530,7 +531,7 @@ public class TestHipaaITrac_451To550 extends HIPAABaseTest {
 		assertEquals("Loop_2010AA", error.getSegmentName());
 		assertEquals("2", error.getSnipLevel());
 		assertEquals("9", error.getPosition());
-		assertEquals("\nHL*2*1*22*0", error.getErrorFieldData());
+		assertEquals("\r\nHL*2*1*22*0", error.getErrorFieldData());
 	}
 	
 	// Missing mandatory Loop_2010AA in all transaction set in multiple transaction set message.
@@ -551,7 +552,7 @@ public class TestHipaaITrac_451To550 extends HIPAABaseTest {
 		assertEquals("Loop_2010AA", error.getSegmentName());
 		assertEquals("2", error.getSnipLevel());
 		assertEquals("9", error.getPosition());
-		assertEquals("\nHL*2*1*22*0", error.getErrorFieldData());
+		assertEquals("\r\nHL*2*1*22*0", error.getErrorFieldData());
 		
 		transactionValidationInfo = txnValInfoItr.next();
 		segmentValidationInfo = transactionValidationInfo.getSegmentInfoList().iterator().next();
@@ -563,7 +564,7 @@ public class TestHipaaITrac_451To550 extends HIPAABaseTest {
 		assertEquals("Loop_2010AA", error.getSegmentName());
 		assertEquals("2", error.getSnipLevel());
 		assertEquals("9", error.getPosition());
-		assertEquals("\nHL*2*1*22*0", error.getErrorFieldData());
+		assertEquals("\r\nHL*2*1*22*0", error.getErrorFieldData());
 	}
 	
 	// Repeating Loop_2310A and unordered loops.
@@ -591,7 +592,7 @@ public class TestHipaaITrac_451To550 extends HIPAABaseTest {
 		assertEquals("NM1_ReceiverName_1000B", error.getSegmentName());
 		assertEquals("2", error.getSnipLevel());
 		assertEquals("4", error.getPosition());
-		assertEquals("\nHL*1**20*1", error.getErrorFieldData());
+		assertEquals("\r\nHL*1**20*1", error.getErrorFieldData());
 	}
 	
 	// Repeating Loop_2310A and unordered loops, with interchanged mandatory loop at hierarchy level, expecting no error.
@@ -622,7 +623,7 @@ public class TestHipaaITrac_451To550 extends HIPAABaseTest {
 		assertEquals("2", error.getSnipLevel());
 		assertEquals("01", error.getPosition());
 		assertEquals("AB", error.getErrorFieldData());	
-		assertEquals("\nNM1*AB*2*GATEWAY EDI*****46*111111205", error.getHipaaData());	
+		assertEquals("\r\nNM1*AB*2*GATEWAY EDI*****46*111111205", error.getHipaaData());	
 	
 		segmentValidationInfo = itr.next();
 		errors = segmentValidationInfo.getErrors();
@@ -633,7 +634,7 @@ public class TestHipaaITrac_451To550 extends HIPAABaseTest {
 		assertEquals("NM1_SubmitterName_1000A", error.getSegmentName());
 		assertEquals("2", error.getSnipLevel());
 		assertEquals("2", error.getPosition());
-		assertEquals("\nPER*IC*Jane Doe*TE*9005555555", error.getErrorFieldData());	
+		assertEquals("\r\nPER*IC*Jane Doe*TE*9005555555", error.getErrorFieldData());	
 	}
 	
 	// message with unordered loops of same position not at hierarchical structural level
@@ -655,7 +656,7 @@ public class TestHipaaITrac_451To550 extends HIPAABaseTest {
 		assertEquals("Loop_1000B", error.getSegmentName());
 		assertEquals("2", error.getSnipLevel());
 		assertEquals("4", error.getPosition());
-		assertEquals("\nINS*Y*18*021*20*A***FT", error.getErrorFieldData());	
+		assertEquals("\r\nINS*Y*18*021*20*A***FT", error.getErrorFieldData());	
 	}
 	
 	// message with unordered loops of same position not at hierarchical structural level
@@ -679,7 +680,7 @@ public class TestHipaaITrac_451To550 extends HIPAABaseTest {
 		assertEquals("2", error.getSnipLevel());
 		assertEquals("01", error.getPosition());
 		assertEquals("", error.getErrorFieldData());	
-		assertEquals("\nNM1**2*GATEWAY EDI*****46*111111205", error.getHipaaData());	
+		assertEquals("\r\nNM1**2*GATEWAY EDI*****46*111111205", error.getHipaaData());	
 		
 		segmentValidationInfo = itr.next();
 		errors = segmentValidationInfo.getErrors();
@@ -690,7 +691,7 @@ public class TestHipaaITrac_451To550 extends HIPAABaseTest {
 		assertEquals("NM1_SubmitterName_1000A", error.getSegmentName());
 		assertEquals("2", error.getSnipLevel());
 		assertEquals("2", error.getPosition());
-		assertEquals("\nPER*IC*Jane Doe*TE*9005555555", error.getErrorFieldData());	
+		assertEquals("\r\nPER*IC*Jane Doe*TE*9005555555", error.getErrorFieldData());	
 	}
 	
 	public void testWMH454() throws Exception {

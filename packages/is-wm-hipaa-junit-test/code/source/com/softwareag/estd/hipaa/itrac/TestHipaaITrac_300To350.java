@@ -493,9 +493,9 @@ public class TestHipaaITrac_300To350 extends HIPAABaseTest {
 				"");
 		htmlReportGenerated = htmlReportGenerated.replace(
 				htmlReportGenerated.substring(htmlReportGenerated.indexOf(reportString),
-						htmlReportGenerated.indexOf(reportString) + reportString.length() + timestampString.length()),
+						htmlReportGenerated.indexOf(reportString) + reportString.length() + timestampString.length()+16+System.lineSeparator().length()*2),
 				"");
-		assertEquals(htmlreportWithErrors, htmlReportGenerated);
+		assertEquals(htmlreportWithErrors.trim(), htmlReportGenerated.trim());
 
 		HipaaConfigMock.setValue("wm.hipaa.htmlreport.show.warning", "no");
 		validateOutput = IDataFactory.create();
@@ -512,9 +512,9 @@ public class TestHipaaITrac_300To350 extends HIPAABaseTest {
 				"");
 		htmlReportGenerated = htmlReportGenerated.replace(
 				htmlReportGenerated.substring(htmlReportGenerated.indexOf(reportString),
-						htmlReportGenerated.indexOf(reportString) + reportString.length() + timestampString.length()),
+						htmlReportGenerated.indexOf(reportString) + reportString.length() + timestampString.length()+16+System.lineSeparator().length()*2),
 				"");
-		assertEquals(htmlreportWithoutErrors, htmlReportGenerated);
+		assertEquals(htmlreportWithoutErrors.trim(), htmlReportGenerated.trim());
 	}
 
 	public void testitracWMH305() throws Exception {

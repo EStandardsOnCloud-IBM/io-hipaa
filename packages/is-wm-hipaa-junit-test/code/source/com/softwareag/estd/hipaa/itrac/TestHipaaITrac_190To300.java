@@ -208,7 +208,7 @@ public class TestHipaaITrac_190To300 extends HIPAABaseTest {
 		assertEquals("2", error.getSnipLevel());
 		assertEquals("ERROR_X12_ENUM", error.getErrorCode());
 		assertEquals("ns:ENT02__EntityIdentifierCode", error.getSegmentName());
-		assertEquals("\nENT*1**24*123456789", error.getHipaaData());
+		assertEquals("\r\nENT*1**24*123456789", error.getHipaaData());
 		errors = (Set<HipaaError>) segmentInfoList.get(1).getErrors();
 		assertEquals(1, errors.size());
 		error = errors.iterator().next();
