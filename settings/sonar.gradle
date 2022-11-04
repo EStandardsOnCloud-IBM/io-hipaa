@@ -1,0 +1,12 @@
+/*
+ * Common Sonar configurations
+ */
+apply plugin: 'bas-sonar'
+
+sonarCoverage {
+	publishReports=false
+}
+
+(project(':packages').subprojects + project(':packages')).findAll { Project p ->
+    p.sonarRunner.skipProject = true
+}

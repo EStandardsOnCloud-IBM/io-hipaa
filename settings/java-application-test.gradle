@@ -1,0 +1,12 @@
+/*
+ * Common configuration for Java application test projects
+ */
+apply plugin: 'bas-java'
+apply plugin: 'bas-java-application-test'
+apply from: "$project.rootDir/settings/java-base.gradle"
+
+// Generating Eclipse workspace files for JDT projects
+apply from: "$project.rootDir/settings/ide-eclipse.gradle"
+
+// Generating IDEA workspace files
+apply from: "$project.rootDir/settings/ide-idea.gradle"

@@ -1,5 +1,5 @@
 apply from: "$project.rootDir/settings/java.gradle"
-apply plugin: 'jacoco'
+//apply plugin: 'jacoco'
 apply plugin: 'java'
 label = "$project.rootProject.name $project.name IS package"
 description = project.label
@@ -11,21 +11,23 @@ ext {
 
 def dependentsVersion = project.getProperty("dependents.version")
 
-sourceSets {
-	test {
-	compileClasspath += sourceSets.static.output
-		java {
-            srcDirs = ['code/source']	
-			outputDir = file('bin')
-        }
-		resources {
-            srcDirs = ['code/source']
-			exclude '**/.java'
-			output.resourcesDir = "$buildDir/classes/java/test"
-			output.resourcesDir  = file('bin')
-        }
-	}
-}
+//sourceSets {
+//	test {
+//	compileClasspath += sourceSets.static.output
+//		java {
+//            srcDirs = ['code/source']	
+//			outputDir = file('bin')
+//        }
+//		resources {
+//            srcDirs = ['code/source']
+//			exclude '**/.java'
+//
+//			output.resourcesDir = "$buildDir/classes/java/test"
+//			output.resourcesDir  = file('bin')
+//        }
+//	}
+//}
+
 
 pkg {
 	baseName = "WmHIPAAJUnitTest"
@@ -76,28 +78,28 @@ dependencies {
 	providedCompile(group: 'org.junit', name: 'junit', version: '4.10.0')
 }
 
-jacoco {
-    //toolVersion = "0.8.6"
-    reportsDir = file("$buildDir/reports/jacoco/reports")
-}
-
-test {
-	 jacoco {
-		enabled = true
-        destinationFile = file("$buildDir/reports/jacoco/jacoco.exec")
-        classDumpDir = file("$buildDir/reports/jacoco/classpathdumps")
-		dumpOnExit = true
-    }
-	systemProperty "hipaa.junit.ISHomeDir", sourceSets.test.java.outputDir.path
-	include '**/HIPAATestSuite.class', 'com.softwareag.estd.hipaa.itrac.TestHipaaITrac_551To650.class'
-	finalizedBy jacocoTestReport
-}
-
-jacocoTestReport {
-    dependsOn test
-	reports {
-        xml.enabled false
-        csv.enabled false
-        html.destination file("${buildDir}/reports/jacoco/jacocoHtml")
-    }
-}
+//jacoco {
+//    //toolVersion = "0.8.6"
+//    reportsDir = file("$buildDir/reports/jacoco/reports")
+//}
+//
+//test {
+//	 jacoco {
+//		enabled = true
+//        destinationFile = file("$buildDir/reports/jacoco/jacoco.exec")
+//        classDumpDir = file("$buildDir/reports/jacoco/classpathdumps")
+//		dumpOnExit = true
+//    }
+//	systemProperty "hipaa.junit.ISHomeDir", sourceSets.test.java.outputDir.path
+//	include '**/HIPAATestSuite.class', 'com.softwareag.estd.hipaa.itrac.TestHipaaITrac_551To650.class'
+//	finalizedBy jacocoTestReport
+//}
+//
+//jacocoTestReport {
+//    dependsOn test
+//	reports {
+//        xml.enabled false
+//        csv.enabled false
+//        html.destination file("${buildDir}/reports/jacoco/jacocoHtml")
+//    }
+//}

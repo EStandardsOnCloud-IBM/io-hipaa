@@ -1,0 +1,48 @@
+task checkForDynamicDependencies(){
+    doLast{
+        boolean found = false;
+        println "Dynamic dependencies found:"
+        for (Project eachProject : project.rootProject.allprojects) {
+            if(checkDependencies(eachProject)) {
+                found = true;
+            }
+        }
+        if(found) {
+            throw new GradleException("Dynamic dependencies found in the buildscripts. See the report above.");
+        } else {
+            println "No dynamic dependencies found."
+        }    
+    }
+}
+private boolean checkDependencies(Project eachProject) {
+    def foundDynamicDependency = false
+    def projectPrint = false
+    for (Configuration configuration: eachProject.configurations) {
+        def confPrint = false
+        ResolvedConfiguration resolvedConfiguration = configuration.getResolvedConfiguration()
+        Set<ResolvedDependency> resolvedFirstLevelModuleDependencies = resolvedConfiguration.getFirstLevelModuleDependencies()
+        Set<Dependency> moduleDependencies = configuration.dependencies
+        for (Dependency dependency : moduleDependencies) {
+            String version = dependency.version
+            if (version != null && version.startsWith('latest')) {
+                if(!projectPrint) {
+                    println "---------------------------------------------------------------------"
+                    println "Project: " + eachProject.name
+                    projectPrint = true
+                }
+                if(!confPrint) {
+                    println "   Configuration: " + configuration.name
+                    confPrint = true
+                }
+                //dynamicDependencies.add(dependency)
+                println "       Dependency: " + dependency
+                foundDynamicDependency = true
+            }
+        }
+    }
+    if(foundDynamicDependency) {
+        return true;
+    } else {
+        return false;
+    }
+}

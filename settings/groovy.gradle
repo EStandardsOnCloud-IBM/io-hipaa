@@ -1,0 +1,4 @@
+/*
+ * Common configuration for Groovy projects
+ */
+apply plugin: 'bas-groovy'

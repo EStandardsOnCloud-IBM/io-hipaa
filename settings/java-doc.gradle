@@ -1,0 +1,52 @@
+/*
+ * Common configuration for JavaDoc projects
+ */
+task processDocResources(type: Copy) {
+    into new File( project.buildDir, 'docs')
+    into('javadoc') {
+        from new File( project.rootDir, 'docs/docs/src/doc')
+    }
+}
+
+tasks.withType(Javadoc) {
+    options.addStringOption("sourcepath", "") //Make source path an opt-out option to avoid problems with Java ARchives containing both, class and source, files
+    dependsOn processDocResources
+    
+    // Filter out the public API
+    include 'com/softwareag/util/*',
+        'com/webmethods/vcs/*',
+        'com/wm/app/b2b/client/*',
+        'com/wm/app/b2b/client/cache/config/*',
+        'com/wm/app/b2b/server/*',
+        'com/wm/app/b2b/server/auth/*',
+        'com/wm/app/b2b/server/dispatcher/trigger/*',
+        'com/wm/app/b2b/server/jms/consumer/*',
+        'com/wm/app/b2b/server/jms/producer/*',
+        'com/wm/data/*',
+        'com/wm/lang/ns/*',
+        'com/wm/security/auth/*',
+        'com/wm/util/*',
+        'com/wm/util/coder/*',
+        'com/wm/util/security/*',
+        'com/wm/util/template/*',
+        'com/wm/pkg/xslt/extension/IOutputMap.java',
+        'SampleMonitor.java',
+        'com/wm/app/b2b/monitorAgent/*'
+
+    exclude '**/impl/**','**/internal/**'
+
+    // Java doclet configuration
+    File stylesheetDir = new File( project.rootDir, 'docs/docs/src/doc/css')
+    File stylesheetFile = new File( stylesheetDir, 'doclet.css')
+    inputs.dir stylesheetDir
+    options.tags 'experimental', 'hidden', 'private', 'secret' //TODO :: What is the purpose of those tags?
+	options.header='<a href="http://documentation.softwareag.com/" target="_top" title="Go to Software AG documentation"><div class="logo"></div></a>'
+    options.footer='<div></div>'
+    options.encoding = 'utf-8'
+    options.docEncoding = 'utf-8'
+    options.charSet = 'utf-8'
+    options.addStringOption "stylesheetfile", stylesheetFile.absolutePath
+    doFirst {
+        title = "Integration Server API :: module $project.name version $project.build.version"
+    }
+}

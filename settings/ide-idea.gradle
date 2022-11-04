@@ -1,0 +1,19 @@
+/*
+ * Common configurations for generating IDEA workspace files
+ */
+apply plugin: 'idea'
+project.tasks.idea.dependsOn project.tasks.cleanIdea
+
+project.plugins.withType( JavaPlugin) {
+	afterEvaluate {
+		idea {
+			module {
+
+                
+                inheritOutputDirs = false
+                outputDir = new File(buildDir, "classes/main")
+                testOutputDir = new File(buildDir, "classes/main")
+			}
+		}
+	}
+}

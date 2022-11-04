@@ -1,3 +1,4 @@
 [submodule "gradle"]
 	path = gradle
-	url = https://github.softwareag.com/SAG/gradle.git
+	url = ../../SAG/gradle 
+	branch = release/1011oct2021

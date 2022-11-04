@@ -1,0 +1,9 @@
+/*
+ * Basic Java configuration
+ */
+apply plugin: 'java-base'
+apply plugin: 'project-report'
+
+// Set Java source and target compatibility
+sourceCompatibility = 1.8
+targetCompatibility = 1.8
