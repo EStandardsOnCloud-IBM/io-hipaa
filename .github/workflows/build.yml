@@ -5,17 +5,17 @@ name: build-project-wf
 on:
   workflow_dispatch:
   push:
-    branches: [main, develop, release, 96_GA]
+    branches: [ main, develop, release, 96_GA ]
     paths-ignore:
-      - "**/*.md"
+      - '**/*.md'
   pull_request:
-    branches: [main, develop, release, 96_GA]
+    branches: [ main, develop, release, 96_GA ]
     paths-ignore:
-      - "**/*.md"
+      - '**/*.md'      
 
 jobs:
   build:
-    runs-on: [self-hosted, onprem_dae]
+    runs-on: [ self-hosted, onprem_dae, docker ]
 
     steps:
       - name: checkout
@@ -23,19 +23,17 @@ jobs:
         with:
           submodules: recursive
 
-      - name: set up jdk1.8
+      - name: set up jdk11
         uses: actions/setup-java@v1
         with:
-          java-version: 1.8
+          java-version: 11
 
       - name: set execution permission for gradlew
         run: chmod +x gradlew
-
+        
       - name: Extract Software AG SSL certificate to file
-        run: echo "${{secrets.ROOT_CA_BAS_EUR_AD_SAG}}" > /opt/actions-runner/bas.eur.ad.sag.cert
-
-      - name: Add the Software AG SSL certificate to the keystore
-        run: "keytool -importcert -trustcacerts -alias BAS -file /opt/actions-runner/bas.eur.ad.sag.cert -storepass changeit -noprompt -keystore $JAVA_HOME/jre/lib/security/cacerts"
+        uses: C2E/ssl-certificate-action@v1.0
+        continue-on-error: true
 
       - name: build
         run: ./gradlew clean build
