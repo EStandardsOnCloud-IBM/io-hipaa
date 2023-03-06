@@ -41,7 +41,7 @@ dependencies {
 }
 
 configurations {
-    hipaaJar
+   hipaaJar
 }
 
 task jarHipaa(type: Jar) {
@@ -49,9 +49,9 @@ task jarHipaa(type: Jar) {
 	archiveName = 'WmHipaa.jar'
 }
 
-artifacts {
-    hipaaJar jarHipaa
-}
+//artifacts {
+  //  hipaaJar jarHipaa
+//}
 
 pkg {
     provideClasspath jarHipaa //Add the Hipaa archive to /code/jars/static/
