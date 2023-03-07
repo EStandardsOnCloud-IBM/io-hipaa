@@ -17,9 +17,7 @@ pkg {
 		'system_package' : 'yes',
 		'version' : '${build.version.major}.${build.version.minor}',
 		'listACL' : 'Default',
-		'requires': [
-			'WmTN': '*.*',
-		]
+		
 	)
 	duplicatesStrategy org.gradle.api.file.DuplicatesStrategy.INCLUDE
     include 'pub/**','templates/**','resources/**','config/**','lib/**','ns/**', 'doc/**'

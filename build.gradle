@@ -16,6 +16,8 @@ allprojects {
 /* 
  * Build requirements
  */
+
+
 buildscript {
 	ext {
 		bas = [
@@ -40,4 +42,11 @@ buildscript {
 
 enforceReleaseConstraints {
 	failOnNewerInternalDependencies=false	
+}
+
+/*
+ * Common configurations for My projects
+ */
+configure(allprojects) {
+	group = 'com.softwareag.b2b.' + rootProject.name // See https://iwiki.eur.ad.sag/x/lYKLAQ
 }

@@ -1,13 +1,13 @@
 /* Need to register my string converters at the very beginning */
 String.metaClass.toProjectName  = { -> projectNameConverter(delegate)   }
 
-rootProject.name = 'wmh'
+// Adds method to java.io.File that returns true if it is a directory and it contains a file with the supplied name.
+File.metaClass.contains = { String fileName -> isProjectDirectory( fileName, delegate) }
+
+
+rootProject.name = 'hipaa'
 
 checkProjectDirs 'packages'
-//checkProjectDirs 'assemblies'
-//checkProjectDirs 'install-components'
-//checkProjectDirs 'install-products'
-//checkProjectDirs 'distributions'
 
 /* Helper methods */
 def checkProjectDirs(String domain) {
@@ -22,4 +22,14 @@ def addModule(String domain, File moduleDir) {
 /* My string converter implementations */
 def projectNameConverter( orig) {
     orig.replaceAll('(is-?|spm-?|cce-?|cmp-?|mws-?|^)(.*)', '$1-' + rootProject.name + '-$2').replaceAll('^-|-$','').replaceAll('--','-')
+}
+
+def isProjectDirectory(fileName, dir) {
+    if (!dir.isDirectory()) {
+        return false
+    }
+    def files     = dir.listFiles()
+    def fileNames = []
+    files.collect(fileNames, {f -> f.name})
+    fileNames.contains(fileName)
 }
