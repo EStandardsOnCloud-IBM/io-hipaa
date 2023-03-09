@@ -1,7 +1,0 @@
-Description = Healthcare Common Procedure Coding System
-TableName = WMHIPAA_CODE_SET_130
-CodeSetFile = packages\\WmHipaaCodeSource\\resources\\codesources\\version1\\codesource_130\\130.txt
-Delimiter = %%
-CodeColumnNumber = 1
-ShortDescriptionColumnNumber = 2
-LongDescriptionColumnNumber = 3

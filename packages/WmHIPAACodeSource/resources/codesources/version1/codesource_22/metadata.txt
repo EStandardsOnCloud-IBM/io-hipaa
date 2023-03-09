@@ -1,0 +1,7 @@
+Description = Canadian Provinces and Territories/Mexican States
+TableName = WMHIPAA_CODE_SET_22
+CodeSetFile = packages\\WmHipaaCodeSource\\resources\\codesources\\version1\\codesource_22\\22.txt
+Delimiter = %%
+CodeColumnNumber = 1
+ShortDescriptionColumnNumber = 2
+LongDescriptionColumnNumber = 

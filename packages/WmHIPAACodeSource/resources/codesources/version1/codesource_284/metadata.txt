@@ -1,0 +1,7 @@
+Description = Nature of Injury Code
+TableName = WMHIPAA_CODE_SET_284
+CodeSetFile = packages\\WmHipaaCodeSource\\resources\\codesources\\version1\\codesource_284\\284.txt
+Delimiter = %%
+CodeColumnNumber = 2
+ShortDescriptionColumnNumber = 3
+LongDescriptionColumnNumber = 4

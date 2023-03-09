@@ -1,7 +1,0 @@
-Description = National Council for Prescription Drug Programs Reject/Payment Codes
-TableName = WMHIPAA_CODE_SET_530
-CodeSetFile = test\\junits\\packages\\WmHipaaCodeSource\\resources\\codesources\\version1\\codesource_530\\530.txt
-Delimiter = ,
-CodeColumnNumber = 1
-ShortDescriptionColumnNumber = 2
-

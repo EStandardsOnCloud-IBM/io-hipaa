@@ -1,7 +1,0 @@
-Description = Health Insurance Prospective Payment System(HIPPS) Rate code for skilled Nursing Facilities
-TableName = WMHIPAA_CODE_SET_716
-CodeSetFile = packages\\WmHipaaCodeSource\\resources\\codesources\\version1\\codesource_716\\716.txt
-Delimiter = %%
-CodeColumnNumber = 1
-ShortDescriptionColumnNumber = 4
-LongDescriptionColumnNumber = 5

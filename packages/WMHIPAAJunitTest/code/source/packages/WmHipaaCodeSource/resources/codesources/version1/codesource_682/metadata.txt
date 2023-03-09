@@ -1,0 +1,7 @@
+Description = Health Care Provider Taxanomy
+TableName = WMHIPAA_CODE_SET_682
+CodeSetFile = test\\junits\\packages\\WmHipaaCodeSource\\resources\\codesources\\version1\\codesource_682\\682.txt
+Delimiter = ,
+CodeColumnNumber = 1
+ShortDescriptionColumnNumber = 2
+

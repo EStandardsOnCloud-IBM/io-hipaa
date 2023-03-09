@@ -1,7 +1,0 @@
-Description = Race or Ethnicity Collection Code
-TableName = WMHIPAA_CODE_SET_860
-CodeSetFile = packages\\WmHipaaCodeSource\\resources\\codesources\\version1\\codesource_860\\860.txt
-Delimiter = %%
-CodeColumnNumber = 1
-ShortDescriptionColumnNumber = 
-LongDescriptionColumnNumber = 2

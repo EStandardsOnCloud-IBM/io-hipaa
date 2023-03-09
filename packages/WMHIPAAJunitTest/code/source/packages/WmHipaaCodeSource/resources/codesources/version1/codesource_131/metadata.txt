@@ -1,0 +1,3 @@
+Description = ICD9 Code 
+CodeSetHandler  = com.softwareag.estd.hipaa.codesource.extractors.ICD9Handler
+TableName       = WMHIPAA_CODE_SET_131

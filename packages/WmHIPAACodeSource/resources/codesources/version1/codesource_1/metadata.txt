@@ -1,0 +1,7 @@
+Description = Military Rank and Health Care Service Region
+TableName = WMHIPAA_CODE_SET_1
+CodeSetFile = packages\\WmHipaaCodeSource\\resources\\codesources\\version1\\codesource_1\\1.txt
+Delimiter = %%
+CodeColumnNumber = 1
+ShortDescriptionColumnNumber = 
+LongDescriptionColumnNumber = 2

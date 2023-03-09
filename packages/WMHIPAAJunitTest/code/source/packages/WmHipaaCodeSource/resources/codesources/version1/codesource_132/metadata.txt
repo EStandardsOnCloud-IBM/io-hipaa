@@ -1,0 +1,6 @@
+Description = NUBC Institutional Claim
+TableName   = WMHIPAA_CODE_SET_132
+CodeSetFile = test\\junits\\packages\\WmHipaaCodeSource\\resources\\codesources\\version1\\codesource_132\\132.txt
+Delimiter = ,
+CodeColumnNumber = 1
+

@@ -1,7 +1,0 @@
-Description = Claim Adjustment Reason Code
-TableName = WMHIPAA_CODE_SET_139
-CodeSetFile = packages\\WmHipaaCodeSource\\resources\\codesources\\version1\\codesource_139\\139.txt
-Delimiter = %%
-CodeColumnNumber = 1
-ShortDescriptionColumnNumber = 
-LongDescriptionColumnNumber = 2

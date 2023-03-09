@@ -1,6 +1,0 @@
-ABC
-DEF
-GHI
-JKL
-abc135
-def135

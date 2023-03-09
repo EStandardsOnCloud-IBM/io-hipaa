@@ -1,7 +1,0 @@
-Description = Government Bill Of Lading Office Code
-TableName = WMHIPAA_CODE_SET_206
-CodeSetFile = test\\junits\\packages\\WmHipaaCodeSource\\resources\\codesources\\version1\\codesource_206\\206.txt
-Delimiter = ,
-CodeColumnNumber = 1
-ShortDescriptionColumnNumber = 2
-

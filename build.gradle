@@ -7,17 +7,18 @@ apply from: 'settings/groups.gradle'
 apply from: 'settings/ide-eclipse.gradle'
 apply from: 'settings/ide-idea.gradle'
 apply from: 'settings/sonar.gradle'
+
 /*
  * Common configuration for all projects
  */
 allprojects {
-	defaultTasks 'build'
+	defaultTasks 'clean', 'build'
 }
+
+
 /* 
  * Build requirements
  */
-
-
 buildscript {
 	ext {
 		bas = [

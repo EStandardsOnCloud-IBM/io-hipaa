@@ -1,4 +1,0 @@
-Description = International Classification of Diseases 9th Revision Clinical Modification (ICD-9-CM)
-TableName = WMHIPAA_CODE_SET_131
-CodeSetFile = CMS32_DESC_LONG_DX.txt
-CodeSetHandler = com.softwareag.estd.hipaa.codesource.extractors.ICD9Handler

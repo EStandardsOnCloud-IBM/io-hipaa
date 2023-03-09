@@ -1,0 +1,7 @@
+Description = Treatment Codes
+TableName = WMHIPAA_CODE_SET_359
+CodeSetFile = packages\\WmHipaaCodeSource\\resources\\codesources\\version1\\codesource_359\\359.txt
+Delimiter = %%
+CodeColumnNumber = 1
+ShortDescriptionColumnNumber = 4
+LongDescriptionColumnNumber = 5

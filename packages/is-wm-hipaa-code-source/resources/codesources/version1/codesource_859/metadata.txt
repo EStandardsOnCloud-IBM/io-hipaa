@@ -1,7 +1,0 @@
-Description = Classification of Race or Ethnicity
-TableName = WMHIPAA_CODE_SET_859
-CodeSetFile = packages\\WmHipaaCodeSource\\resources\\codesources\\version1\\codesource_859\\859.txt
-Delimiter = %%
-CodeColumnNumber = 1
-ShortDescriptionColumnNumber = 2
-LongDescriptionColumnNumber = 3

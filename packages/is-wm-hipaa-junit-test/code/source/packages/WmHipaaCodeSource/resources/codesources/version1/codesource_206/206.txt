@@ -1,3 +1,0 @@
-CUMBERLAND,shortDesc,longDesc
-def235,shortDesc,longDesc
-1,shortDesc,longDesc

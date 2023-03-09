@@ -1,0 +1,5 @@
+Description = To specify language, type of usage, and proficiency and fluency
+TableName = WMHIPAA_CODE_SET_457
+CodeSetFile = packages\\WmHipaaCodeSource\\resources\\codesources\\version1\\codesource_457\\457.txt
+Delimiter = ,
+CodeColumnNumber = 1

@@ -1,7 +1,0 @@
-Description = Health care claim status category code
-TableName = WMHIPAA_CODE_SET_507
-CodeSetFile = packages\\WmHipaaCodeSource\\resources\\codesources\\version1\\codesource_507\\507.txt
-Delimiter = %%
-CodeColumnNumber = 1
-ShortDescriptionColumnNumber =
-LongDescriptionColumnNumber = 2

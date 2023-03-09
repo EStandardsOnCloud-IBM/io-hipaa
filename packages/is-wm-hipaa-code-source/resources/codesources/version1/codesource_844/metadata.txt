@@ -1,7 +1,0 @@
-Description = Eligibility Category
-TableName = WMHIPAA_CODE_SET_844
-CodeSetFile = packages\\WmHipaaCodeSource\\resources\\codesources\\version1\\codesource_844\\844.txt
-Delimiter = %%
-CodeColumnNumber = 1
-ShortDescriptionColumnNumber = 
-LongDescriptionColumnNumber = 2

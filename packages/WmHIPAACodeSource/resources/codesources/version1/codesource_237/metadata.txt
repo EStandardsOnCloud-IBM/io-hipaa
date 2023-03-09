@@ -1,0 +1,7 @@
+Description = Place of Service Codes for Professional Claims
+TableName = WMHIPAA_CODE_SET_237
+CodeSetFile = packages\\WmHipaaCodeSource\\resources\\codesources\\version1\\codesource_237\\237.txt
+Delimiter = %%
+CodeColumnNumber = 1
+ShortDescriptionColumnNumber = 2
+LongDescriptionColumnNumber = 3

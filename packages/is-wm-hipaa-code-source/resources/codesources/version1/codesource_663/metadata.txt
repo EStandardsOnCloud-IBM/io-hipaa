@@ -1,7 +1,0 @@
-Description = Logical Observation Identifier Names and Codes (LOINC)
-TableName = WMHIPAA_CODE_SET_663
-CodeSetFile = packages\\WmHipaaCodeSource\\resources\\codesources\\version1\\codesource_663\\663.txt
-Delimiter = %%
-CodeColumnNumber = 1
-ShortDescriptionColumnNumber = 2
-LongDescriptionColumnNumber = 3

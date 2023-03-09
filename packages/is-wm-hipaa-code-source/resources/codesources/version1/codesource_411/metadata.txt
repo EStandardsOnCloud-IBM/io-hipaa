@@ -1,7 +1,0 @@
-Description = Remittance advice remark codes
-TableName = WMHIPAA_CODE_SET_411
-CodeSetFile = packages\\WmHipaaCodeSource\\resources\\codesources\\version1\\codesource_411\\411.txt
-Delimiter = %%
-CodeColumnNumber = 1
-ShortDescriptionColumnNumber = 
-LongDescriptionColumnNumber = 2

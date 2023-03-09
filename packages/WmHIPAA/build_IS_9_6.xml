@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- WARNING: Eclipse auto-generated file.
+              Any modifications will be overwritten.
+              To include a user specific buildfile here, simply create one in the same
+              directory with the processing instruction <?eclipse.ant.import?>
+              as the first entry and export the buildfile again. -->
+
+<!--This build file complie the SAG_CODE_SOURCE_DIR and copies the .class files to the SAG_INSTALL_DIR
+wMHipaa folder. Also it frags the SAG_CODE_SOURCE_DIR and copies the entire ns folder to SAG_INSTALL_DIR folder  /-->
+
+<!-- PS: If you have any changes in NS FOLDER of the INTEGRATION SERVER make sure it is MOVED to 
+CODE BASE before running this build file-->
+	
+<project basedir="." default="build" name="WmHipaa">
+	<property environment="env"/>
+	<property name="SAG_INSTALL_DIR" value="C:/ebms_build_9_0/SoftwareAG_9_6_ebxml_20"/>
+	<property name="SAG_CODE_SOURCE_DIR" value="C:/Code_base/HIPAA/trunk"/>
+	<property name="debuglevel" value="source,lines,vars"/>
+	<property name="target" value="1.7"/>
+	<property name="source" value="1.7"/>
+	<path id="WmHipaa.classpath">
+		<pathelement location="code/jars/static/classes"/>
+		<pathelement location="${SAG_INSTALL_DIR}/common/lib/wm-scg-audit.jar"/>
+		<pathelement location="${SAG_INSTALL_DIR}/common/lib/wm-scg-core.jar"/>
+		<pathelement location="${SAG_INSTALL_DIR}/common/lib/glassfish/gf.javax.mail.jar"/>
+		<pathelement location="${SAG_INSTALL_DIR}/common/lib/wm-g11nutils.jar" />
+		<pathelement location="${SAG_INSTALL_DIR}/common/lib/ext/icu4j.jar" />
+		<pathelement location="${SAG_INSTALL_DIR}/common/lib/wm-isclient.jar"/>
+		<pathelement location="${SAG_INSTALL_DIR}/common/lib/ext/jaxen.jar"/>
+		<pathelement location="${SAG_INSTALL_DIR}/common/lib/ext/jdom.jar"/>
+		<pathelement location="${SAG_INSTALL_DIR}/IntegrationServer/lib/wm-isserver.jar"/>
+		<pathelement location="${SAG_INSTALL_DIR}/IntegrationServer/packages/WmTN/code/jars/static/tncore.jar"/>
+		<pathelement location="${SAG_INSTALL_DIR}/common/lib/ehcache-core-ee.jar"/>
+		<pathelement location="${SAG_INSTALL_DIR}/common/lib/ehcache-terracotta-ee.jar"/>
+		<pathelement location="${SAG_INSTALL_DIR}/common/lib/terracotta-toolkit-runtime-ee.jar"/>
+		<pathelement location="${SAG_INSTALL_DIR}/jvm/jvm170_64/jre/lib/rt.jar"/>
+		<pathelement location="${SAG_INSTALL_DIR}/common/lib//ehcache-core-ee.jar"/>
+		<pathelement location="${SAG_INSTALL_DIR}/common/lib//ehcache-terracotta-ee.jar"/>
+		<pathelement location="${SAG_INSTALL_DIR}/common/lib/wm-scg-security.jar"/>
+
+
+	</path>
+	<target name="init">
+		<mkdir dir="code/source/classes"/>
+		<copy includeemptydirs="false" todir="code/source">
+			<fileset dir="code/source">
+				<exclude name="**/*.java"/>
+			</fileset>
+		</copy>
+
+	</target>
+	<target name="clean">
+		<delete dir="code/source/classes"/>
+	</target>
+	
+	<target depends="clean" name="cleanall"/>
+	<target depends="build-subprojects,build-project" name="build"/>
+	<target name="build-subprojects"/>
+	<target depends="init" name="build-project">
+		<echo message="${ant.project.name}: ${ant.file}"/>
+		<javac debug="true" debuglevel="${debuglevel}" destdir="code/source/classes" includeantruntime="false" source="${source}" target="${target}">
+			<src path="code/source"/>
+			<classpath refid="WmHipaa.classpath"/>
+		</javac>
+		<antcall target="WmHipaa.create.frag.files"/>
+		<antcall target="copy_classes"/>
+	</target>
+	
+	<target name="copy_classes">
+		<copy includeemptydirs="true" todir="${SAG_INSTALL_DIR}/IntegrationServer/instances/default/packages/WmHipaa/code/classes">
+			<fileset dir="${SAG_CODE_SOURCE_DIR}/packages/WmHipaa/code/source/classes">
+				<exclude name="**/*.java"/>
+			</fileset>
+		</copy>
+		<delete dir="${SAG_CODE_SOURCE_DIR}/packages/WmHipaa/code/source/classes"/>
+			<copy includeemptydirs="true" todir="${SAG_INSTALL_DIR}/IntegrationServer/instances/default/packages/WmHipaa/ns">
+				<fileset dir="${SAG_CODE_SOURCE_DIR}/packages/WmHipaa/ns">
+					<exclude name="**/*.java"/>
+				</fileset>
+			</copy>
+	</target>
+	
+	<target name="frag.package.files">
+		<java fork="true" classname="com.wm.app.b2b.server.NodeUtil" classpathref="WmHipaa.classpath">
+			<sysproperty key="file.encoding" value="8859_1" />
+			<sysproperty key="watt.server.compile" value="javac -g -classpath {0} -d {1} {2}" />
+			<!-- integration server root directory in source tree -->
+			<arg value="${start.dir}" />
+			<!-- update all packages -->
+			<arg value="fragall" />
+			<arg value="${pkgName}" />
+		</java>
+	</target>
+	<target name="WmHipaa.create.frag.files">
+		<antcall target="frag.package.files">
+			<param name="pkgName" value="WmHipaa" />
+			<param name="start.dir" value="${SAG_CODE_SOURCE_DIR}" />
+		</antcall>
+	</target>
+	
+	<target description="Build all projects which reference this project. Useful to propagate changes." name="build-refprojects"/>
+	<target description="copy Eclipse compiler jars to ant lib directory" name="init-eclipse-compiler">
+		<copy todir="${ant.library.dir}">
+			<fileset dir="${ECLIPSE_HOME}/plugins" includes="org.eclipse.jdt.core_*.jar"/>
+		</copy>
+		<unzip dest="${ant.library.dir}">
+			<patternset includes="jdtCompilerAdapter.jar"/>
+			<fileset dir="${ECLIPSE_HOME}/plugins" includes="org.eclipse.jdt.core_*.jar"/>
+		</unzip>
+	</target>
+	<target description="compile project with Eclipse compiler" name="build-eclipse-compiler">
+		<property name="build.compiler" value="org.eclipse.jdt.core.JDTCompilerAdapter"/>
+		<antcall target="build"/>
+	</target>
+</project>

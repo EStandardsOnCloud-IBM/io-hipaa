@@ -1,7 +1,0 @@
-Description = Ambulatory Payment Classification  (APC)
-TableName = WMHIPAA_CODE_SET_468
-CodeSetFile = packages\\WmHipaaCodeSource\\resources\\codesources\\version1\\codesource_468\\468.txt
-Delimiter = %%
-CodeColumnNumber = 1
-ShortDescriptionColumnNumber = 
-LongDescriptionColumnNumber = 2

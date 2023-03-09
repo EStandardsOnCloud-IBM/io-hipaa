@@ -1,0 +1,7 @@
+Description = PATIENT STATUS CODE
+TableName = WMHIPAA_CODE_SET_239
+CodeSetFile = test\\junits\\packages\\WmHipaaCodeSource\\resources\\codesources\\version1\\codesource_239\\239.txt
+Delimiter = ,
+CodeColumnNumber = 1
+ShortDescriptionColumnNumber = 2
+

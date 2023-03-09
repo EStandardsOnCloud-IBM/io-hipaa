@@ -1,7 +1,0 @@
-Description = Occupational Injury and Illness Classification Manual
-TableName = WMHIPAA_CODE_SET_407
-CodeSetFile = packages\\WmHipaaCodeSource\\resources\\codesources\\version1\\codesource_407\\407.txt
-Delimiter = %%
-CodeColumnNumber = 1
-ShortDescriptionColumnNumber = 3
-LongDescriptionColumnNumber = 5

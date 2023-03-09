@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Values version="2.0">
+  <value name="name">queryBizdocContent</value>
+  <array name="sig" type="value" depth="1">
+    <value>[i] field:0:required server</value>
+    <value>[i] field:0:required partName</value>
+    <value>[i] field:0:required internalId</value>
+    <value>[o] field:0:required content</value>
+  </array>
+  <value name="sigtype">java 3.5</value>
+  <value name="encodeutf8">true</value>
+  <value name="body">U3RyaW5nIHNlcnZlciA9IFZhbHVlc0VtdWxhdG9yLmdldFN0cmluZyhwaXBlbGluZSwgInNlcnZl
+ciIpOw0KVmFsdWVzRW11bGF0b3IucHV0KHBpcGVsaW5lLCAiZ2V0Q29udGVudCIsICJ0cnVlIik7
+DQoNCnRyeSB7DQoJDQoJQ29udGV4dCBjb250ZXh0ID0gbmV3IENvbnRleHQoKTsNCgljb250ZXh0
+LmNvbm5lY3Qoc2VydmVyLCAiQWRtaW5pc3RyYXRvciIsICJtYW5hZ2UiKTsNCglJRGF0YSBvdXQg
+PSBjb250ZXh0Lmludm9rZSgid20udG4uZG9jIiwgInZpZXdBcyIsIHBpcGVsaW5lKTsNCglCaXpE
+b2NFbnZlbG9wZSBiaXpkb2MgPSAoQml6RG9jRW52ZWxvcGUpIFZhbHVlc0VtdWxhdG9yLmdldChv
+dXQsICJiaXpkb2MiKTsNCglpZiAoYml6ZG9jICE9IG51bGwpIHsNCgkJLypWYWx1ZXNFbXVsYXRv
+ci5wdXQob3V0LCAicGFydE5hbWUiLCBWYWx1ZXNFbXVsYXRvci5nZXQocGlwZWxpbmUsICJwYXJ0
+TmFtZSIpKTsNCgkJb3V0ID0gY29udGV4dC5pbnZva2UoIndtLnRuLmRvYyIsICJnZXRDb250ZW50
+UGFydCIsIG91dCk7DQoJCVN5c3RlbS5vdXQucHJpbnRsbigiUGlwZWxpbmUgIiArIG91dCk7DQoJ
+CWJ5dGVbXSBieXRlcyA9IChieXRlW10pIFZhbHVlc0VtdWxhdG9yLmdldCgoSURhdGEpIFZhbHVl
+c0VtdWxhdG9yLmdldChvdXQsICJjb250ZW50UGFydCIpLCAiQnl0ZXMiKTsqLw0KCQlCaXpEb2ND
+b250ZW50UGFydCBieXRlcyA9IGJpemRvYy5nZXRDb250ZW50UGFydChWYWx1ZXNFbXVsYXRvci5n
+ZXRTdHJpbmcocGlwZWxpbmUsICJwYXJ0TmFtZSIpKTsNCgkJdHJ5IHsNCgkJCVZhbHVlc0VtdWxh
+dG9yLnB1dChvdXQsICJieXRlcyIsIGJ5dGVzLmdldENvbnRlbnQoKSk7DQoJCX0gY2F0Y2ggKElP
+RXhjZXB0aW9uIGUpIHsNCgkJCS8vIFRPRE8gQXV0by1nZW5lcmF0ZWQgY2F0Y2ggYmxvY2sNCgkJ
+CWUucHJpbnRTdGFja1RyYWNlKCk7DQoJCX0NCgkJb3V0ID0gY29udGV4dC5pbnZva2UoInB1Yi5z
+dHJpbmciLCAiYnl0ZXNUb1N0cmluZyIsIG91dCk7DQoJCVZhbHVlc0VtdWxhdG9yLnB1dChwaXBl
+bGluZSwgImNvbnRlbnQiLCBWYWx1ZXNFbXVsYXRvci5nZXQob3V0LCAic3RyaW5nIikpOw0KCX0N
+Cgljb250ZXh0LmRpc2Nvbm5lY3QoKTsNCn0gY2F0Y2ggKGNvbS53bS5hcHAuYjJiLmNsaWVudC5T
+ZXJ2aWNlRXhjZXB0aW9uIGUpIHsJDQoJdGhyb3cgbmV3IFNlcnZpY2VFeGNlcHRpb24oZSk7DQp9
+DQoNCg==</value>
+</Values>

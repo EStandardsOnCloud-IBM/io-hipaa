@@ -1,0 +1,7 @@
+Description = Workers Compensation Specific Procedure and Supply Codes
+TableName = WMHIPAA_CODE_SET_576
+CodeSetFile = packages\\WmHipaaCodeSource\\resources\\codesources\\version1\\codesource_576\\576.txt
+Delimiter = %%
+CodeColumnNumber = 1
+ShortDescriptionColumnNumber = 2
+LongDescriptionColumnNumber = 3

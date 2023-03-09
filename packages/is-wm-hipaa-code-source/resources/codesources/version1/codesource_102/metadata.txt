@@ -1,7 +1,0 @@
-Description = Languages ISO 639 Language Code
-TableName = WMHIPAA_CODE_SET_102
-CodeSetFile = packages\\WmHipaaCodeSource\\resources\\codesources\\version1\\codesource_102\\102.txt
-Delimiter = %%
-CodeColumnNumber = 1
-ShortDescriptionColumnNumber =
-LongDescriptionColumnNumber = 2

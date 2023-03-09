@@ -1,0 +1,268 @@
+AF%%Afghanistan%%Officially assigned
+AX%%Åland Islands%%Officially assigned
+AL%%Albania%%Officially assigned
+DZ%%Algeria%%Officially assigned
+AS%%American Samoa%%Officially assigned
+AD%%Andorra%%Officially assigned
+AO%%Angola%%Officially assigned
+AI%%Anguilla,French Afars and Issas%%Officially assigned,Formerly used
+AQ%%Antarctica%%Officially assigned
+AG%%Antigua and Barbuda%%Officially assigned
+AR%%Argentina%%Officially assigned
+AM%%Armenia%%Officially assigned
+AW%%Aruba%%Officially assigned
+AU%%Australia%%Officially assigned
+AT%%Austria%%Officially assigned
+AZ%%Azerbaijan%%Officially assigned
+BS%%Bahamas (the)%%Officially assigned
+BH%%Bahrain%%Officially assigned
+BD%%Bangladesh%%Officially assigned
+BB%%Barbados%%Officially assigned
+BY%%Belarus,Byelorussian SSR%%Officially assigned,Formerly used
+BE%%Belgium%%Officially assigned
+BZ%%Belize%%Officially assigned
+BJ%%Benin%%Officially assigned
+BM%%Bermuda%%Officially assigned
+BT%%Bhutan%%Officially assigned
+BO%%Bolivia (Plurinational State of)%%Officially assigned
+BA%%Bosnia and Herzegovina%%Officially assigned
+BW%%Botswana%%Officially assigned
+BV%%Bouvet Island%%Officially assigned
+BR%%Brazil%%Officially assigned
+BQ%%British Antarctic Territory%%Formerly used
+IO%%British Indian Ocean Territory (the)%%Officially assigned
+BN%%Brunei Darussalam%%Officially assigned
+BG%%Bulgaria%%Officially assigned
+BF%%Burkina Faso%%Officially assigned
+BU%%Burma%%Transitionally reserved
+BI%%Burundi%%Officially assigned
+CV%%Cabo Verde%%Officially assigned
+KH%%Cambodia%%Officially assigned
+CM%%Cameroon%%Officially assigned
+CA%%Canada%%Officially assigned
+CT%%Canton and Enderbury Islands%%Formerly used
+KY%%Cayman Islands (the)%%Officially assigned
+CF%%Central African Republic (the)%%Officially assigned
+TD%%Chad%%Officially assigned
+CL%%Chile%%Officially assigned
+CN%%China%%Officially assigned
+CX%%Christmas Island%%Officially assigned
+CC%%Cocos (Keeling) Islands (the)%%Officially assigned
+CO%%Colombia%%Officially assigned
+KM%%Comoros (the)%%Officially assigned
+CD%%Congo (the Democratic Republic of the)%%Officially assigned
+CG%%Congo (the)%%Officially assigned
+CK%%Cook Islands (the)%%Officially assigned
+CR%%Costa Rica%%Officially assigned
+CI%%Côte d'Ivoire%%Officially assigned
+HR%%Croatia%%Officially assigned
+CU%%Cuba%%Officially assigned
+CW%%Curaçao%%Officially assigned
+CY%%Cyprus%%Officially assigned
+CZ%%Czech Republic (the)%%Officially assigned
+CS%%Czechoslovakia,Serbia and Montenegro%%Formerly used,Transitionally reserved
+DY%%Dahomey%%Formerly used
+DK%%Denmark%%Officially assigned
+DJ%%Djibouti%%Officially assigned
+DM%%Dominica%%Officially assigned
+DO%%Dominican Republic (the)%%Officially assigned
+NQ%%Dronning Maud Land%%Formerly used
+TP%%East Timor%%Transitionally reserved
+EC%%Ecuador%%Officially assigned
+EG%%Egypt%%Officially assigned
+SV%%El Salvador%%Officially assigned
+GQ%%Equatorial Guinea%%Officially assigned
+ER%%Eritrea%%Officially assigned
+EE%%Estonia%%Officially assigned
+ET%%Ethiopia%%Officially assigned
+FK%%Falkland Islands (the) [Malvinas]%%Officially assigned
+FO%%Faroe Islands (the)%%Officially assigned
+FJ%%Fiji%%Officially assigned
+FI%%Finland%%Officially assigned
+FR%%France%%Officially assigned
+GF%%French Guiana%%Officially assigned
+PF%%French Polynesia%%Officially assigned
+FQ%%French Southern and Antarctic Territories%%Formerly used
+TF%%French Southern Territories (the)%%Officially assigned
+GA%%Gabon%%Officially assigned
+GM%%Gambia (the)%%Officially assigned
+GE%%Georgia,Gilbert and Ellice Islands%%Officially assigned,Formerly used
+DD%%German Democratic Republic%%Formerly used
+DE%%Germany%%Officially assigned
+GH%%Ghana%%Officially assigned
+GI%%Gibraltar%%Officially assigned
+GR%%Greece%%Officially assigned
+GL%%Greenland%%Officially assigned
+GD%%Grenada%%Officially assigned
+GP%%Guadeloupe%%Officially assigned
+GU%%Guam%%Officially assigned
+GT%%Guatemala%%Officially assigned
+GG%%Guernsey%%Officially assigned
+GN%%Guinea%%Officially assigned
+GW%%Guinea-Bissau%%Officially assigned
+GY%%Guyana%%Officially assigned
+HT%%Haiti%%Officially assigned
+HM%%Heard Island and McDonald Islands%%Officially assigned
+VA%%Holy See (the)%%Officially assigned
+HN%%Honduras%%Officially assigned
+HK%%Hong Kong%%Officially assigned
+HU%%Hungary%%Officially assigned
+IS%%Iceland%%Officially assigned
+IN%%India%%Officially assigned
+ID%%Indonesia%%Officially assigned
+IR%%Iran (Islamic Republic of)%%Officially assigned
+IQ%%Iraq%%Officially assigned
+IE%%Ireland%%Officially assigned
+IM%%Isle of Man%%Officially assigned
+IL%%Israel%%Officially assigned
+IT%%Italy%%Officially assigned
+JM%%Jamaica%%Officially assigned
+JP%%Japan%%Officially assigned
+JE%%Jersey%%Officially assigned
+JT%%Johnston Island%%Formerly used
+JO%%Jordan%%Officially assigned
+KZ%%Kazakhstan%%Officially assigned
+KE%%Kenya%%Officially assigned
+KI%%Kiribati%%Officially assigned
+KP%%Korea (the Democratic People's Republic of)%%Officially assigned
+KR%%Korea (the Republic of)%%Officially assigned
+KW%%Kuwait%%Officially assigned
+KG%%Kyrgyzstan%%Officially assigned
+LA%%Lao People's Democratic Republic (the)%%Officially assigned
+LV%%Latvia%%Officially assigned
+LB%%Lebanon%%Officially assigned
+LS%%Lesotho%%Officially assigned
+LR%%Liberia%%Officially assigned
+LY%%Libya%%Officially assigned
+LI%%Liechtenstein%%Officially assigned
+LT%%Lithuania%%Officially assigned
+LU%%Luxembourg%%Officially assigned
+MO%%Macao%%Officially assigned
+MK%%Macedonia (the former Yugoslav Republic of)%%Officially assigned
+MG%%Madagascar%%Officially assigned
+MW%%Malawi%%Officially assigned
+MY%%Malaysia%%Officially assigned
+MV%%Maldives%%Officially assigned
+ML%%Mali%%Officially assigned
+MT%%Malta%%Officially assigned
+MH%%Marshall Islands (the)%%Officially assigned
+MQ%%Martinique%%Officially assigned
+MR%%Mauritania%%Officially assigned
+MU%%Mauritius%%Officially assigned
+YT%%Mayotte%%Officially assigned
+MX%%Mexico%%Officially assigned
+FM%%Micronesia (Federated States of)%%Officially assigned
+MI%%Midway Islands%%Formerly used
+MD%%Moldova (the Republic of)%%Officially assigned
+MC%%Monaco%%Officially assigned
+MN%%Mongolia%%Officially assigned
+ME%%Montenegro%%Officially assigned
+MS%%Montserrat%%Officially assigned
+MA%%Morocco%%Officially assigned
+MZ%%Mozambique%%Officially assigned
+MM%%Myanmar%%Officially assigned
+NA%%Namibia%%Officially assigned
+NR%%Nauru%%Officially assigned
+NP%%Nepal%%Officially assigned
+NL%%Netherlands (the)%%Officially assigned
+AN%%Netherlands Antilles%%Transitionally reserved
+NT%%Neutral Zone%%Transitionally reserved
+NC%%New Caledonia%%Officially assigned
+NH%%New Hebrides%%Formerly used
+NZ%%New Zealand%%Officially assigned
+NI%%Nicaragua%%Officially assigned
+NE%%Niger (the)%%Officially assigned
+NG%%Nigeria%%Officially assigned
+NU%%Niue%%Officially assigned
+NF%%Norfolk Island%%Officially assigned
+MP%%Northern Mariana Islands (the)%%Officially assigned
+NO%%Norway%%Officially assigned
+OM%%Oman%%Officially assigned
+PC%%Pacific Islands (Trust Territory)%%Formerly used
+PK%%Pakistan%%Officially assigned
+PW%%Palau%%Officially assigned
+PA%%Panama%%Officially assigned
+PZ%%Panama Canal Zone%%Formerly used
+PG%%Papua New Guinea%%Officially assigned
+PY%%Paraguay%%Officially assigned
+PE%%Peru%%Officially assigned
+PH%%Philippines (the)%%Officially assigned
+PN%%Pitcairn%%Officially assigned
+PL%%Poland%%Officially assigned
+PT%%Portugal%%Officially assigned
+PR%%Puerto Rico%%Officially assigned
+QA%%Qatar%%Officially assigned
+RE%%Réunion%%Officially assigned
+RO%%Romania%%Officially assigned
+RU%%Russian Federation (the)%%Officially assigned
+RW%%Rwanda%%Officially assigned
+BL%%Saint Barthélemy%%Officially assigned
+KN%%Saint Kitts and Nevis%%Officially assigned
+LC%%Saint Lucia%%Officially assigned
+MF%%Saint Martin (French part)%%Officially assigned
+PM%%Saint Pierre and Miquelon%%Officially assigned
+VC%%Saint Vincent and the Grenadines%%Officially assigned
+WS%%Samoa%%Officially assigned
+SM%%San Marino%%Officially assigned
+ST%%Sao Tome and Principe%%Officially assigned
+SA%%Saudi Arabia%%Officially assigned
+SN%%Senegal%%Officially assigned
+RS%%Serbia%%Officially assigned
+SC%%Seychelles%%Officially assigned
+SL%%Sierra Leone%%Officially assigned
+SG%%Singapore%%Officially assigned
+SX%%Sint Maarten (Dutch part)%%Officially assigned
+SK%%Slovakia%%Officially assigned
+SI%%Slovenia%%Officially assigned
+SB%%Solomon Islands%%Officially assigned
+SO%%Somalia%%Officially assigned
+ZA%%South Africa%%Officially assigned
+GS%%South Georgia and the South Sandwich Islands%%Officially assigned
+SS%%South Sudan%%Officially assigned
+RH%%Southern Rhodesia%%Formerly used
+ES%%Spain%%Officially assigned
+LK%%Sri Lanka%%Officially assigned
+SD%%Sudan (the)%%Officially assigned
+SR%%Suriname%%Officially assigned
+SJ%%Svalbard and Jan Mayen%%Officially assigned
+SZ%%Swaziland%%Officially assigned
+SE%%Sweden%%Officially assigned
+CH%%Switzerland%%Officially assigned
+SY%%Syrian Arab Republic%%Officially assigned
+TW%%Taiwan (Province of China)%%Officially assigned
+TJ%%Tajikistan%%Officially assigned
+TH%%Thailand%%Officially assigned
+TL%%Timor-Leste%%Officially assigned
+TG%%Togo%%Officially assigned
+TK%%Tokelau%%Officially assigned
+TO%%Tonga%%Officially assigned
+TT%%Trinidad and Tobago%%Officially assigned
+TN%%Tunisia%%Officially assigned
+TR%%Turkey%%Officially assigned
+TM%%Turkmenistan%%Officially assigned
+TC%%Turks and Caicos Islands (the)%%Officially assigned
+TV%%Tuvalu%%Officially assigned
+UG%%Uganda%%Officially assigned
+UA%%Ukraine%%Officially assigned
+AE%%United Arab Emirates (the)%%Officially assigned
+GB%%United Kingdom of Great Britain and Northern Ireland (the)%%Officially assigned
+UM%%United States Minor Outlying Islands (the)%%Officially assigned
+PU%%United States Miscellaneous Pacific Islands%%Formerly used
+US%%United States of America (the)%%Officially assigned
+HV%%Upper Volta%%Formerly used
+UY%%Uruguay%%Officially assigned
+SU%%USSR%%Exceptionally reserved
+UZ%%Uzbekistan%%Officially assigned
+VU%%Vanuatu%%Officially assigned
+VE%%Venezuela (Bolivarian Republic of)%%Officially assigned
+VN%%Viet Nam%%Officially assigned
+VG%%Virgin Islands (British)%%Officially assigned
+VI%%Virgin Islands (U.S.)%%Officially assigned
+WK%%Wake Island%%Formerly used
+WF%%Wallis and Futuna%%Officially assigned
+EH%%Western Sahara*%%Officially assigned
+YE%%Yemen%%Officially assigned
+YU%%Yugoslavia%%Transitionally reserved
+ZR%%Zaire%%Transitionally reserved
+ZM%%Zambia%%Officially assigned
+ZW%%Zimbabwe%%Officially assigned

@@ -1,7 +1,0 @@
-Description = International Organization for Standardization (Date and Time)
-TableName = WMHIPAA_CODE_SET_94
-CodeSetFile = packages\\WmHipaaCodeSource\\resources\\codesources\\version1\\codesource_94\\94.txt
-Delimiter = %%
-CodeColumnNumber = 1
-ShortDescriptionColumnNumber = 3
-LongDescriptionColumnNumber = 4

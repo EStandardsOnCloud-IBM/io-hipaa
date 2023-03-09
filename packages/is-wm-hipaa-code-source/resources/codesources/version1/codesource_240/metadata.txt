@@ -1,7 +1,0 @@
-Description =  National Drug Code by Format
-TableName = WMHIPAA_CODE_SET_240
-CodeSetFile = packages\\WmHipaaCodeSource\\resources\\codesources\\version1\\codesource_240\\240.txt
-Delimiter = %%
-CodeColumnNumber = 1
-ShortDescriptionColumnNumber = 2
-LongDescriptionColumnNumber = 3

@@ -1,0 +1,4 @@
+Description = International Classification of Diseases 10th Revision Clinical Modification (ICD-10-CM)
+TableName = WMHIPAA_CODE_SET_897
+CodeSetFile = icd10cm_order_2015.txt
+CodeSetHandler = com.softwareag.estd.hipaa.codesource.extractors.ICD10Handler

@@ -1,0 +1,7 @@
+Description = Diagnosis Related Group Number (DRG)
+TableName = WMHIPAA_CODE_SET_229
+CodeSetFile = packages\\WmHipaaCodeSource\\resources\\codesources\\version1\\codesource_229\\229.txt
+Delimiter = %%
+CodeColumnNumber = 1
+ShortDescriptionColumnNumber = 3
+LongDescriptionColumnNumber = 4
