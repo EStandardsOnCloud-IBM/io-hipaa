@@ -2,6 +2,8 @@ description = 'Software AG Hipaa'
 /*
  * Root-project only configuration
  */
+apply plugin: 'bas-base'
+ 
 apply from: 'settings/dependencies.gradle'
 apply from: 'settings/groups.gradle'
 apply from: 'settings/ide-eclipse.gradle'
