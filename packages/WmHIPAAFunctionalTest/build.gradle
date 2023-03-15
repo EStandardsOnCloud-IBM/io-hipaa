@@ -1,16 +1,26 @@
 apply from: "$project.rootDir/settings/groovy.gradle"
-label = "$project.rootProject.name $project.name IS package"
-description = project.label
-ext {
-    is = [
-        version: 'latest.milestone',
-    ]
+apply from: "$project.rootDir/settings/is.gradle"
+apply from: "$project.rootDir/settings/java-base.gradle"
+apply from: "$project.rootDir/settings/l10n.gradle"
+
+label = "WmHIPAAFunctionalTest"
+description = "$project.label package"
+def dependentsVersion = project.getProperty("dependents.version")
+
+sourceSets {
+  main {
+    java {
+      compileClasspath += sourceSets.static.output
+    }
+  }
 }
 
-def dependentsVersion = project.getProperty("dependents.version")
+
 pkg {
-	baseName = "WmHipaaFunctionalTests"
 	manifest.values(
+		'name': project.label,
+		'description': 'HIPAA Functional test package',
+		'enabled': 'yes',
 		'jvm_version': targetCompatibility.toString(),
 		'system_package' : 'yes',
 		'version' : '${build.version.major}.${build.version.minor}',

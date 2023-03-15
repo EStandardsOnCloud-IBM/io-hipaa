@@ -1,15 +1,29 @@
-description = "Integration Server packages for Hipaa"
 /*
- * Project domain specific configuration
+ * Common build script for AS4 packages
+ *
+ * When build.gradle is executed from server/product/packages or higher, it will 
+ * attempt to build every package that has a build.gradle file at its root directory.
+ *
+ * Each package to be built by BAS/Gradle should provide a value for description.
+ * Each package that has dependencies other than those defined below, will need
+ * to specify them.
+ */
+description = 'HIPAA packages'
+task clean(type:Delete, group:'build') {
+    description = 'Deletes the build directory.'
+    delete project.buildDir
+}
+
+/*
+ * Common configuration for all sub-projects.
  */
 subprojects {
-	apply from: "$project.rootDir/settings/is.gradle"
-    
+    apply from: "$project.rootDir/settings/is.gradle"
+
     project.useDependencyToolVersion = false
     //project.toolVersion     = project.sag.nodeutil.version
 
-    project.group          += '.pkg'
-    project.pkgDirName      = '../..' //TODO :: Remove this after moving to convention based layout
-    project.manifestDirName = '../..' //TODO :: Remove this after moving to convention based layout
-
+    //project.group          += '.pkg'
+    //project.pkgDirName      = '../..' //TODO :: Remove this after moving to convention based layout
+    //project.manifestDirName = '../..' //TODO :: Remove this after moving to convention based layout  
 }

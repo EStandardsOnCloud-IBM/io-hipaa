@@ -1,56 +1,41 @@
-apply from: "$project.rootDir/settings/java.gradle"
-//apply plugin: 'jacoco'
+apply from: "$project.rootDir/settings/groovy.gradle"
+apply from: "$project.rootDir/settings/is.gradle"
+apply from: "$project.rootDir/settings/java-base.gradle"
+apply from: "$project.rootDir/settings/l10n.gradle"
+
 apply plugin: 'java'
-label = "$project.rootProject.name $project.name IS package"
-description = project.label
-ext {
-    is = [
-        version: 'latest.milestone',
-    ]
-}
+
+label = "WmHIPAAJunitTest"
+description = "$project.label package"
 
 def dependentsVersion = project.getProperty("dependents.version")
+println "2 ====> dependentsVersion: ${dependentsVersion}"
 
-//sourceSets {
-//	test {
-//	compileClasspath += sourceSets.static.output
-//		java {
-//            srcDirs = ['code/source']	
-//			outputDir = file('bin')
-//        }
-//		resources {
-//            srcDirs = ['code/source']
-//			exclude '**/.java'
-//
-//			output.resourcesDir = "$buildDir/classes/java/test"
-//			output.resourcesDir  = file('bin')
-//        }
-//	}
-//}
+sourceSets.main.java.srcDirs = ['code/source'] 
 
+sourceSets {
+    main {
+        java {
+            compileClasspath += sourceSets.static.output
+        }
+    }
+}
 
 pkg {
-	baseName = "WmHIPAAJUnitTest"
+	
 	manifest.values(
+		'name': project.label,
+		'description': 'AS4 Functional test package',
+		'enabled': 'yes',
 		'jvm_version': targetCompatibility.toString(),
 		'system_package' : 'yes',
 		'version' : '${build.version.major}.${build.version.minor}',
 		'listACL' : 'Default',
-		'requires': [
-			'WmTN': '*.*',
-			'WmHipaa': '*.*',
-		]
+		
 	)
 	duplicatesStrategy org.gradle.api.file.DuplicatesStrategy.INCLUDE
 	include 'pub/**','templates/**','resources/**','config/**','lib/**','ns/**', 'doc/**', 'bin/**'
     exclude 'ns/**/node.idf'
-}
-
-processResources {
-  from ('code/source') {
-    include '**/*.*'
-	exclude '**/*.java'
-  }
 }
 
 dependencies {
@@ -72,34 +57,8 @@ dependencies {
 	providedCompile(group: 'com.softwareag.mom.is', name: 'is-client', version: "${dependentsVersion}", transitive: false)
 	providedCompile(group: 'com.softwareag.mom.is', name: 'is-server', version: "${dependentsVersion}")
 	providedCompile files('../../build/depend_9_8/slf4j-api.jar')
-	providedCompile files('../../packages/is-wm-hipaa/resources/schema')
+	providedCompile files('../../packages/WmHIPAA/resources/schema')
 
-	providedCompile project(":packages:hipaa-wmhipaa")	
-	providedCompile(group: 'org.junit', name: 'junit', version: '4.10.0')
+	providedCompile project(":packages:WmHIPAA")	
+	testCompile(group: 'org.junit', name: 'junit', version: '4.10.0')
 }
-
-//jacoco {
-//    //toolVersion = "0.8.6"
-//    reportsDir = file("$buildDir/reports/jacoco/reports")
-//}
-//
-//test {
-//	 jacoco {
-//		enabled = true
-//        destinationFile = file("$buildDir/reports/jacoco/jacoco.exec")
-//        classDumpDir = file("$buildDir/reports/jacoco/classpathdumps")
-//		dumpOnExit = true
-//    }
-//	systemProperty "hipaa.junit.ISHomeDir", sourceSets.test.java.outputDir.path
-//	include '**/HIPAATestSuite.class', 'com.softwareag.estd.hipaa.itrac.TestHipaaITrac_551To650.class'
-//	finalizedBy jacocoTestReport
-//}
-//
-//jacocoTestReport {
-//    dependsOn test
-//	reports {
-//        xml.enabled false
-//        csv.enabled false
-//        html.destination file("${buildDir}/reports/jacoco/jacocoHtml")
-//    }
-//}
