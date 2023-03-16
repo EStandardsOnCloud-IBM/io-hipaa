@@ -1,15 +1,9 @@
 apply from: "$project.rootDir/settings/groovy.gradle"
-apply from: "$project.rootDir/settings/is.gradle"
-apply from: "$project.rootDir/settings/java-base.gradle"
-apply from: "$project.rootDir/settings/l10n.gradle"
-
-apply plugin: 'java'
 
 label = "WmHIPAAJunitTest"
 description = "$project.label package"
 
 def dependentsVersion = project.getProperty("dependents.version")
-println "2 ====> dependentsVersion: ${dependentsVersion}"
 
 sourceSets.main.java.srcDirs = ['code/source'] 
 
@@ -21,35 +15,14 @@ sourceSets {
     }
 }
 
-pkg {
-	
-	manifest.values(
-		'name': project.label,
-		'description': 'AS4 Functional test package',
-		'enabled': 'yes',
-		'jvm_version': targetCompatibility.toString(),
-		'system_package' : 'yes',
-		'version' : '${build.version.major}.${build.version.minor}',
-		'listACL' : 'Default',
-		
-	)
-	duplicatesStrategy org.gradle.api.file.DuplicatesStrategy.INCLUDE
-	include 'pub/**','templates/**','resources/**','config/**','lib/**','ns/**', 'doc/**', 'bin/**'
-    exclude 'ns/**/node.idf'
-}
-
 dependencies {
 
 	providedCompile( group: 'org.jmockit', name: 'jmockit', version: 'latest.release')
-	
 	providedCompile(group: 'com.softwareag.b2b.tn', name: 'tn-core', version: "${dependentsVersion}", transitive: false)
 	providedCompile(group: 'com.softwareag.g11n', name: 'g11n-utils', version: "$is.version", transitive: false)
 	providedCompile(group: 'javax.mail', name: 'mail', version: 'latest.release', transitive: false)
 	providedCompile(group: 'net.sf.ehcache', name: 'ehcache-core', version: 'latest.release')
-	
 	providedCompile files('../../build/depend_9_8/wm-scg-core.jar')
-	//providedCompile files('../../build/depend_9_8/wm-isclient.jar')
-	//providedCompile files('../../build/depend_9_8/wm-isserver.jar')
 	providedCompile(group: 'com.softwareag.mom.is', name: 'is-client', version: "$is.version", transitive: false)        
 	providedCompile(group: 'com.softwareag.mom.is', name: 'is-server', version: "$is.version", transitive: false)
 	providedCompile(group: 'org.glassfish.javax.xml.bind', name: 'jaxb-api', version: '2.3.1')
@@ -58,7 +31,6 @@ dependencies {
 	providedCompile(group: 'com.softwareag.mom.is', name: 'is-server', version: "${dependentsVersion}")
 	providedCompile files('../../build/depend_9_8/slf4j-api.jar')
 	providedCompile files('../../packages/WmHIPAA/resources/schema')
-
-	providedCompile project(":packages:WmHIPAA")	
-	testCompile(group: 'org.junit', name: 'junit', version: '4.10.0')
+	providedCompile project(":packages:hipaa-wmhipaa")	
+	providedCompile(group: 'org.junit', name: 'junit', version: '4.10.0')
 }

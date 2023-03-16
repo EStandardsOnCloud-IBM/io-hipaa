@@ -1,7 +1,4 @@
 apply from: "$project.rootDir/settings/groovy.gradle"
-apply from: "$project.rootDir/settings/is.gradle"
-apply from: "$project.rootDir/settings/java-base.gradle"
-apply from: "$project.rootDir/settings/l10n.gradle"
 
 apply plugin: 'java'
 
@@ -9,7 +6,6 @@ label = "WmHIPAA"
 description = "$project.label package"
 
 def dependentsVersion = project.getProperty("dependents.version")
-println "2 ====> dependentsVersion: ${dependentsVersion}"
 
 sourceSets.main.java.srcDirs = ['code/source'] 
 
@@ -42,22 +38,6 @@ task jarHIPAA(type: Jar) {
 }
 
 pkg {
-	
-	manifest.values(
-		'name': project.label,
-		'description': 'HIPAA package',
-		'enabled': 'yes',
-		'system_package': 'yes',
-		'jvm_version': targetCompatibility.toString(),
-		'version' : '${build.version.major}.${build.version.minor}',
-		'listACL' : 'Default',
-		
-	)
-
-	duplicatesStrategy org.gradle.api.file.DuplicatesStrategy.INCLUDE
-  	include 'pub/**','templates/**','resources/**','config/**','lib/**','ns/**', 'doc/**'
-    	exclude 'ns/**/node.idf'
-
 	//Add the Hipaa archive to /code/jars/static/
 	provideClasspath jarHIPAA
 	classes.exclude '*'

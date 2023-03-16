@@ -1,7 +1,4 @@
 apply from: "$project.rootDir/settings/groovy.gradle"
-apply from: "$project.rootDir/settings/is.gradle"
-apply from: "$project.rootDir/settings/java-base.gradle"
-apply from: "$project.rootDir/settings/l10n.gradle"
 
 label = "WmHIPAAFunctionalTest"
 description = "$project.label package"
@@ -15,24 +12,7 @@ sourceSets {
   }
 }
 
-
-pkg {
-	manifest.values(
-		'name': project.label,
-		'description': 'HIPAA Functional test package',
-		'enabled': 'yes',
-		'jvm_version': targetCompatibility.toString(),
-		'system_package' : 'yes',
-		'version' : '${build.version.major}.${build.version.minor}',
-		'listACL' : 'Default',
-	)
-	duplicatesStrategy org.gradle.api.file.DuplicatesStrategy.INCLUDE
-        include 'pub/**','templates/**','resources/**','config/**','lib/**','ns/**', 'doc/**', 'code/classes'
-        exclude 'ns/**/node.idf'
-}
-
 dependencies{
-
 	providedCompile files('../../build/depend_9_8/wm-scg-core.jar')
 	providedCompile files('../../build/depend_9_8/wm-isclient.jar')
 	providedCompile files('../../build/depend_9_8/wm-isserver.jar')
@@ -40,7 +20,6 @@ dependencies{
 	providedCompile(group: 'com.softwareag.b2b.tn', name: 'tn-core', version: "${dependentsVersion}", transitive: false)
 	providedCompile(group: 'com.softwareag.g11n', name: 'g11n-utils', version: "${dependentsVersion}", transitive: false)
 	providedCompile(group: 'javax.mail', name: 'mail', version: 'latest.release', transitive: false)
-
 	providedCompile(group: 'net.sf.ehcache', name: 'ehcache-core', version: 'latest.release')
 	providedCompile(group: 'net.sf.ehcache', name: 'ehcache-terracotta', version: 'latest.release')
 }

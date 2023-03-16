@@ -7,6 +7,6 @@ sonarCoverage {
 	publishReports=false
 }
 
-(project(':WmHIPAA').subprojects + project(':WmHIPAA')).findAll { Project p ->
+(project(':packages').subprojects + project(':packages')).findAll { Project p ->
     p.sonarRunner.skipProject = true
 }
