@@ -36,8 +36,8 @@ buildscript {
 			"com.softwareag.bas:bas-plugins-is:$bas.version",
 			"com.softwareag.bas:bas-plugins-cc:$bas.version",
 			"com.softwareag.bas:bas-plugins-l10n:$bas.version",
-            		"com.softwareag.bas:bas-plugins-assembly:$bas.version",
-            		"com.softwareag.bas:bas-plugins-sonar:$bas.version",
+            "com.softwareag.bas:bas-plugins-assembly:$bas.version",
+            "com.softwareag.bas:bas-plugins-sonar:$bas.version",
 		)
 	}
 	configurations.classpath.resolutionStrategy.failOnVersionConflict()

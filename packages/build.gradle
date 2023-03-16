@@ -22,8 +22,31 @@ subprojects {
 
     project.useDependencyToolVersion = false
     //project.toolVersion     = project.sag.nodeutil.version
+	
+	configurations {
+		customClasspath
+	}
 
-    //project.group          += '.pkg'
-    //project.pkgDirName      = '../..' //TODO :: Remove this after moving to convention based layout
-    //project.manifestDirName = '../..' //TODO :: Remove this after moving to convention based layout  
+	project.group          += '.pkg'
+    project.pkgDirName      = '../..' //TODO :: Remove this after moving to convention based layout
+    project.manifestDirName = '../..' //TODO :: Remove this after moving to convention based layout
+
+    pkg { //TODO :: Remove this after moving to convention based layout
+        duplicatesStrategy org.gradle.api.file.DuplicatesStrategy.INCLUDE
+        include 'pub/**','templates/**','resources/**','config/**','code/jars/**','lib/**','ns/**', 'doc/**', 'data/**'
+        exclude 'ns/**/node.idf', 'bin/**', 'ns/**/java.frag', 'pub/pub_*/**'
+    }
+	
+}
+
+//Return the correct package name as per nodeUtil requirement
+def getPkgName(String projectName) {
+	def pkgName = null
+	if (projectName.equals("hipaa-wmhippa")){
+		pkgName = "WmHIPPA"
+    } else if (projectName.equals("hipaa-wmhipaafunctionaltest")){
+		pkgName = "WmHIPAAFunctionalTest"
+    } else if (projectName.equals("hipaa-wmhipaajunittest")){
+		pkgName = "WmHIPAAJunitTest"
+    }
 }
