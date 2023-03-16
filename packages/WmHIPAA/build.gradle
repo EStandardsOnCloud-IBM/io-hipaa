@@ -38,8 +38,18 @@ task jarHIPAA(type: Jar) {
 }
 
 pkg {
-	//Add the Hipaa archive to /code/jars/static/
-	provideClasspath jarHIPAA
+	
+	manifest.values(
+		'name': project.label,
+		'description': 'HIPAA package',
+		'enabled': 'yes',
+		'system_package': 'yes',
+		'jvm_version': targetCompatibility.toString(),
+		'version' : '${build.version.major}.${build.version.minor}',
+		'listACL' : 'Default',
+			
+	)
+    provideClasspath jarHIPAA
 	classes.exclude '*'
 }
 
