@@ -1,5 +1,5 @@
 /*
- * Common build script for AS4 packages
+ * Common build script for webMethods HIPAA Module for webmio packages
  *
  * When build.gradle is executed from server/product/packages or higher, it will 
  * attempt to build every package that has a build.gradle file at its root directory.
@@ -39,14 +39,3 @@ subprojects {
 	
 }
 
-//Return the correct package name as per nodeUtil requirement
-def getPkgName(String projectName) {
-	def pkgName = null
-	if (projectName.equals("hipaa-wmhippa")){
-		pkgName = "WmHIPPA"
-    } else if (projectName.equals("hipaa-wmhipaafunctionaltest")){
-		pkgName = "WmHIPAAFunctionalTest"
-    } else if (projectName.equals("hipaa-wmhipaajunittest")){
-		pkgName = "WmHIPAAJunitTest"
-    }
-}

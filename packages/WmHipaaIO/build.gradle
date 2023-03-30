@@ -37,7 +37,7 @@ pkg {
 	
 	manifest.values(
 		'name': project.label,
-		'description': 'HIPAA package',
+		'description': 'webMethods HIPAA Module for webmio',
 		'enabled': 'yes',
 		'system_package': 'yes',
 		'jvm_version': targetCompatibility.toString(),
