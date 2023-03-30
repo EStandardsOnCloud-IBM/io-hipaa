@@ -30,9 +30,8 @@ def addPackagesModule() {
 }
 
 def addModule(String domain, File moduleDir, isPackage = false) {
-	def path = isPackage ? ":$domain:" + moduleDir.name.toProjectName() : ":$domain:" + moduleDir.name.toProjectName()
+    def path = isPackage ? ":$domain:" + moduleDir.name : ":$domain:" + moduleDir.name
     path = domain == 'integration-tests' ? "$path-test" : path
-    path = path.toLowerCase()
     include(path)
     project(path).projectDir = moduleDir
 }

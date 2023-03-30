@@ -51,5 +51,5 @@ enforceReleaseConstraints {
  * Common configurations for My projects
  */
 configure(allprojects) {
-	group = 'com.softwareag.b2b.' + rootProject.name // See https://iwiki.eur.ad.sag/x/lYKLAQ
+	group = 'com.softwareag.mom.is.webmio.wmh.' + rootProject.name // See https://iwiki.eur.ad.sag/x/lYKLAQ
 }

@@ -2,7 +2,7 @@ apply from: "$project.rootDir/settings/groovy.gradle"
 
 apply plugin: 'java'
 
-label = "WmHIPAA"
+label = "WmHipaaIO"
 description = "$project.label package"
 
 def dependentsVersion = project.getProperty("dependents.version")
@@ -32,10 +32,6 @@ dependencies {
 }
 
 
-task jarHIPAA(type: Jar) {
-	from sourceSets.main.output
-	archiveName = 'WmHipaa.jar'
-}
 
 pkg {
 	
@@ -49,8 +45,7 @@ pkg {
 		'listACL' : 'Default',
 			
 	)
-    provideClasspath jarHIPAA
-	classes.exclude '*'
+   
 }
 
 javadoc {
