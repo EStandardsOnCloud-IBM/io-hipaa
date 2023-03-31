@@ -2,7 +2,7 @@ apply from: "$project.rootDir/settings/groovy.gradle"
 
 apply plugin: 'java'
 
-label = "WmHipaaIO"
+label = "WmHipaaCloud"
 description = "$project.label package"
 
 def dependentsVersion = project.getProperty("dependents.version")

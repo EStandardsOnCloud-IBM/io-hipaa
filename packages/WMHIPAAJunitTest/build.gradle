@@ -30,7 +30,7 @@ dependencies {
 	providedCompile(group: 'com.softwareag.mom.is', name: 'is-client', version: "${dependentsVersion}", transitive: false)
 	providedCompile(group: 'com.softwareag.mom.is', name: 'is-server', version: "${dependentsVersion}")
 	providedCompile files('../../build/depend_9_8/slf4j-api.jar')
-	providedCompile files('../../packages/WmHipaaIO/resources/schema')
-	providedCompile project(":packages:WmHipaaIO")	
+	providedCompile files('../../packages/WmHipaaCloud/resources/schema')
+	providedCompile project(":packages:WmHipaaCloud")	
 	providedCompile(group: 'org.junit', name: 'junit', version: '4.10.0')
 }
