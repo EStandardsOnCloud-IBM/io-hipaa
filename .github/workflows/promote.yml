@@ -47,7 +47,7 @@ jobs:
           -g "${{env.gradleHomesPath}}" \
           -Ppromote.arm.username=$ARM_USER \
           -Ppromote.arm.password=$ARM_PASS \
-          -Ppromote.build.name=com.softwareag.b2b.hipaa \
+          -Ppromote.build.name=com.softwareag.mom.is.webmio.wmh.hipaa \
           -Ppromote.build.number=${{ github.event.inputs.buildNumber }} \
           --refresh-dependencies -b \
           gradle/promote/build.gradle
