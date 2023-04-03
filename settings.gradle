@@ -4,7 +4,7 @@ String.metaClass.toProjectName  = { -> projectNameConverter(delegate) }
 // Adds method to java.io.File that returns true if it is a directory and it contains a file with the supplied name.
 File.metaClass.contains = { String fileName -> isProjectDirectory( fileName, delegate) }
 
-rootProject.name = 'hipaa'
+rootProject.name = 'hipaacloud'
 
 addPkgProjectDirs 'packages'
 
