@@ -12,6 +12,7 @@ import com.softwareag.estd.hipaa.common.utils.ServerUtils;
 import com.softwareag.estd.hipaa.config.HipaaConfig;
 import com.softwareag.estd.hipaa.core.CoreConstants;
 import com.softwareag.estd.hipaa.core.TransportUtils;
+import com.softwareag.estd.hipaa.core.doctype.DocTypeUtils;
 import com.softwareag.estd.hipaa.core.response.CoreResponsePayloadManager;
 import com.softwareag.estd.hipaa.core.services.CoreServicesFactory;
 import com.softwareag.estd.hipaa.core.services.tn.TNTransactionStatus;
@@ -221,6 +222,27 @@ public final class util
 			}
 			CoreResponsePayloadManager.getInstance().setPayload(payloadID, responsePayload);
 		} catch (Exception exc) {
+			throw new ServiceException(exc);
+		}
+
+		// --- <<IS-END>> ---
+	}
+	
+	public static final void getDocTypes(IData pipeline) throws Exception {
+		// --- <<IS-START(getDocTypes)>> ---
+		// @subtype unknown
+		// @sigtype java 3.5
+		// [o] record:1:required schemas
+		// [o] - field:0:required name
+		// [o] - field:0:required description
+		// [o] - field:0:required type
+		// [o] - field:0:required docType
+		// [o] - field:0:required namespace
+		
+		try {
+			IData[] schemas = DocTypeUtils.getDocTypesAsIData();
+			ValuesEmulator.put(pipeline, "schemas", schemas);
+		} catch (Throwable exc) {
 			throw new ServiceException(exc);
 		}
 

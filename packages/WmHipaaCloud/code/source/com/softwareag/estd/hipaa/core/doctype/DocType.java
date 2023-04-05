@@ -1,0 +1,79 @@
+package com.softwareag.estd.hipaa.core.doctype;
+
+import java.util.Objects;
+
+import com.wm.data.IData;
+import com.wm.data.IDataFactory;
+import com.wm.data.ValuesEmulator;
+
+public class DocType {
+	
+	private String name;
+	
+	private String type;
+	
+	private String description;
+	
+	private String docType;
+	
+	private String namespace;
+	
+	public DocType(String name, String description, String namespace) {
+		super();
+		this.name = name;
+		this.type = name;
+		this.description = description;
+		this.docType = name + "_DT";
+		this.namespace = namespace;
+	}
+
+	public String getName() {
+		return name;
+	}
+
+	public String getType() {
+		return type;
+	}
+
+	public String getDescription() {
+		return description;
+	}
+
+	public String getDocType() {
+		return docType;
+	}
+
+	public String getNamespace() {
+		return namespace;
+	}
+	
+	public IData toIData() {
+		IData data = IDataFactory.create();
+		ValuesEmulator.put(data, "name", name);
+		ValuesEmulator.put(data, "type", type);
+		ValuesEmulator.put(data, "docType", docType);
+		ValuesEmulator.put(data, "namespace", namespace);
+		return data;
+	}
+
+	@Override
+	public int hashCode() {
+		return Objects.hash(description, docType, name, namespace, type);
+	}
+
+	@Override
+	public boolean equals(Object obj) {
+		if (this == obj)
+			return true;
+		if (obj == null)
+			return false;
+		if (getClass() != obj.getClass())
+			return false;
+		DocType other = (DocType) obj;
+		return Objects.equals(description, other.description) && Objects.equals(docType, other.docType)
+				&& Objects.equals(name, other.name) && Objects.equals(namespace, other.namespace)
+				&& Objects.equals(type, other.type);
+	}
+	
+	
+}
