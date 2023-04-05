@@ -7,23 +7,23 @@ import com.wm.data.IDataFactory;
 import com.wm.data.ValuesEmulator;
 
 public class DocType {
-	
+
 	private String name;
-	
+
 	private String type;
-	
+
 	private String description;
-	
+
 	private String docType;
-	
+
 	private String namespace;
-	
-	public DocType(String name, String description, String namespace) {
+
+	public DocType(String name, String description, String docType, String namespace) {
 		super();
 		this.name = name;
 		this.type = name;
 		this.description = description;
-		this.docType = name + "_DT";
+		this.docType = docType;
 		this.namespace = namespace;
 	}
 
@@ -46,7 +46,7 @@ public class DocType {
 	public String getNamespace() {
 		return namespace;
 	}
-	
+
 	public IData toIData() {
 		IData data = IDataFactory.create();
 		ValuesEmulator.put(data, "name", name);
@@ -74,6 +74,5 @@ public class DocType {
 				&& Objects.equals(name, other.name) && Objects.equals(namespace, other.namespace)
 				&& Objects.equals(type, other.type);
 	}
-	
-	
+
 }
