@@ -39,20 +39,20 @@ public class DocTypeUtils {
 	
 	// Created this list from the hipaa doc
 	static {
-		docTypeNameMap.put("HIPAASchema.X12.V5010.HS.X279:T270DT", "270-B1A1");
-		docTypeNameMap.put("HIPAASchema.X12.V5010.HB.X279:T271DT", "271-A1");
-		docTypeNameMap.put("HIPAASchema.X12.V5010.HR.X212:T276DT", "276-A1");
-		docTypeNameMap.put("HIPAASchema.X12.V5010.HN.X212:T277DT", "277-A1");
-		docTypeNameMap.put("HIPAASchema.X12.V5010.CA.X214:T277B3DT", "277-B3");
-		docTypeNameMap.put("HIPAASchema.X12.V5010.HI.X217.Req:T278ReqDT", "278-A1");
-		docTypeNameMap.put("HIPAASchema.X12.V5010.HI.X217.Res:T278ResDT", "278-A3");
-		docTypeNameMap.put("HIPAASchema.X12.V5010.RA.X218:T820DT", "820-A1");
-		docTypeNameMap.put("HIPAASchema.X12.V5010.BE.X220:T834DT", "834-A1A1");
-		docTypeNameMap.put("HIPAASchema.X12.V5010.HP.X221:T835DT", "835-W1A1");
-		docTypeNameMap.put("HIPAASchema.X12.V5010.HC.X222:T837DT", "837-Q1A1");
-		docTypeNameMap.put("HIPAASchema.X12.V5010.HC.X223:T837DT", "837-Q3A2");
-		docTypeNameMap.put("HIPAASchema.X12.V5010.HC.X224:T837DT", "837-Q2A2");
-		docTypeNameMap.put("HIPAASchema.X12.V5010.IA.X231:T999DT", "999-A1");
+		docTypeNameMap.put("HIPAASchema.X12.V5010.HS.X279:T270DT", "X12_5010_270_B1A1");
+		docTypeNameMap.put("HIPAASchema.X12.V5010.HB.X279:T271DT", "X12_5010_271_A1");
+		docTypeNameMap.put("HIPAASchema.X12.V5010.HR.X212:T276DT", "X12_5010_276_A1");
+		docTypeNameMap.put("HIPAASchema.X12.V5010.HN.X212:T277DT", "X12_5010_277_A1");
+		docTypeNameMap.put("HIPAASchema.X12.V5010.CA.X214:T277B3DT", "X12_5010_277_B3");
+		docTypeNameMap.put("HIPAASchema.X12.V5010.HI.X217.Req:T278ReqDT", "X12_5010_278_A1");
+		docTypeNameMap.put("HIPAASchema.X12.V5010.HI.X217.Res:T278ResDT", "X12_5010_278_A3");
+		docTypeNameMap.put("HIPAASchema.X12.V5010.RA.X218:T820DT", "X12_5010_820_A1");
+		docTypeNameMap.put("HIPAASchema.X12.V5010.BE.X220:T834DT", "X12_5010_834_A1A1");
+		docTypeNameMap.put("HIPAASchema.X12.V5010.HP.X221:T835DT", "X12_5010_835_W1A1");
+		docTypeNameMap.put("HIPAASchema.X12.V5010.HC.X222:T837DT", "X12_5010_837_Q1A1");
+		docTypeNameMap.put("HIPAASchema.X12.V5010.HC.X223:T837DT", "X12_5010_837_Q3A2");
+		docTypeNameMap.put("HIPAASchema.X12.V5010.HC.X224:T837DT", "X12_5010_837_Q2A2");
+		docTypeNameMap.put("HIPAASchema.X12.V5010.IA.X231:T999DT", "X12_5010_999_A1");
 	}
 	
 	public static void loadDocTypes() {
@@ -139,17 +139,18 @@ public class DocTypeUtils {
 	}
 
 	private static void addDocType(NSRecord docTypeNode) {
-		
+
 		if (docTypeNode.getActualFieldCount() == 0)
 			return;
-		
+
 		String namespace = docTypeNode.getNSName().getFullName();
-		String docTypeName = docTypeNameMap.get(namespace);
+		String name = docTypeNameMap.get(namespace);
 		String description = readDescFromXmlNs(docTypeNode);
-		
-		DocType docType = new DocType(docTypeName, description, namespace);
-		
-		docTypes.add(docType);
+		String docType = docTypeNode.getNSName().getNodeName().toString();
+
+		DocType doc = new DocType(name, description, docType, namespace);
+
+		docTypes.add(doc);
 	}
 
 	private static String readDescFromXmlNs(NSRecord docTypeNode) {
