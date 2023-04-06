@@ -23,6 +23,8 @@ public class DocType {
 		this.name = name;
 		this.type = name;
 		this.description = description;
+		if (this.description == null)
+			this.description = this.name;
 		this.docType = docType;
 		this.namespace = namespace;
 	}
@@ -53,6 +55,7 @@ public class DocType {
 		ValuesEmulator.put(data, "type", type);
 		ValuesEmulator.put(data, "docType", docType);
 		ValuesEmulator.put(data, "namespace", namespace);
+		ValuesEmulator.put(data, "description", description);
 		return data;
 	}
 
