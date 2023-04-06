@@ -154,7 +154,7 @@ public class DocTypeUtils {
 	}
 
 	private static String readDescFromXmlNs(NSRecord docTypeNode) {
-		String desc = docTypeNode.getName();
+		String desc = null;;
 		NSField rootField = docTypeNode.getField(0);
 		Name xmlNs = rootField.getXmlNamespace();
 		if (xmlNs != null) {
@@ -165,11 +165,12 @@ public class DocTypeUtils {
 				
 				// Convert HealthCareClaim to Health Care Claim
 				char[] chars = desc.toCharArray();
-				StringBuilder descTemp = new StringBuilder(desc);
+				StringBuilder descTemp = new StringBuilder();
 				for (int i = 0; i < chars.length; i++) {
-					if ( i != 0 && i != chars.length && Character.isUpperCase(chars[i])) {
-						descTemp.insert(i, DocTypeUtils.SPACE);
+					if (i != 0 && i != chars.length && Character.isUpperCase(chars[i])) {
+						descTemp.append(DocTypeUtils.SPACE);
 					}
+					descTemp.append(chars[i]);
 				}
 				desc = descTemp.toString(); 
 			}
