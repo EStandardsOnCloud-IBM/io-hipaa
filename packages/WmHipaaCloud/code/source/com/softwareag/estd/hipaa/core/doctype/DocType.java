@@ -6,7 +6,7 @@ import com.wm.data.IData;
 import com.wm.data.IDataFactory;
 import com.wm.data.ValuesEmulator;
 
-public class DocType {
+public class DocType implements Comparable<DocType> {
 
 	private String name;
 
@@ -76,6 +76,11 @@ public class DocType {
 		return Objects.equals(description, other.description) && Objects.equals(docType, other.docType)
 				&& Objects.equals(name, other.name) && Objects.equals(namespace, other.namespace)
 				&& Objects.equals(type, other.type);
+	}
+
+	@Override
+	public int compareTo(DocType o) {
+		return this.getName().compareTo(o.getName());
 	}
 
 }

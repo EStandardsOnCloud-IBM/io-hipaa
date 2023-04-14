@@ -1,6 +1,7 @@
 package com.softwareag.estd.hipaa.core.doctype;
 
 import java.io.File;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Vector;
@@ -66,8 +67,15 @@ public class DocTypeUtils {
 			String interfaceString = "";
 			readDocTypesInDir(hipaaSchemaDir, interfaceString);
 		}
+		sortDocTypes(docTypes);
 	}
 	
+	private static void sortDocTypes(Vector<DocType> docTypes) {
+		if (docTypes.size() > 0) {
+			Collections.sort(docTypes);
+		}  
+	}
+
 	public static IData[] getDocTypesAsIData() {
 		DocTypeUtils.loadDocTypes();
 		IData[] docTypeIDataArray = new IData[docTypes.size()];
