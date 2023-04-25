@@ -9,6 +9,7 @@ import com.softwareag.estd.hipaa.common.HipaaService;
 import com.softwareag.estd.hipaa.common.HipaaStringUtils;
 import com.softwareag.estd.hipaa.common.utils.HIPAAUtils;
 import com.softwareag.estd.hipaa.common.utils.HIPAAXMLUtils;
+import com.softwareag.estd.hipaa.core.doctype.DocTypeUtils;
 import com.softwareag.estd.hipaa.exception.HipaaException;
 import com.softwareag.estd.hipaa.logging.BaseLogger;
 import com.softwareag.estd.hipaa.logging.LoggerFactory;
@@ -76,14 +77,17 @@ public final class hipaaImpl
 					charsetEncoding));
 		}
 
-		try
-		{
+		try {
+			// Convert cloud doctype name into namespace
+			documentType = DocTypeUtils.getSchemaNSFromDocTypeName(documentType);
+			
 			IData hipaaIData = HipaaService.getInstance().convertHipaaToIData(message,
-					documentType, charsetEncoding,null);
+					documentType,
+					charsetEncoding,
+					null);
+			
 			ValuesEmulator.put(pipeline, "hipaaIData", hipaaIData);
-		}
-		catch (Exception he)
-		{
+		} catch (Exception he) {
 			throw new ServiceException(he);
 		}
 
