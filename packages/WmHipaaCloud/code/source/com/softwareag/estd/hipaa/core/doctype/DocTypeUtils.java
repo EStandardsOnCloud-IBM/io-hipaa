@@ -6,6 +6,8 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Vector;
 
+import com.softwareag.estd.hipaa.exception.HipaaException;
+import com.softwareag.estd.hipaa.logging.LoggerFactory;
 import com.wm.app.b2b.server.Package;
 import com.wm.app.b2b.server.ns.Namespace;
 import com.wm.data.IData;
@@ -190,6 +192,36 @@ public class DocTypeUtils {
 		String pkgDir = new Package(DocTypeUtils.WM_HIPAA_CLOUD).getPackageDir().getAbsolutePath();
 		String schemaPathInPkg = File.separator + DocTypeUtils.NS + File.separator + DocTypeUtils.HIPAA_SCHEMA;
 		return pkgDir + schemaPathInPkg;
+	}
+	
+	/**
+	 * Convert cloud doctype name to hipaa doc namespace
+	 * 
+	 * i.e <tenantPath>:X12_5010_270_B1A1 --> HIPAASchema.X12.V5010.HS.X279:T270DT
+	 * 
+	 * @param docTypeName
+	 * @return Schema namespace
+	 * @throws IllegalArgumentException
+	 */
+	public static String getSchemaNSFromDocTypeName(String docTypeName) throws HipaaException {
+
+		if (docTypeName == null || docTypeName.trim().isEmpty()) {
+			throw new HipaaException(LoggerFactory.getGeneralLogger().getMessage(2005));
+		}
+
+		// Fetch doc type name from cloud doc type name space
+		int colonIndex = docTypeName.lastIndexOf(":");
+		if (colonIndex != -1) {
+			docTypeName = docTypeName.substring(colonIndex + 1);
+		}
+
+		for (DocType docType : docTypes) {
+			if (docTypeName.equals(docType.getName())) {
+				return docType.getNamespace();
+			}
+		}
+
+		throw new HipaaException(LoggerFactory.getGeneralLogger().getMessage(2005));
 	}
 
 }
