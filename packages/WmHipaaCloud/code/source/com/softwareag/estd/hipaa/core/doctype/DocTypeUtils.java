@@ -197,7 +197,7 @@ public class DocTypeUtils {
 	/**
 	 * Convert cloud doctype name to hipaa doc namespace
 	 * 
-	 * i.e X12_5010_270_B1A1 --> HIPAASchema.X12.V5010.HS.X279:T270DT
+	 * i.e <tenantPath>:X12_5010_270_B1A1 --> HIPAASchema.X12.V5010.HS.X279:T270DT
 	 * 
 	 * @param docTypeName
 	 * @return Schema namespace
@@ -207,6 +207,12 @@ public class DocTypeUtils {
 
 		if (docTypeName == null || docTypeName.trim().isEmpty()) {
 			throw new HipaaException(LoggerFactory.getGeneralLogger().getMessage(2005));
+		}
+
+		// Fetch doc type name from cloud doc type name space
+		int colonIndex = docTypeName.lastIndexOf(":");
+		if (colonIndex != -1) {
+			docTypeName = docTypeName.substring(colonIndex + 1);
 		}
 
 		for (DocType docType : docTypes) {
