@@ -211,8 +211,6 @@ public class DocTypeUtils {
 			throw new HipaaException(LoggerFactory.getGeneralLogger().getMessage(2005));
 		}
 		
-		LoggerFactory.getGeneralLogger().logInfo(2019, docTypeName);
-
 		// Fetch doc type name from cloud doc type name space
 		int colonIndex = docTypeName.lastIndexOf(":");
 		if (colonIndex != -1) {
