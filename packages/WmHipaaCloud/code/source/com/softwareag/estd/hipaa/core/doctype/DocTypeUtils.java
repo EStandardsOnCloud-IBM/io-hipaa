@@ -70,6 +70,8 @@ public class DocTypeUtils {
 			readDocTypesInDir(hipaaSchemaDir, interfaceString);
 		}
 		sortDocTypes(docTypes);
+		
+		LoggerFactory.getGeneralLogger().logInfo(2018);
 	}
 	
 	private static void sortDocTypes(Vector<DocType> docTypes) {
@@ -197,17 +199,19 @@ public class DocTypeUtils {
 	/**
 	 * Convert cloud doctype name to hipaa doc namespace
 	 * 
-	 * i.e <tenantPath>:X12_5010_270_B1A1 --> HIPAASchema.X12.V5010.HS.X279:T270DT
+	 * i.e <tenantPath>:T270DT --> HIPAASchema.X12.V5010.HS.X279:T270DT
 	 * 
 	 * @param docTypeName
 	 * @return Schema namespace
 	 * @throws IllegalArgumentException
 	 */
 	public static String getSchemaNSFromDocTypeName(String docTypeName) throws HipaaException {
-
+		
 		if (docTypeName == null || docTypeName.trim().isEmpty()) {
 			throw new HipaaException(LoggerFactory.getGeneralLogger().getMessage(2005));
 		}
+		
+		LoggerFactory.getGeneralLogger().logInfo(2019, docTypeName);
 
 		// Fetch doc type name from cloud doc type name space
 		int colonIndex = docTypeName.lastIndexOf(":");
@@ -218,7 +222,7 @@ public class DocTypeUtils {
 		DocTypeUtils.loadDocTypes();
 		
 		for (DocType docType : docTypes) {
-			if (docTypeName.equals(docType.getName())) {
+			if (docTypeName.equals(docType.getDocType())) {
 				return docType.getNamespace();
 			}
 		}
