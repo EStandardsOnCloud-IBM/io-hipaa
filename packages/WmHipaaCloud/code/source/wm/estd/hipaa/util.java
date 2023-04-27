@@ -248,18 +248,5 @@ public final class util
 
 		// --- <<IS-END>> ---
 	}
-	
-	public static final void loadDocTypes(IData pipeline) throws Exception {
-		// --- <<IS-START(loadDocTypes)>> ---
-		// @subtype unknown
-		// @sigtype java 3.5
-		try {
-			DocTypeUtils.loadDocTypes();
-		} catch (Throwable exc) {
-			throw new ServiceException(exc);
-		}
-
-		// --- <<IS-END>> ---
-	}
 }
 
