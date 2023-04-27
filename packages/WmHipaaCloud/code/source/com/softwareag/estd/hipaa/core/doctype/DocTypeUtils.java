@@ -215,6 +215,8 @@ public class DocTypeUtils {
 			docTypeName = docTypeName.substring(colonIndex + 1);
 		}
 
+		DocTypeUtils.loadDocTypes();
+		
 		for (DocType docType : docTypes) {
 			if (docTypeName.equals(docType.getName())) {
 				return docType.getNamespace();
