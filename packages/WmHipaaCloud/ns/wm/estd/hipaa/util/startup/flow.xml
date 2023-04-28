@@ -5,19 +5,23 @@
 
   <!-- nodes -->
 
-<INVOKE TIMEOUT="" SERVICE="wm.estd.hipaa.util:addSolution" VALIDATE-IN="$none" VALIDATE-OUT="$none">
-  <COMMENT></COMMENT>
+<INVOKE TIMEOUT="" SERVICE="wm.estd.hipaa.util:addSolution" VALIDATE-IN="$none" VALIDATE-OUT="$none" DISABLED="true">
+  <COMMENT>Not Required for WebMIO</COMMENT>
 </INVOKE>
 
 <INVOKE TIMEOUT="" SERVICE="wm.estd.hipaa.util:initLogger" VALIDATE-IN="$none" VALIDATE-OUT="$none">
   <COMMENT></COMMENT>
 </INVOKE>
 
-<INVOKE TIMEOUT="" SERVICE="wm.estd.hipaa.util:createHipaaDefaultTPA" VALIDATE-IN="$none" VALIDATE-OUT="$none">
-  <COMMENT></COMMENT>
+<INVOKE TIMEOUT="" SERVICE="wm.estd.hipaa.util:createHipaaDefaultTPA" VALIDATE-IN="$none" VALIDATE-OUT="$none" DISABLED="true">
+  <COMMENT>Not Required for WebMIO</COMMENT>
 </INVOKE>
 
-<INVOKE TIMEOUT="" SERVICE="wm.estd.hipaa.transport:init" VALIDATE-IN="$none" VALIDATE-OUT="$none">
+<INVOKE TIMEOUT="" SERVICE="wm.estd.hipaa.transport:init" VALIDATE-IN="$none" VALIDATE-OUT="$none" DISABLED="true">
+  <COMMENT>Not Required for WebMIO</COMMENT>
+</INVOKE>
+
+<INVOKE TIMEOUT="" SERVICE="wm.estd.hipaa.util:loadDocTypes" VALIDATE-IN="$none" VALIDATE-OUT="$none">
   <COMMENT></COMMENT>
 </INVOKE>
 </FLOW>

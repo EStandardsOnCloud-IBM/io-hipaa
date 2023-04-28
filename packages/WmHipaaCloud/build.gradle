@@ -40,6 +40,13 @@ pkg {
 		'description': 'webMethods HIPAA Module for webmio',
 		'enabled': 'yes',
 		'system_package': 'yes',
+		'startup_services': [
+					'wm.estd.hipaa.util:startup': null
+					
+			],
+		'shutdown_services': [
+					'wm.estd.hipaa.util:shutdown': null,
+			],
 		'jvm_version': targetCompatibility.toString(),
 		'version' : '${build.version.major}.${build.version.minor}',
 		'listACL' : 'Default',

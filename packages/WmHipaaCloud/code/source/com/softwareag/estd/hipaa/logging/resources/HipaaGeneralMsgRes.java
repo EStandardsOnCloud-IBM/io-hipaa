@@ -39,6 +39,7 @@ public class HipaaGeneralMsgRes extends ListResourceBundle {
 		{"1000", "{0}"},
 		{"2000", "input parameter cannot be null for {0}"},
 		{"2016", "Either default TPA is missing or not in active state.\""},
-		{"2017", "Unable to find active TPA for sender : {0} receiver : {1}. Loading default TPA."}
+		{"2017", "Unable to find active TPA for sender : {0} receiver : {1}. Loading default TPA."},
+		{"2018", "Initialized cloud doctypes"}
     };
 }

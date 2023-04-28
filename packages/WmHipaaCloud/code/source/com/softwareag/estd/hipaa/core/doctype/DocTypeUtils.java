@@ -75,6 +75,8 @@ public class DocTypeUtils {
 			readDocTypesInDir(hipaaSchemaDir, interfaceString);
 		}
 		sortDocTypes(docTypes);
+		
+		LoggerFactory.getGeneralLogger().logInfo(2018);
 	}
 	
 	private static void sortDocTypes(Vector<DocType> docTypes) {
@@ -222,11 +224,11 @@ public class DocTypeUtils {
 	 * @throws HipaaException
 	 */
 	public static String getSchemaNSFromDocTypeName(String docTypeName) throws HipaaException {
-
+		
 		if (docTypeName == null || docTypeName.trim().isEmpty()) {
 			throw new HipaaException(LoggerFactory.getGeneralLogger().getMessage(2005));
 		}
-
+		
 		// Fetch doc type name from cloud doc type name space
 		int colonIndex = docTypeName.lastIndexOf(":");
 		if (colonIndex != -1) {
