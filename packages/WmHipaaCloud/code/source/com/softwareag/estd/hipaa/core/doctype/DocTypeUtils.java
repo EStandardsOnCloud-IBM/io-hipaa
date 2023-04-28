@@ -21,6 +21,8 @@ import com.wm.util.Name;
 
 public class DocTypeUtils {
 	
+	private static final String ENVELOPE = "_Envelope";
+
 	private static final char SPACE = ' ';
 
 	private static final char COLON = ':';
@@ -213,11 +215,11 @@ public class DocTypeUtils {
 	/**
 	 * Convert cloud doctype name to hipaa doc namespace
 	 * 
-	 * i.e <tenantPath>:X12_5010_270_B1A1 --> HIPAASchema.X12.V5010.HS.X279:T270DT_Envelope
+	 * i.e <tenantPath>:T270DT_Envelope --> HIPAASchema.X12.V5010.HS.X279:T270DT
 	 * 
 	 * @param docTypeName
 	 * @return Schema namespace
-	 * @throws IllegalArgumentException
+	 * @throws HipaaException
 	 */
 	public static String getSchemaNSFromDocTypeName(String docTypeName) throws HipaaException {
 
@@ -234,8 +236,11 @@ public class DocTypeUtils {
 		DocTypeUtils.loadDocTypes();
 		
 		for (DocType docType : docTypes) {
-			if (docTypeName.equals(docType.getName())) {
-				return docType.getNamespace();
+			if (docTypeName.equals(docType.getDocType())) {
+				String envelopeNameSpace = docType.getNamespace();
+				// Remove _Envelope
+				String docTypeNameSpace = envelopeNameSpace.replaceFirst(DocTypeUtils.ENVELOPE, "");
+				return docTypeNameSpace;
 			}
 		}
 
