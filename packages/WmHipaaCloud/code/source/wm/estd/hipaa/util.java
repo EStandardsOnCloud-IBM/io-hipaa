@@ -6,16 +6,9 @@ package wm.estd.hipaa;
 
 import com.softwareag.estd.hipaa.caching.HipaaCacheManager;
 import com.softwareag.estd.hipaa.common.HIPAAConstants;
-import com.softwareag.estd.hipaa.common.utils.HIPAAUtils;
-import com.softwareag.estd.hipaa.common.utils.HIPAAXMLUtils;
-import com.softwareag.estd.hipaa.common.utils.ServerUtils;
-import com.softwareag.estd.hipaa.config.HipaaConfig;
 import com.softwareag.estd.hipaa.core.CoreConstants;
-import com.softwareag.estd.hipaa.core.TransportUtils;
 import com.softwareag.estd.hipaa.core.doctype.DocTypeUtils;
 import com.softwareag.estd.hipaa.core.response.CoreResponsePayloadManager;
-import com.softwareag.estd.hipaa.core.services.CoreServicesFactory;
-import com.softwareag.estd.hipaa.core.services.tn.TNTransactionStatus;
 import com.softwareag.estd.hipaa.logging.HipaaLogger;
 import com.softwareag.estd.hipaa.logging.LoggerFactory;
 import com.wm.app.b2b.server.Service;
@@ -242,6 +235,19 @@ public final class util
 		try {
 			IData[] schemas = DocTypeUtils.getDocTypesAsIData();
 			ValuesEmulator.put(pipeline, "schemas", schemas);
+		} catch (Throwable exc) {
+			throw new ServiceException(exc);
+		}
+
+		// --- <<IS-END>> ---
+	}
+	
+	public static final void loadDocTypes(IData pipeline) throws Exception {
+		// --- <<IS-START(loadDocTypes)>> ---
+		// @subtype unknown
+		// @sigtype java 3.5
+		try {
+			DocTypeUtils.loadDocTypes();
 		} catch (Throwable exc) {
 			throw new ServiceException(exc);
 		}
