@@ -13,6 +13,7 @@ import com.wm.app.b2b.server.ns.Namespace;
 import com.wm.data.IData;
 import com.wm.lang.ns.NSField;
 import com.wm.lang.ns.NSInterface;
+import com.wm.lang.ns.NSName;
 import com.wm.lang.ns.NSNode;
 import com.wm.lang.ns.NSRecord;
 import com.wm.lang.ns.NSSchema;
@@ -36,26 +37,28 @@ public class DocTypeUtils {
 	
 	private static final String DT = "DT";
 	
+	private static final String DT_ENVELOPE = "DT_Envelope";
+	
 	private static Vector<DocType> docTypes = new Vector<>(15);
 	
 	private static Map<String,String> docTypeNameMap = new HashMap<String, String>(15);
 	
 	// Created this list from the hipaa doc
 	static {
-		docTypeNameMap.put("HIPAASchema.X12.V5010.HS.X279:T270DT", "X12_5010_270_B1A1");
-		docTypeNameMap.put("HIPAASchema.X12.V5010.HB.X279:T271DT", "X12_5010_271_A1");
-		docTypeNameMap.put("HIPAASchema.X12.V5010.HR.X212:T276DT", "X12_5010_276_A1");
-		docTypeNameMap.put("HIPAASchema.X12.V5010.HN.X212:T277DT", "X12_5010_277_A1");
-		docTypeNameMap.put("HIPAASchema.X12.V5010.CA.X214:T277B3DT", "X12_5010_277_B3");
-		docTypeNameMap.put("HIPAASchema.X12.V5010.HI.X217.Req:T278ReqDT", "X12_5010_278_A1");
-		docTypeNameMap.put("HIPAASchema.X12.V5010.HI.X217.Res:T278ResDT", "X12_5010_278_A3");
-		docTypeNameMap.put("HIPAASchema.X12.V5010.RA.X218:T820DT", "X12_5010_820_A1");
-		docTypeNameMap.put("HIPAASchema.X12.V5010.BE.X220:T834DT", "X12_5010_834_A1A1");
-		docTypeNameMap.put("HIPAASchema.X12.V5010.HP.X221:T835DT", "X12_5010_835_W1A1");
-		docTypeNameMap.put("HIPAASchema.X12.V5010.HC.X222:T837DT", "X12_5010_837_Q1A1");
-		docTypeNameMap.put("HIPAASchema.X12.V5010.HC.X223:T837DT", "X12_5010_837_Q3A2");
-		docTypeNameMap.put("HIPAASchema.X12.V5010.HC.X224:T837DT", "X12_5010_837_Q2A2");
-		docTypeNameMap.put("HIPAASchema.X12.V5010.IA.X231:T999DT", "X12_5010_999_A1");
+		docTypeNameMap.put("HIPAASchema.X12.V5010.HS.X279:T270DT_Envelope", "X12_5010_270_B1A1");
+		docTypeNameMap.put("HIPAASchema.X12.V5010.HB.X279:T271DT_Envelope", "X12_5010_271_A1");
+		docTypeNameMap.put("HIPAASchema.X12.V5010.HR.X212:T276DT_Envelope", "X12_5010_276_A1");
+		docTypeNameMap.put("HIPAASchema.X12.V5010.HN.X212:T277DT_Envelope", "X12_5010_277_A1");
+		docTypeNameMap.put("HIPAASchema.X12.V5010.CA.X214:T277B3DT_Envelope", "X12_5010_277_B3");
+		docTypeNameMap.put("HIPAASchema.X12.V5010.HI.X217.Req:T278ReqDT_Envelope", "X12_5010_278_A1");
+		docTypeNameMap.put("HIPAASchema.X12.V5010.HI.X217.Res:T278ResDT_Envelope", "X12_5010_278_A3");
+		docTypeNameMap.put("HIPAASchema.X12.V5010.RA.X218:T820DT_Envelope", "X12_5010_820_A1");
+		docTypeNameMap.put("HIPAASchema.X12.V5010.BE.X220:T834DT_Envelope", "X12_5010_834_A1A1");
+		docTypeNameMap.put("HIPAASchema.X12.V5010.HP.X221:T835DT_Envelope", "X12_5010_835_W1A1");
+		docTypeNameMap.put("HIPAASchema.X12.V5010.HC.X222:T837DT_Envelope", "X12_5010_837_Q1A1");
+		docTypeNameMap.put("HIPAASchema.X12.V5010.HC.X223:T837DT_Envelope", "X12_5010_837_Q3A2");
+		docTypeNameMap.put("HIPAASchema.X12.V5010.HC.X224:T837DT_Envelope", "X12_5010_837_Q2A2");
+		docTypeNameMap.put("HIPAASchema.X12.V5010.IA.X231:T999DT_Envelope", "X12_5010_999_A1");
 	}
 	
 	public static void loadDocTypes() {
@@ -112,59 +115,72 @@ public class DocTypeUtils {
 		}
 	}
 
-
 	private static void readSchemaInterface(NSInterface node) {
 		
 		NSNode[] nodes = node.getNodes();
 		
-		if (nodes == null || nodes.length < 2)
+		if (nodes == null || nodes.length == 0)
 			return;
 
-		NSNode docTypeNode = null;
-		NSNode schemaNode = null;
+		NSRecord docTypeNode = null;
+		NSRecord docTypeEnvelopeNode = null;
+		NSSchema schemaNode = null;
+		boolean addDocType = false;
 		
 		for (NSNode nsNode : nodes) {
 
 			if (nsNode == null)
 				continue;
 
-			if (schemaNode != null && docTypeNode != null)
-				break;
-
 			if (nsNode instanceof NSRecord) {
+				
 				String nsName = nsNode.getNSName().getNodeName().toString();
-				if (nsName.startsWith("T") && nsName.endsWith(DT)) {
-					docTypeNode = nsNode;
+				
+				if (!nsName.startsWith("T"))
+					continue;
+				
+				if (nsName.endsWith(DT)) {
+					docTypeNode = (NSRecord) nsNode;
+				} else if (nsName.endsWith(DT_ENVELOPE)) {
+					docTypeEnvelopeNode = (NSRecord) nsNode;
 				}
+			
 			} else if (nsNode instanceof NSSchema) {
 				String nsName = nsNode.getNSName().getNodeName().toString();
 				if (nsName.startsWith(schema) && nsName.endsWith(DT)) {
-					schemaNode = nsNode;
+					schemaNode = (NSSchema) nsNode;
 				}
+			}
+			
+			if (schemaNode != null && docTypeNode != null && docTypeEnvelopeNode != null) {
+				addDocType = true;
+				break;
 			}
 		}
 
-		if (schemaNode != null && docTypeNode != null)
-			addDocType((NSRecord) docTypeNode);
+		if (addDocType) {
+			addDocType(docTypeNode, docTypeEnvelopeNode);
+		}
 	}
 
-	private static void addDocType(NSRecord docTypeNode) {
+	private static void addDocType(NSRecord docTypeNode, NSRecord docTypeEnvelopeNode) {
 
 		if (docTypeNode.getActualFieldCount() == 0)
 			return;
 
-		String namespace = docTypeNode.getNSName().getFullName();
+		NSName envelopeNodeNSName = docTypeEnvelopeNode.getNSName();
+		String namespace = envelopeNodeNSName.getFullName();
+		String docType = envelopeNodeNSName.getNodeName().toString();
 		String name = docTypeNameMap.get(namespace);
-		String description = readDescFromXmlNs(docTypeNode);
-		String docType = docTypeNode.getNSName().getNodeName().toString();
+		String description = readDescFromDocType(docTypeNode);
 
 		DocType doc = new DocType(name, description, docType, namespace);
 
 		docTypes.add(doc);
 	}
 
-	private static String readDescFromXmlNs(NSRecord docTypeNode) {
-		String desc = null;;
+	private static String readDescFromDocType(NSRecord docTypeNode) {
+		String desc = null;
 		NSField rootField = docTypeNode.getField(0);
 		Name xmlNs = rootField.getXmlNamespace();
 		if (xmlNs != null) {
@@ -197,7 +213,7 @@ public class DocTypeUtils {
 	/**
 	 * Convert cloud doctype name to hipaa doc namespace
 	 * 
-	 * i.e <tenantPath>:X12_5010_270_B1A1 --> HIPAASchema.X12.V5010.HS.X279:T270DT
+	 * i.e <tenantPath>:X12_5010_270_B1A1 --> HIPAASchema.X12.V5010.HS.X279:T270DT_Envelope
 	 * 
 	 * @param docTypeName
 	 * @return Schema namespace
