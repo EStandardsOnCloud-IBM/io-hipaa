@@ -917,7 +917,7 @@
                 <value name="field_dim">1</value>
                 <value name="wrapper_type">IData</value>
                 <value name="nillable">false</value>
-                <value name="field_xmlns">urn:x12:schemas:005:010:837Q3A2:HealthCareClaim</value>
+                <value name="field_xmlns">urn:x12:schemas:005:010:837Q3A2:HealthCareClaim-Institutional</value>
                 <value name="form_qualified">false</value>
                 <value name="is_global">false</value>
                 <value name="is_soap_array_encoding_used">false</value>
