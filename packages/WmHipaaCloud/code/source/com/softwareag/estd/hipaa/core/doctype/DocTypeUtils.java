@@ -20,17 +20,23 @@ import com.wm.lang.ns.NSSchema;
 import com.wm.util.Name;
 
 public class DocTypeUtils {
-	
+
 	private static final String ENVELOPE = "_Envelope";
 
+	private static final String ISA = "ISA";
+
+	private static final String GS = "GS";
+
+	private static final String ST = "ST";
+
 	private static final char SPACE = ' ';
-	
+
 	private static final char HYPHEN = '-';
 
 	private static final char COLON = ':';
 
 	private static final String NS = "ns";
-	
+
 	private static final String NS_SEPERATOR = ".";
 
 	private static final String HIPAA_SCHEMA = "HIPAASchema";
@@ -38,15 +44,15 @@ public class DocTypeUtils {
 	private static final String WM_HIPAA_CLOUD = "WmHipaaCloud";
 
 	private static final String schema = "schema_";
-	
+
 	private static final String DT = "DT";
-	
+
 	private static final String DT_ENVELOPE = "DT_Envelope";
-	
+
 	private static Vector<DocType> docTypes = new Vector<>(15);
-	
-	private static Map<String,String> docTypeNameMap = new HashMap<String, String>(15);
-	
+
+	private static Map<String, String> docTypeNameMap = new HashMap<String, String>(15);
+
 	// Created this list from the hipaa doc
 	static {
 		docTypeNameMap.put("HIPAASchema.X12.V5010.HS.X279:T270DT_Envelope", "X12_5010_270_B1A1");
@@ -64,12 +70,12 @@ public class DocTypeUtils {
 		docTypeNameMap.put("HIPAASchema.X12.V5010.HC.X224:T837DT_Envelope", "X12_5010_837_Q2A2");
 		docTypeNameMap.put("HIPAASchema.X12.V5010.IA.X231:T999DT_Envelope", "X12_5010_999_A1");
 	}
-	
+
 	public static void loadDocTypes() {
-		
+
 		if (docTypes.size() > 0)
 			return;
-		
+
 		String hipaaSchemaPath = getSchemaDirPath();
 		File hipaaSchemaDir = new File(hipaaSchemaPath);
 		if (hipaaSchemaDir.exists() && hipaaSchemaDir.isDirectory()) {
@@ -77,14 +83,14 @@ public class DocTypeUtils {
 			readDocTypesInDir(hipaaSchemaDir, interfaceString);
 		}
 		sortDocTypes(docTypes);
-		
+
 		LoggerFactory.getGeneralLogger().logInfo(2018);
 	}
-	
+
 	private static void sortDocTypes(Vector<DocType> docTypes) {
 		if (docTypes.size() > 0) {
 			Collections.sort(docTypes);
-		}  
+		}
 	}
 
 	public static IData[] getDocTypesAsIData() {
@@ -95,15 +101,15 @@ public class DocTypeUtils {
 		}
 		return docTypeIDataArray;
 	}
-	
+
 	private static void readDocTypesInDir(File hipaaSchemaDir, String interfaceString) {
 
 		if (hipaaSchemaDir.isDirectory()) {
-			
+
 			if (!interfaceString.isEmpty()) {
 				interfaceString += NS_SEPERATOR;
 			}
-			
+
 			interfaceString += hipaaSchemaDir.getName();
 
 			File[] files = hipaaSchemaDir.listFiles();
@@ -122,9 +128,9 @@ public class DocTypeUtils {
 	}
 
 	private static void readSchemaInterface(NSInterface node) {
-		
+
 		NSNode[] nodes = node.getNodes();
-		
+
 		if (nodes == null || nodes.length == 0)
 			return;
 
@@ -132,32 +138,32 @@ public class DocTypeUtils {
 		NSRecord docTypeEnvelopeNode = null;
 		NSSchema schemaNode = null;
 		boolean addDocType = false;
-		
+
 		for (NSNode nsNode : nodes) {
 
 			if (nsNode == null)
 				continue;
 
 			if (nsNode instanceof NSRecord) {
-				
+
 				String nsName = nsNode.getNSName().getNodeName().toString();
-				
+
 				if (!nsName.startsWith("T"))
 					continue;
-				
+
 				if (nsName.endsWith(DT)) {
 					docTypeNode = (NSRecord) nsNode;
 				} else if (nsName.endsWith(DT_ENVELOPE)) {
 					docTypeEnvelopeNode = (NSRecord) nsNode;
 				}
-			
+
 			} else if (nsNode instanceof NSSchema) {
 				String nsName = nsNode.getNSName().getNodeName().toString();
 				if (nsName.startsWith(schema) && nsName.endsWith(DT)) {
 					schemaNode = (NSSchema) nsNode;
 				}
 			}
-			
+
 			if (schemaNode != null && docTypeNode != null && docTypeEnvelopeNode != null) {
 				addDocType = true;
 				break;
@@ -178,7 +184,7 @@ public class DocTypeUtils {
 		String namespace = envelopeNodeNSName.getFullName();
 		String docType = envelopeNodeNSName.getNodeName().toString();
 		String name = docTypeNameMap.get(namespace);
-		String description = readDescFromDocType(docTypeNode);
+		String description = readDescFromDocType(docTypeEnvelopeNode);
 
 		DocType doc = new DocType(name, description, docType, namespace);
 
@@ -186,29 +192,53 @@ public class DocTypeUtils {
 	}
 
 	private static String readDescFromDocType(NSRecord docTypeNode) {
+
 		String desc = null;
-		NSField rootField = docTypeNode.getField(0);
-		Name xmlNs = rootField.getXmlNamespace();
-		if (xmlNs != null) {
-			String xmlNamespace = xmlNs.toString(); // urn:x12:schemas:005:010:837Q2A2:HealthCareClaim-Professional
-			int colonIndex = xmlNamespace.lastIndexOf(DocTypeUtils.COLON);
-			if (colonIndex > -1) {
-				desc = xmlNamespace.substring(colonIndex + 1);
-				
-				// Convert HealthCareClaim-Professional to Health Care Claim - Professional
-				char[] chars = desc.toCharArray();
-				StringBuilder descTemp = new StringBuilder();
-				for (int i = 0; i < chars.length; i++) {
-					char ch = chars[i];
-					if (i != 0 && i != chars.length && (ch == DocTypeUtils.HYPHEN || Character.isUpperCase(ch))) {
-						descTemp.append(DocTypeUtils.SPACE);
-					}
-					descTemp.append(ch);
-				}
-				desc = descTemp.toString(); 
+
+		NSField node = getNodeWithDocNs(docTypeNode);
+
+		if (node == null) {
+			return desc;
+		}
+
+		Name xmlNs = node.getXmlNamespace();
+
+		if (xmlNs == null) {
+			return desc;
+		}
+
+		String xmlNamespace = xmlNs.toString(); // urn:x12:schemas:005:010:837Q2A2:HealthCareClaim-Professional
+
+		int colonIndex = xmlNamespace.lastIndexOf(DocTypeUtils.COLON);
+		if (colonIndex == -1) {
+			return desc;
+		}
+
+		desc = xmlNamespace.substring(colonIndex + 1);
+
+		// Convert HealthCareClaim-Professional to Health Care Claim - Professional
+		char[] chars = desc.toCharArray();
+		StringBuilder descTemp = new StringBuilder();
+		for (int i = 0; i < chars.length; i++) {
+			char ch = chars[i];
+			if (i != 0 && i != chars.length && (ch == DocTypeUtils.HYPHEN || Character.isUpperCase(ch))) {
+				descTemp.append(DocTypeUtils.SPACE);
+			}
+			descTemp.append(ch);
+		}
+
+		return descTemp.toString();
+	}
+
+	private static NSField getNodeWithDocNs(NSRecord docTypeNode) {
+		NSField ISANode = docTypeNode.getFieldByName(DocTypeUtils.ISA);
+		if (ISANode instanceof NSRecord && ISANode != null) {
+			NSField GSNode = ((NSRecord) ISANode).getFieldByName(DocTypeUtils.GS);
+			if (GSNode instanceof NSRecord && GSNode != null) {
+				return ((NSRecord) GSNode).getFieldByName(DocTypeUtils.ST);
 			}
 		}
-		return desc;
+		return null;
 	}
 
 	private static String getSchemaDirPath() {
@@ -216,7 +246,7 @@ public class DocTypeUtils {
 		String schemaPathInPkg = File.separator + DocTypeUtils.NS + File.separator + DocTypeUtils.HIPAA_SCHEMA;
 		return pkgDir + schemaPathInPkg;
 	}
-	
+
 	/**
 	 * Convert cloud doctype name to hipaa doc namespace
 	 * 
@@ -227,19 +257,19 @@ public class DocTypeUtils {
 	 * @throws HipaaException
 	 */
 	public static String getSchemaNSFromDocTypeName(String docTypeName) throws HipaaException {
-		
+
 		if (docTypeName == null || docTypeName.trim().isEmpty()) {
 			throw new HipaaException(LoggerFactory.getGeneralLogger().getMessage(2005));
 		}
-		
+
 		// Fetch doc type name from cloud doc type name space
-		int colonIndex = docTypeName.lastIndexOf(":");
+		int colonIndex = docTypeName.lastIndexOf(DocTypeUtils.COLON);
 		if (colonIndex != -1) {
 			docTypeName = docTypeName.substring(colonIndex + 1);
 		}
 
 		DocTypeUtils.loadDocTypes();
-		
+
 		for (DocType docType : docTypes) {
 			if (docTypeName.equals(docType.getDocType())) {
 				String envelopeNameSpace = docType.getNamespace();
