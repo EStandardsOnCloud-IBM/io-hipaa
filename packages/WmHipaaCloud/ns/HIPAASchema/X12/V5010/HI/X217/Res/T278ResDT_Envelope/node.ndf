@@ -917,7 +917,7 @@
                 <value name="field_dim">1</value>
                 <value name="wrapper_type">IData</value>
                 <value name="nillable">false</value>
-                <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response:Response</value>
                 <value name="form_qualified">false</value>
                 <value name="is_global">false</value>
                 <value name="is_soap_array_encoding_used">false</value>
@@ -936,7 +936,7 @@
                     <value name="field_dim">0</value>
                     <value name="wrapper_type">IData</value>
                     <value name="nillable">false</value>
-                    <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                    <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                     <value name="form_qualified">false</value>
                     <value name="is_global">true</value>
                     <array name="rec_fields" type="record" depth="1">
@@ -1008,7 +1008,7 @@
                           <value name="dataTypeVersion">dtVersion2</value>
                         </record>
                         <value name="nillable">false</value>
-                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                         <value name="form_qualified">true</value>
                         <value name="is_global">false</value>
                       </record>
@@ -1073,7 +1073,7 @@
                           <value name="dataTypeVersion">dtVersion2</value>
                         </record>
                         <value name="nillable">false</value>
-                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                         <value name="form_qualified">true</value>
                         <value name="is_global">false</value>
                       </record>
@@ -1138,7 +1138,7 @@
                           <value name="dataTypeVersion">dtVersion2</value>
                         </record>
                         <value name="nillable">false</value>
-                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                         <value name="form_qualified">true</value>
                         <value name="is_global">false</value>
                       </record>
@@ -1160,7 +1160,7 @@
                     <value name="field_dim">0</value>
                     <value name="wrapper_type">IData</value>
                     <value name="nillable">false</value>
-                    <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                    <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                     <value name="form_qualified">false</value>
                     <value name="is_global">true</value>
                     <array name="rec_fields" type="record" depth="1">
@@ -1232,7 +1232,7 @@
                           <value name="dataTypeVersion">dtVersion2</value>
                         </record>
                         <value name="nillable">false</value>
-                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                         <value name="form_qualified">true</value>
                         <value name="is_global">false</value>
                       </record>
@@ -1304,7 +1304,7 @@
                           <value name="dataTypeVersion">dtVersion2</value>
                         </record>
                         <value name="nillable">false</value>
-                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                         <value name="form_qualified">true</value>
                         <value name="is_global">false</value>
                       </record>
@@ -1369,7 +1369,7 @@
                           <value name="dataTypeVersion">dtVersion2</value>
                         </record>
                         <value name="nillable">false</value>
-                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                         <value name="form_qualified">true</value>
                         <value name="is_global">false</value>
                       </record>
@@ -1434,7 +1434,7 @@
                           <value name="dataTypeVersion">dtVersion2</value>
                         </record>
                         <value name="nillable">false</value>
-                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                         <value name="form_qualified">true</value>
                         <value name="is_global">false</value>
                       </record>
@@ -1499,7 +1499,7 @@
                           <value name="dataTypeVersion">dtVersion2</value>
                         </record>
                         <value name="nillable">false</value>
-                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                         <value name="form_qualified">true</value>
                         <value name="is_global">false</value>
                       </record>
@@ -1586,7 +1586,7 @@
                           <value name="dataTypeVersion">dtVersion2</value>
                         </record>
                         <value name="nillable">false</value>
-                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                         <value name="form_qualified">true</value>
                         <value name="is_global">false</value>
                       </record>
@@ -1608,7 +1608,7 @@
                     <value name="field_dim">0</value>
                     <value name="wrapper_type">IData</value>
                     <value name="nillable">false</value>
-                    <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                    <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                     <value name="form_qualified">false</value>
                     <value name="is_global">true</value>
                     <array name="rec_fields" type="record" depth="1">
@@ -1626,7 +1626,7 @@
                         <value name="field_dim">0</value>
                         <value name="wrapper_type">IData</value>
                         <value name="nillable">false</value>
-                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                         <value name="form_qualified">false</value>
                         <value name="is_global">false</value>
                         <array name="rec_fields" type="record" depth="1">
@@ -1691,7 +1691,7 @@
                               <value name="dataTypeVersion">dtVersion2</value>
                             </record>
                             <value name="nillable">false</value>
-                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                             <value name="form_qualified">true</value>
                             <value name="is_global">false</value>
                           </record>
@@ -1757,7 +1757,7 @@
                               <value name="dataTypeVersion">dtVersion2</value>
                             </record>
                             <value name="nillable">false</value>
-                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                             <value name="form_qualified">true</value>
                             <value name="is_global">false</value>
                           </record>
@@ -1829,7 +1829,7 @@
                               <value name="dataTypeVersion">dtVersion2</value>
                             </record>
                             <value name="nillable">false</value>
-                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                             <value name="form_qualified">true</value>
                             <value name="is_global">false</value>
                           </record>
@@ -1906,7 +1906,7 @@
                               <value name="dataTypeVersion">dtVersion2</value>
                             </record>
                             <value name="nillable">false</value>
-                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                             <value name="form_qualified">true</value>
                             <value name="is_global">false</value>
                           </record>
@@ -1929,7 +1929,7 @@
                         <value name="field_opt">true</value>
                         <value name="wrapper_type">IData</value>
                         <value name="nillable">false</value>
-                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                         <value name="form_qualified">false</value>
                         <value name="is_global">false</value>
                         <value name="is_soap_array_encoding_used">false</value>
@@ -2007,7 +2007,7 @@
                               <value name="dataTypeVersion">dtVersion2</value>
                             </record>
                             <value name="nillable">false</value>
-                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                             <value name="form_qualified">true</value>
                             <value name="is_global">false</value>
                           </record>
@@ -2073,7 +2073,7 @@
                               <value name="dataTypeVersion">dtVersion2</value>
                             </record>
                             <value name="nillable">false</value>
-                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                             <value name="form_qualified">true</value>
                             <value name="is_global">false</value>
                           </record>
@@ -2160,7 +2160,7 @@
                               <value name="dataTypeVersion">dtVersion2</value>
                             </record>
                             <value name="nillable">false</value>
-                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                             <value name="form_qualified">true</value>
                             <value name="is_global">false</value>
                           </record>
@@ -2247,7 +2247,7 @@
                               <value name="dataTypeVersion">dtVersion2</value>
                             </record>
                             <value name="nillable">false</value>
-                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                             <value name="form_qualified">true</value>
                             <value name="is_global">false</value>
                           </record>
@@ -2269,7 +2269,7 @@
                         <value name="field_dim">0</value>
                         <value name="wrapper_type">IData</value>
                         <value name="nillable">false</value>
-                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                         <value name="form_qualified">false</value>
                         <value name="is_global">false</value>
                         <array name="rec_fields" type="record" depth="1">
@@ -2287,7 +2287,7 @@
                             <value name="field_dim">0</value>
                             <value name="wrapper_type">IData</value>
                             <value name="nillable">false</value>
-                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                             <value name="form_qualified">false</value>
                             <value name="is_global">false</value>
                             <array name="rec_fields" type="record" depth="1">
@@ -2374,7 +2374,7 @@
                                   <value name="dataTypeVersion">dtVersion2</value>
                                 </record>
                                 <value name="nillable">false</value>
-                                <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                 <value name="form_qualified">true</value>
                                 <value name="is_global">false</value>
                               </record>
@@ -2451,7 +2451,7 @@
                                   <value name="dataTypeVersion">dtVersion2</value>
                                 </record>
                                 <value name="nillable">false</value>
-                                <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                 <value name="form_qualified">true</value>
                                 <value name="is_global">false</value>
                               </record>
@@ -2517,7 +2517,7 @@
                                   <value name="dataTypeVersion">dtVersion2</value>
                                 </record>
                                 <value name="nillable">false</value>
-                                <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                 <value name="form_qualified">true</value>
                                 <value name="is_global">false</value>
                               </record>
@@ -2583,7 +2583,7 @@
                                   <value name="dataTypeVersion">dtVersion2</value>
                                 </record>
                                 <value name="nillable">false</value>
-                                <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                 <value name="form_qualified">true</value>
                                 <value name="is_global">false</value>
                               </record>
@@ -2649,7 +2649,7 @@
                                   <value name="dataTypeVersion">dtVersion2</value>
                                 </record>
                                 <value name="nillable">false</value>
-                                <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                 <value name="form_qualified">true</value>
                                 <value name="is_global">false</value>
                               </record>
@@ -2715,7 +2715,7 @@
                                   <value name="dataTypeVersion">dtVersion2</value>
                                 </record>
                                 <value name="nillable">false</value>
-                                <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                 <value name="form_qualified">true</value>
                                 <value name="is_global">false</value>
                               </record>
@@ -2781,7 +2781,7 @@
                                   <value name="dataTypeVersion">dtVersion2</value>
                                 </record>
                                 <value name="nillable">false</value>
-                                <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                 <value name="form_qualified">true</value>
                                 <value name="is_global">false</value>
                               </record>
@@ -2873,7 +2873,7 @@
                                   <value name="dataTypeVersion">dtVersion2</value>
                                 </record>
                                 <value name="nillable">false</value>
-                                <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                 <value name="form_qualified">true</value>
                                 <value name="is_global">false</value>
                               </record>
@@ -2938,7 +2938,7 @@
                                   <value name="dataTypeVersion">dtVersion2</value>
                                 </record>
                                 <value name="nillable">false</value>
-                                <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                 <value name="form_qualified">true</value>
                                 <value name="is_global">false</value>
                               </record>
@@ -3004,7 +3004,7 @@
                                   <value name="dataTypeVersion">dtVersion2</value>
                                 </record>
                                 <value name="nillable">false</value>
-                                <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                 <value name="form_qualified">true</value>
                                 <value name="is_global">false</value>
                               </record>
@@ -3070,7 +3070,7 @@
                                   <value name="dataTypeVersion">dtVersion2</value>
                                 </record>
                                 <value name="nillable">false</value>
-                                <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                 <value name="form_qualified">true</value>
                                 <value name="is_global">false</value>
                               </record>
@@ -3136,7 +3136,7 @@
                                   <value name="dataTypeVersion">dtVersion2</value>
                                 </record>
                                 <value name="nillable">false</value>
-                                <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                 <value name="form_qualified">true</value>
                                 <value name="is_global">false</value>
                               </record>
@@ -3159,7 +3159,7 @@
                             <value name="field_opt">true</value>
                             <value name="wrapper_type">IData</value>
                             <value name="nillable">false</value>
-                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                             <value name="form_qualified">false</value>
                             <value name="is_global">false</value>
                             <array name="rec_fields" type="record" depth="1">
@@ -3231,7 +3231,7 @@
                                   <value name="dataTypeVersion">dtVersion2</value>
                                 </record>
                                 <value name="nillable">false</value>
-                                <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                 <value name="form_qualified">true</value>
                                 <value name="is_global">false</value>
                               </record>
@@ -3297,7 +3297,7 @@
                                   <value name="dataTypeVersion">dtVersion2</value>
                                 </record>
                                 <value name="nillable">false</value>
-                                <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                 <value name="form_qualified">true</value>
                                 <value name="is_global">false</value>
                               </record>
@@ -3385,7 +3385,7 @@
                                   <value name="dataTypeVersion">dtVersion2</value>
                                 </record>
                                 <value name="nillable">false</value>
-                                <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                 <value name="form_qualified">true</value>
                                 <value name="is_global">false</value>
                               </record>
@@ -3451,7 +3451,7 @@
                                   <value name="dataTypeVersion">dtVersion2</value>
                                 </record>
                                 <value name="nillable">false</value>
-                                <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                 <value name="form_qualified">true</value>
                                 <value name="is_global">false</value>
                               </record>
@@ -3544,7 +3544,7 @@
                                   <value name="dataTypeVersion">dtVersion2</value>
                                 </record>
                                 <value name="nillable">false</value>
-                                <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                 <value name="form_qualified">true</value>
                                 <value name="is_global">false</value>
                               </record>
@@ -3610,7 +3610,7 @@
                                   <value name="dataTypeVersion">dtVersion2</value>
                                 </record>
                                 <value name="nillable">false</value>
-                                <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                 <value name="form_qualified">true</value>
                                 <value name="is_global">false</value>
                               </record>
@@ -3703,7 +3703,7 @@
                                   <value name="dataTypeVersion">dtVersion2</value>
                                 </record>
                                 <value name="nillable">false</value>
-                                <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                 <value name="form_qualified">true</value>
                                 <value name="is_global">false</value>
                               </record>
@@ -3769,7 +3769,7 @@
                                   <value name="dataTypeVersion">dtVersion2</value>
                                 </record>
                                 <value name="nillable">false</value>
-                                <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                 <value name="form_qualified">true</value>
                                 <value name="is_global">false</value>
                               </record>
@@ -3835,7 +3835,7 @@
                                   <value name="dataTypeVersion">dtVersion2</value>
                                 </record>
                                 <value name="nillable">false</value>
-                                <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                 <value name="form_qualified">true</value>
                                 <value name="is_global">false</value>
                               </record>
@@ -3858,7 +3858,7 @@
                             <value name="field_opt">true</value>
                             <value name="wrapper_type">IData</value>
                             <value name="nillable">false</value>
-                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                             <value name="form_qualified">false</value>
                             <value name="is_global">false</value>
                             <value name="is_soap_array_encoding_used">false</value>
@@ -3931,7 +3931,7 @@
                                   <value name="dataTypeVersion">dtVersion2</value>
                                 </record>
                                 <value name="nillable">false</value>
-                                <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                 <value name="form_qualified">true</value>
                                 <value name="is_global">false</value>
                               </record>
@@ -3997,7 +3997,7 @@
                                   <value name="dataTypeVersion">dtVersion2</value>
                                 </record>
                                 <value name="nillable">false</value>
-                                <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                 <value name="form_qualified">true</value>
                                 <value name="is_global">false</value>
                               </record>
@@ -4084,7 +4084,7 @@
                                   <value name="dataTypeVersion">dtVersion2</value>
                                 </record>
                                 <value name="nillable">false</value>
-                                <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                 <value name="form_qualified">true</value>
                                 <value name="is_global">false</value>
                               </record>
@@ -4166,7 +4166,7 @@
                                   <value name="dataTypeVersion">dtVersion2</value>
                                 </record>
                                 <value name="nillable">false</value>
-                                <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                 <value name="form_qualified">true</value>
                                 <value name="is_global">false</value>
                               </record>
@@ -4193,7 +4193,7 @@
                         <value name="field_opt">true</value>
                         <value name="wrapper_type">IData</value>
                         <value name="nillable">false</value>
-                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                         <value name="form_qualified">false</value>
                         <value name="is_global">false</value>
                         <array name="rec_fields" type="record" depth="1">
@@ -4211,7 +4211,7 @@
                             <value name="field_dim">0</value>
                             <value name="wrapper_type">IData</value>
                             <value name="nillable">false</value>
-                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                             <value name="form_qualified">false</value>
                             <value name="is_global">false</value>
                             <array name="rec_fields" type="record" depth="1">
@@ -4276,7 +4276,7 @@
                                   <value name="dataTypeVersion">dtVersion2</value>
                                 </record>
                                 <value name="nillable">false</value>
-                                <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                 <value name="form_qualified">true</value>
                                 <value name="is_global">false</value>
                               </record>
@@ -4341,7 +4341,7 @@
                                   <value name="dataTypeVersion">dtVersion2</value>
                                 </record>
                                 <value name="nillable">false</value>
-                                <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                 <value name="form_qualified">true</value>
                                 <value name="is_global">false</value>
                               </record>
@@ -4413,7 +4413,7 @@
                                   <value name="dataTypeVersion">dtVersion2</value>
                                 </record>
                                 <value name="nillable">false</value>
-                                <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                 <value name="form_qualified">true</value>
                                 <value name="is_global">false</value>
                               </record>
@@ -4490,7 +4490,7 @@
                                   <value name="dataTypeVersion">dtVersion2</value>
                                 </record>
                                 <value name="nillable">false</value>
-                                <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                 <value name="form_qualified">true</value>
                                 <value name="is_global">false</value>
                               </record>
@@ -4512,7 +4512,7 @@
                             <value name="field_dim">1</value>
                             <value name="wrapper_type">IData</value>
                             <value name="nillable">false</value>
-                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                             <value name="form_qualified">false</value>
                             <value name="is_global">false</value>
                             <value name="is_soap_array_encoding_used">false</value>
@@ -4531,7 +4531,7 @@
                                 <value name="field_dim">0</value>
                                 <value name="wrapper_type">IData</value>
                                 <value name="nillable">false</value>
-                                <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                 <value name="form_qualified">false</value>
                                 <value name="is_global">false</value>
                                 <array name="rec_fields" type="record" depth="1">
@@ -4608,7 +4608,7 @@
                                       <value name="dataTypeVersion">dtVersion2</value>
                                     </record>
                                     <value name="nillable">false</value>
-                                    <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                    <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                     <value name="form_qualified">true</value>
                                     <value name="is_global">false</value>
                                   </record>
@@ -4685,7 +4685,7 @@
                                       <value name="dataTypeVersion">dtVersion2</value>
                                     </record>
                                     <value name="nillable">false</value>
-                                    <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                    <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                     <value name="form_qualified">true</value>
                                     <value name="is_global">false</value>
                                   </record>
@@ -4751,7 +4751,7 @@
                                       <value name="dataTypeVersion">dtVersion2</value>
                                     </record>
                                     <value name="nillable">false</value>
-                                    <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                    <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                     <value name="form_qualified">true</value>
                                     <value name="is_global">false</value>
                                   </record>
@@ -4817,7 +4817,7 @@
                                       <value name="dataTypeVersion">dtVersion2</value>
                                     </record>
                                     <value name="nillable">false</value>
-                                    <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                    <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                     <value name="form_qualified">true</value>
                                     <value name="is_global">false</value>
                                   </record>
@@ -4883,7 +4883,7 @@
                                       <value name="dataTypeVersion">dtVersion2</value>
                                     </record>
                                     <value name="nillable">false</value>
-                                    <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                    <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                     <value name="form_qualified">true</value>
                                     <value name="is_global">false</value>
                                   </record>
@@ -4949,7 +4949,7 @@
                                       <value name="dataTypeVersion">dtVersion2</value>
                                     </record>
                                     <value name="nillable">false</value>
-                                    <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                    <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                     <value name="form_qualified">true</value>
                                     <value name="is_global">false</value>
                                   </record>
@@ -5015,7 +5015,7 @@
                                       <value name="dataTypeVersion">dtVersion2</value>
                                     </record>
                                     <value name="nillable">false</value>
-                                    <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                    <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                     <value name="form_qualified">true</value>
                                     <value name="is_global">false</value>
                                   </record>
@@ -5102,7 +5102,7 @@
                                       <value name="dataTypeVersion">dtVersion2</value>
                                     </record>
                                     <value name="nillable">false</value>
-                                    <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                    <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                     <value name="form_qualified">true</value>
                                     <value name="is_global">false</value>
                                   </record>
@@ -5167,7 +5167,7 @@
                                       <value name="dataTypeVersion">dtVersion2</value>
                                     </record>
                                     <value name="nillable">false</value>
-                                    <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                    <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                     <value name="form_qualified">true</value>
                                     <value name="is_global">false</value>
                                   </record>
@@ -5233,7 +5233,7 @@
                                       <value name="dataTypeVersion">dtVersion2</value>
                                     </record>
                                     <value name="nillable">false</value>
-                                    <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                    <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                     <value name="form_qualified">true</value>
                                     <value name="is_global">false</value>
                                   </record>
@@ -5299,7 +5299,7 @@
                                       <value name="dataTypeVersion">dtVersion2</value>
                                     </record>
                                     <value name="nillable">false</value>
-                                    <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                    <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                     <value name="form_qualified">true</value>
                                     <value name="is_global">false</value>
                                   </record>
@@ -5365,7 +5365,7 @@
                                       <value name="dataTypeVersion">dtVersion2</value>
                                     </record>
                                     <value name="nillable">false</value>
-                                    <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                    <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                     <value name="form_qualified">true</value>
                                     <value name="is_global">false</value>
                                   </record>
@@ -5388,7 +5388,7 @@
                                 <value name="field_opt">true</value>
                                 <value name="wrapper_type">IData</value>
                                 <value name="nillable">false</value>
-                                <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                 <value name="form_qualified">false</value>
                                 <value name="is_global">false</value>
                                 <value name="is_soap_array_encoding_used">false</value>
@@ -5496,7 +5496,7 @@
                                       <value name="dataTypeVersion">dtVersion2</value>
                                     </record>
                                     <value name="nillable">false</value>
-                                    <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                    <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                     <value name="form_qualified">true</value>
                                     <value name="is_global">false</value>
                                   </record>
@@ -5561,7 +5561,7 @@
                                       <value name="dataTypeVersion">dtVersion2</value>
                                     </record>
                                     <value name="nillable">false</value>
-                                    <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                    <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                     <value name="form_qualified">true</value>
                                     <value name="is_global">false</value>
                                   </record>
@@ -5627,7 +5627,7 @@
                                       <value name="dataTypeVersion">dtVersion2</value>
                                     </record>
                                     <value name="nillable">false</value>
-                                    <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                    <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                     <value name="form_qualified">true</value>
                                     <value name="is_global">false</value>
                                   </record>
@@ -5681,7 +5681,7 @@
                                       <value name="dataTypeVersion">dtVersion2</value>
                                     </record>
                                     <value name="nillable">false</value>
-                                    <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                    <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                     <value name="form_qualified">true</value>
                                     <value name="is_global">false</value>
                                   </record>
@@ -5704,7 +5704,7 @@
                                 <value name="field_opt">true</value>
                                 <value name="wrapper_type">IData</value>
                                 <value name="nillable">false</value>
-                                <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                 <value name="form_qualified">false</value>
                                 <value name="is_global">false</value>
                                 <value name="is_soap_array_encoding_used">false</value>
@@ -5777,7 +5777,7 @@
                                       <value name="dataTypeVersion">dtVersion2</value>
                                     </record>
                                     <value name="nillable">false</value>
-                                    <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                    <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                     <value name="form_qualified">true</value>
                                     <value name="is_global">false</value>
                                   </record>
@@ -5843,7 +5843,7 @@
                                       <value name="dataTypeVersion">dtVersion2</value>
                                     </record>
                                     <value name="nillable">false</value>
-                                    <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                    <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                     <value name="form_qualified">true</value>
                                     <value name="is_global">false</value>
                                   </record>
@@ -5970,7 +5970,7 @@
                                       <value name="dataTypeVersion">dtVersion2</value>
                                     </record>
                                     <value name="nillable">false</value>
-                                    <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                    <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                     <value name="form_qualified">true</value>
                                     <value name="is_global">false</value>
                                   </record>
@@ -6052,7 +6052,7 @@
                                       <value name="dataTypeVersion">dtVersion2</value>
                                     </record>
                                     <value name="nillable">false</value>
-                                    <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                    <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                     <value name="form_qualified">true</value>
                                     <value name="is_global">false</value>
                                   </record>
@@ -6075,7 +6075,7 @@
                                 <value name="field_opt">true</value>
                                 <value name="wrapper_type">IData</value>
                                 <value name="nillable">false</value>
-                                <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                 <value name="form_qualified">false</value>
                                 <value name="is_global">false</value>
                                 <array name="rec_fields" type="record" depth="1">
@@ -6197,7 +6197,7 @@
                                       <value name="dataTypeVersion">dtVersion2</value>
                                     </record>
                                     <value name="nillable">false</value>
-                                    <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                    <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                     <value name="form_qualified">true</value>
                                     <value name="is_global">false</value>
                                   </record>
@@ -6270,7 +6270,7 @@
                                       <value name="dataTypeVersion">dtVersion2</value>
                                     </record>
                                     <value name="nillable">false</value>
-                                    <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                    <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                     <value name="form_qualified">true</value>
                                     <value name="is_global">false</value>
                                   </record>
@@ -6336,7 +6336,7 @@
                                       <value name="dataTypeVersion">dtVersion2</value>
                                     </record>
                                     <value name="nillable">false</value>
-                                    <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                    <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                     <value name="form_qualified">true</value>
                                     <value name="is_global">false</value>
                                   </record>
@@ -6402,7 +6402,7 @@
                                       <value name="dataTypeVersion">dtVersion2</value>
                                     </record>
                                     <value name="nillable">false</value>
-                                    <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                    <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                     <value name="form_qualified">true</value>
                                     <value name="is_global">false</value>
                                   </record>
@@ -6456,7 +6456,7 @@
                                       <value name="dataTypeVersion">dtVersion2</value>
                                     </record>
                                     <value name="nillable">false</value>
-                                    <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                    <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                     <value name="form_qualified">true</value>
                                     <value name="is_global">false</value>
                                   </record>
@@ -6522,7 +6522,7 @@
                                       <value name="dataTypeVersion">dtVersion2</value>
                                     </record>
                                     <value name="nillable">false</value>
-                                    <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                    <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                     <value name="form_qualified">true</value>
                                     <value name="is_global">false</value>
                                   </record>
@@ -6549,7 +6549,7 @@
                             <value name="field_opt">true</value>
                             <value name="wrapper_type">IData</value>
                             <value name="nillable">false</value>
-                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                             <value name="form_qualified">false</value>
                             <value name="is_global">false</value>
                             <array name="rec_fields" type="record" depth="1">
@@ -6567,7 +6567,7 @@
                                 <value name="field_dim">0</value>
                                 <value name="wrapper_type">IData</value>
                                 <value name="nillable">false</value>
-                                <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                 <value name="form_qualified">false</value>
                                 <value name="is_global">false</value>
                                 <array name="rec_fields" type="record" depth="1">
@@ -6632,7 +6632,7 @@
                                       <value name="dataTypeVersion">dtVersion2</value>
                                     </record>
                                     <value name="nillable">false</value>
-                                    <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                    <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                     <value name="form_qualified">true</value>
                                     <value name="is_global">false</value>
                                   </record>
@@ -6697,7 +6697,7 @@
                                       <value name="dataTypeVersion">dtVersion2</value>
                                     </record>
                                     <value name="nillable">false</value>
-                                    <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                    <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                     <value name="form_qualified">true</value>
                                     <value name="is_global">false</value>
                                   </record>
@@ -6769,7 +6769,7 @@
                                       <value name="dataTypeVersion">dtVersion2</value>
                                     </record>
                                     <value name="nillable">false</value>
-                                    <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                    <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                     <value name="form_qualified">true</value>
                                     <value name="is_global">false</value>
                                   </record>
@@ -6846,7 +6846,7 @@
                                       <value name="dataTypeVersion">dtVersion2</value>
                                     </record>
                                     <value name="nillable">false</value>
-                                    <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                    <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                     <value name="form_qualified">true</value>
                                     <value name="is_global">false</value>
                                   </record>
@@ -6868,7 +6868,7 @@
                                 <value name="field_dim">0</value>
                                 <value name="wrapper_type">IData</value>
                                 <value name="nillable">false</value>
-                                <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                 <value name="form_qualified">false</value>
                                 <value name="is_global">false</value>
                                 <array name="rec_fields" type="record" depth="1">
@@ -6886,7 +6886,7 @@
                                     <value name="field_dim">0</value>
                                     <value name="wrapper_type">IData</value>
                                     <value name="nillable">false</value>
-                                    <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                    <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                     <value name="form_qualified">false</value>
                                     <value name="is_global">false</value>
                                     <array name="rec_fields" type="record" depth="1">
@@ -6958,7 +6958,7 @@
                                           <value name="dataTypeVersion">dtVersion2</value>
                                         </record>
                                         <value name="nillable">false</value>
-                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                         <value name="form_qualified">true</value>
                                         <value name="is_global">false</value>
                                       </record>
@@ -7030,7 +7030,7 @@
                                           <value name="dataTypeVersion">dtVersion2</value>
                                         </record>
                                         <value name="nillable">false</value>
-                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                         <value name="form_qualified">true</value>
                                         <value name="is_global">false</value>
                                       </record>
@@ -7096,7 +7096,7 @@
                                           <value name="dataTypeVersion">dtVersion2</value>
                                         </record>
                                         <value name="nillable">false</value>
-                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                         <value name="form_qualified">true</value>
                                         <value name="is_global">false</value>
                                       </record>
@@ -7162,7 +7162,7 @@
                                           <value name="dataTypeVersion">dtVersion2</value>
                                         </record>
                                         <value name="nillable">false</value>
-                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                         <value name="form_qualified">true</value>
                                         <value name="is_global">false</value>
                                       </record>
@@ -7228,7 +7228,7 @@
                                           <value name="dataTypeVersion">dtVersion2</value>
                                         </record>
                                         <value name="nillable">false</value>
-                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                         <value name="form_qualified">true</value>
                                         <value name="is_global">false</value>
                                       </record>
@@ -7294,7 +7294,7 @@
                                           <value name="dataTypeVersion">dtVersion2</value>
                                         </record>
                                         <value name="nillable">false</value>
-                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                         <value name="form_qualified">true</value>
                                         <value name="is_global">false</value>
                                       </record>
@@ -7360,7 +7360,7 @@
                                           <value name="dataTypeVersion">dtVersion2</value>
                                         </record>
                                         <value name="nillable">false</value>
-                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                         <value name="form_qualified">true</value>
                                         <value name="is_global">false</value>
                                       </record>
@@ -7437,7 +7437,7 @@
                                           <value name="dataTypeVersion">dtVersion2</value>
                                         </record>
                                         <value name="nillable">false</value>
-                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                         <value name="form_qualified">true</value>
                                         <value name="is_global">false</value>
                                       </record>
@@ -7502,7 +7502,7 @@
                                           <value name="dataTypeVersion">dtVersion2</value>
                                         </record>
                                         <value name="nillable">false</value>
-                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                         <value name="form_qualified">true</value>
                                         <value name="is_global">false</value>
                                       </record>
@@ -7568,7 +7568,7 @@
                                           <value name="dataTypeVersion">dtVersion2</value>
                                         </record>
                                         <value name="nillable">false</value>
-                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                         <value name="form_qualified">true</value>
                                         <value name="is_global">false</value>
                                       </record>
@@ -7634,7 +7634,7 @@
                                           <value name="dataTypeVersion">dtVersion2</value>
                                         </record>
                                         <value name="nillable">false</value>
-                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                         <value name="form_qualified">true</value>
                                         <value name="is_global">false</value>
                                       </record>
@@ -7700,7 +7700,7 @@
                                           <value name="dataTypeVersion">dtVersion2</value>
                                         </record>
                                         <value name="nillable">false</value>
-                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                         <value name="form_qualified">true</value>
                                         <value name="is_global">false</value>
                                       </record>
@@ -7723,7 +7723,7 @@
                                     <value name="field_opt">true</value>
                                     <value name="wrapper_type">IData</value>
                                     <value name="nillable">false</value>
-                                    <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                    <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                     <value name="form_qualified">false</value>
                                     <value name="is_global">false</value>
                                     <value name="is_soap_array_encoding_used">false</value>
@@ -7846,7 +7846,7 @@
                                           <value name="dataTypeVersion">dtVersion2</value>
                                         </record>
                                         <value name="nillable">false</value>
-                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                         <value name="form_qualified">true</value>
                                         <value name="is_global">false</value>
                                       </record>
@@ -7911,7 +7911,7 @@
                                           <value name="dataTypeVersion">dtVersion2</value>
                                         </record>
                                         <value name="nillable">false</value>
-                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                         <value name="form_qualified">true</value>
                                         <value name="is_global">false</value>
                                       </record>
@@ -7977,7 +7977,7 @@
                                           <value name="dataTypeVersion">dtVersion2</value>
                                         </record>
                                         <value name="nillable">false</value>
-                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                         <value name="form_qualified">true</value>
                                         <value name="is_global">false</value>
                                       </record>
@@ -8031,7 +8031,7 @@
                                           <value name="dataTypeVersion">dtVersion2</value>
                                         </record>
                                         <value name="nillable">false</value>
-                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                         <value name="form_qualified">true</value>
                                         <value name="is_global">false</value>
                                       </record>
@@ -8054,7 +8054,7 @@
                                     <value name="field_opt">true</value>
                                     <value name="wrapper_type">IData</value>
                                     <value name="nillable">false</value>
-                                    <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                    <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                     <value name="form_qualified">false</value>
                                     <value name="is_global">false</value>
                                     <array name="rec_fields" type="record" depth="1">
@@ -8119,7 +8119,7 @@
                                           <value name="dataTypeVersion">dtVersion2</value>
                                         </record>
                                         <value name="nillable">false</value>
-                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                         <value name="form_qualified">true</value>
                                         <value name="is_global">false</value>
                                       </record>
@@ -8185,7 +8185,7 @@
                                           <value name="dataTypeVersion">dtVersion2</value>
                                         </record>
                                         <value name="nillable">false</value>
-                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                         <value name="form_qualified">true</value>
                                         <value name="is_global">false</value>
                                       </record>
@@ -8208,7 +8208,7 @@
                                     <value name="field_opt">true</value>
                                     <value name="wrapper_type">IData</value>
                                     <value name="nillable">false</value>
-                                    <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                    <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                     <value name="form_qualified">false</value>
                                     <value name="is_global">false</value>
                                     <array name="rec_fields" type="record" depth="1">
@@ -8273,7 +8273,7 @@
                                           <value name="dataTypeVersion">dtVersion2</value>
                                         </record>
                                         <value name="nillable">false</value>
-                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                         <value name="form_qualified">true</value>
                                         <value name="is_global">false</value>
                                       </record>
@@ -8339,7 +8339,7 @@
                                           <value name="dataTypeVersion">dtVersion2</value>
                                         </record>
                                         <value name="nillable">false</value>
-                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                         <value name="form_qualified">true</value>
                                         <value name="is_global">false</value>
                                       </record>
@@ -8405,7 +8405,7 @@
                                           <value name="dataTypeVersion">dtVersion2</value>
                                         </record>
                                         <value name="nillable">false</value>
-                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                         <value name="form_qualified">true</value>
                                         <value name="is_global">false</value>
                                       </record>
@@ -8471,7 +8471,7 @@
                                           <value name="dataTypeVersion">dtVersion2</value>
                                         </record>
                                         <value name="nillable">false</value>
-                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                         <value name="form_qualified">true</value>
                                         <value name="is_global">false</value>
                                       </record>
@@ -8537,7 +8537,7 @@
                                           <value name="dataTypeVersion">dtVersion2</value>
                                         </record>
                                         <value name="nillable">false</value>
-                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                         <value name="form_qualified">true</value>
                                         <value name="is_global">false</value>
                                       </record>
@@ -8603,7 +8603,7 @@
                                           <value name="dataTypeVersion">dtVersion2</value>
                                         </record>
                                         <value name="nillable">false</value>
-                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                         <value name="form_qualified">true</value>
                                         <value name="is_global">false</value>
                                       </record>
@@ -8669,7 +8669,7 @@
                                           <value name="dataTypeVersion">dtVersion2</value>
                                         </record>
                                         <value name="nillable">false</value>
-                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                         <value name="form_qualified">true</value>
                                         <value name="is_global">false</value>
                                       </record>
@@ -8692,7 +8692,7 @@
                                     <value name="field_opt">true</value>
                                     <value name="wrapper_type">IData</value>
                                     <value name="nillable">false</value>
-                                    <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                    <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                     <value name="form_qualified">false</value>
                                     <value name="is_global">false</value>
                                     <value name="is_soap_array_encoding_used">false</value>
@@ -8765,7 +8765,7 @@
                                           <value name="dataTypeVersion">dtVersion2</value>
                                         </record>
                                         <value name="nillable">false</value>
-                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                         <value name="form_qualified">true</value>
                                         <value name="is_global">false</value>
                                       </record>
@@ -8831,7 +8831,7 @@
                                           <value name="dataTypeVersion">dtVersion2</value>
                                         </record>
                                         <value name="nillable">false</value>
-                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                         <value name="form_qualified">true</value>
                                         <value name="is_global">false</value>
                                       </record>
@@ -8978,7 +8978,7 @@
                                           <value name="dataTypeVersion">dtVersion2</value>
                                         </record>
                                         <value name="nillable">false</value>
-                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                         <value name="form_qualified">true</value>
                                         <value name="is_global">false</value>
                                       </record>
@@ -9055,7 +9055,7 @@
                                           <value name="dataTypeVersion">dtVersion2</value>
                                         </record>
                                         <value name="nillable">false</value>
-                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                         <value name="form_qualified">true</value>
                                         <value name="is_global">false</value>
                                       </record>
@@ -9078,7 +9078,7 @@
                                     <value name="field_opt">true</value>
                                     <value name="wrapper_type">IData</value>
                                     <value name="nillable">false</value>
-                                    <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                    <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                     <value name="form_qualified">false</value>
                                     <value name="is_global">false</value>
                                     <array name="rec_fields" type="record" depth="1">
@@ -9150,7 +9150,7 @@
                                           <value name="dataTypeVersion">dtVersion2</value>
                                         </record>
                                         <value name="nillable">false</value>
-                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                         <value name="form_qualified">true</value>
                                         <value name="is_global">false</value>
                                       </record>
@@ -9215,7 +9215,7 @@
                                           <value name="dataTypeVersion">dtVersion2</value>
                                         </record>
                                         <value name="nillable">false</value>
-                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                         <value name="form_qualified">true</value>
                                         <value name="is_global">false</value>
                                       </record>
@@ -9298,7 +9298,7 @@
                                           <value name="dataTypeVersion">dtVersion2</value>
                                         </record>
                                         <value name="nillable">false</value>
-                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                         <value name="form_qualified">true</value>
                                         <value name="is_global">false</value>
                                       </record>
@@ -9364,7 +9364,7 @@
                                           <value name="dataTypeVersion">dtVersion2</value>
                                         </record>
                                         <value name="nillable">false</value>
-                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                         <value name="form_qualified">true</value>
                                         <value name="is_global">false</value>
                                       </record>
@@ -9418,7 +9418,7 @@
                                           <value name="dataTypeVersion">dtVersion2</value>
                                         </record>
                                         <value name="nillable">false</value>
-                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                         <value name="form_qualified">true</value>
                                         <value name="is_global">false</value>
                                       </record>
@@ -9484,7 +9484,7 @@
                                           <value name="dataTypeVersion">dtVersion2</value>
                                         </record>
                                         <value name="nillable">false</value>
-                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                         <value name="form_qualified">true</value>
                                         <value name="is_global">false</value>
                                       </record>
@@ -9550,7 +9550,7 @@
                                           <value name="dataTypeVersion">dtVersion2</value>
                                         </record>
                                         <value name="nillable">false</value>
-                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                         <value name="form_qualified">true</value>
                                         <value name="is_global">false</value>
                                       </record>
@@ -9616,7 +9616,7 @@
                                           <value name="dataTypeVersion">dtVersion2</value>
                                         </record>
                                         <value name="nillable">false</value>
-                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                         <value name="form_qualified">true</value>
                                         <value name="is_global">false</value>
                                       </record>
@@ -9682,7 +9682,7 @@
                                           <value name="dataTypeVersion">dtVersion2</value>
                                         </record>
                                         <value name="nillable">false</value>
-                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                         <value name="form_qualified">true</value>
                                         <value name="is_global">false</value>
                                       </record>
@@ -9748,7 +9748,7 @@
                                           <value name="dataTypeVersion">dtVersion2</value>
                                         </record>
                                         <value name="nillable">false</value>
-                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                         <value name="form_qualified">true</value>
                                         <value name="is_global">false</value>
                                       </record>
@@ -9814,7 +9814,7 @@
                                           <value name="dataTypeVersion">dtVersion2</value>
                                         </record>
                                         <value name="nillable">false</value>
-                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                         <value name="form_qualified">true</value>
                                         <value name="is_global">false</value>
                                       </record>
@@ -9837,7 +9837,7 @@
                                     <value name="field_opt">true</value>
                                     <value name="wrapper_type">IData</value>
                                     <value name="nillable">false</value>
-                                    <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                    <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                     <value name="form_qualified">false</value>
                                     <value name="is_global">false</value>
                                     <array name="rec_fields" type="record" depth="1">
@@ -9909,7 +9909,7 @@
                                           <value name="dataTypeVersion">dtVersion2</value>
                                         </record>
                                         <value name="nillable">false</value>
-                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                         <value name="form_qualified">true</value>
                                         <value name="is_global">false</value>
                                       </record>
@@ -9981,7 +9981,7 @@
                                           <value name="dataTypeVersion">dtVersion2</value>
                                         </record>
                                         <value name="nillable">false</value>
-                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                         <value name="form_qualified">true</value>
                                         <value name="is_global">false</value>
                                       </record>
@@ -10047,7 +10047,7 @@
                                           <value name="dataTypeVersion">dtVersion2</value>
                                         </record>
                                         <value name="nillable">false</value>
-                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                         <value name="form_qualified">true</value>
                                         <value name="is_global">false</value>
                                       </record>
@@ -10113,7 +10113,7 @@
                                           <value name="dataTypeVersion">dtVersion2</value>
                                         </record>
                                         <value name="nillable">false</value>
-                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                         <value name="form_qualified">true</value>
                                         <value name="is_global">false</value>
                                       </record>
@@ -10179,7 +10179,7 @@
                                           <value name="dataTypeVersion">dtVersion2</value>
                                         </record>
                                         <value name="nillable">false</value>
-                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                         <value name="form_qualified">true</value>
                                         <value name="is_global">false</value>
                                       </record>
@@ -10233,7 +10233,7 @@
                                           <value name="dataTypeVersion">dtVersion2</value>
                                         </record>
                                         <value name="nillable">false</value>
-                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                         <value name="form_qualified">true</value>
                                         <value name="is_global">false</value>
                                       </record>
@@ -10299,7 +10299,7 @@
                                           <value name="dataTypeVersion">dtVersion2</value>
                                         </record>
                                         <value name="nillable">false</value>
-                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                         <value name="form_qualified">true</value>
                                         <value name="is_global">false</value>
                                       </record>
@@ -10391,7 +10391,7 @@
                                           <value name="dataTypeVersion">dtVersion2</value>
                                         </record>
                                         <value name="nillable">false</value>
-                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                         <value name="form_qualified">true</value>
                                         <value name="is_global">false</value>
                                       </record>
@@ -10457,7 +10457,7 @@
                                           <value name="dataTypeVersion">dtVersion2</value>
                                         </record>
                                         <value name="nillable">false</value>
-                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                         <value name="form_qualified">true</value>
                                         <value name="is_global">false</value>
                                       </record>
@@ -10523,7 +10523,7 @@
                                           <value name="dataTypeVersion">dtVersion2</value>
                                         </record>
                                         <value name="nillable">false</value>
-                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                         <value name="form_qualified">true</value>
                                         <value name="is_global">false</value>
                                       </record>
@@ -10589,7 +10589,7 @@
                                           <value name="dataTypeVersion">dtVersion2</value>
                                         </record>
                                         <value name="nillable">false</value>
-                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                         <value name="form_qualified">true</value>
                                         <value name="is_global">false</value>
                                       </record>
@@ -10655,7 +10655,7 @@
                                           <value name="dataTypeVersion">dtVersion2</value>
                                         </record>
                                         <value name="nillable">false</value>
-                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                         <value name="form_qualified">true</value>
                                         <value name="is_global">false</value>
                                       </record>
@@ -10721,7 +10721,7 @@
                                           <value name="dataTypeVersion">dtVersion2</value>
                                         </record>
                                         <value name="nillable">false</value>
-                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                         <value name="form_qualified">true</value>
                                         <value name="is_global">false</value>
                                       </record>
@@ -10787,7 +10787,7 @@
                                           <value name="dataTypeVersion">dtVersion2</value>
                                         </record>
                                         <value name="nillable">false</value>
-                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                         <value name="form_qualified">true</value>
                                         <value name="is_global">false</value>
                                       </record>
@@ -10853,7 +10853,7 @@
                                           <value name="dataTypeVersion">dtVersion2</value>
                                         </record>
                                         <value name="nillable">false</value>
-                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                         <value name="form_qualified">true</value>
                                         <value name="is_global">false</value>
                                       </record>
@@ -10919,7 +10919,7 @@
                                           <value name="dataTypeVersion">dtVersion2</value>
                                         </record>
                                         <value name="nillable">false</value>
-                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                         <value name="form_qualified">true</value>
                                         <value name="is_global">false</value>
                                       </record>
@@ -10985,7 +10985,7 @@
                                           <value name="dataTypeVersion">dtVersion2</value>
                                         </record>
                                         <value name="nillable">false</value>
-                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                         <value name="form_qualified">true</value>
                                         <value name="is_global">false</value>
                                       </record>
@@ -11012,7 +11012,7 @@
                                 <value name="field_opt">true</value>
                                 <value name="wrapper_type">IData</value>
                                 <value name="nillable">false</value>
-                                <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                 <value name="form_qualified">false</value>
                                 <value name="is_global">false</value>
                                 <array name="rec_fields" type="record" depth="1">
@@ -11030,7 +11030,7 @@
                                     <value name="field_dim">0</value>
                                     <value name="wrapper_type">IData</value>
                                     <value name="nillable">false</value>
-                                    <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                    <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                     <value name="form_qualified">false</value>
                                     <value name="is_global">false</value>
                                     <array name="rec_fields" type="record" depth="1">
@@ -11095,7 +11095,7 @@
                                           <value name="dataTypeVersion">dtVersion2</value>
                                         </record>
                                         <value name="nillable">false</value>
-                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                         <value name="form_qualified">true</value>
                                         <value name="is_global">false</value>
                                       </record>
@@ -11160,7 +11160,7 @@
                                           <value name="dataTypeVersion">dtVersion2</value>
                                         </record>
                                         <value name="nillable">false</value>
-                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                         <value name="form_qualified">true</value>
                                         <value name="is_global">false</value>
                                       </record>
@@ -11232,7 +11232,7 @@
                                           <value name="dataTypeVersion">dtVersion2</value>
                                         </record>
                                         <value name="nillable">false</value>
-                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                         <value name="form_qualified">true</value>
                                         <value name="is_global">false</value>
                                       </record>
@@ -11309,7 +11309,7 @@
                                           <value name="dataTypeVersion">dtVersion2</value>
                                         </record>
                                         <value name="nillable">false</value>
-                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                         <value name="form_qualified">true</value>
                                         <value name="is_global">false</value>
                                       </record>
@@ -11331,7 +11331,7 @@
                                     <value name="field_dim">0</value>
                                     <value name="wrapper_type">IData</value>
                                     <value name="nillable">false</value>
-                                    <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                    <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                     <value name="form_qualified">false</value>
                                     <value name="is_global">false</value>
                                     <array name="rec_fields" type="record" depth="1">
@@ -11349,7 +11349,7 @@
                                         <value name="field_dim">0</value>
                                         <value name="wrapper_type">IData</value>
                                         <value name="nillable">false</value>
-                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                         <value name="form_qualified">false</value>
                                         <value name="is_global">false</value>
                                         <array name="rec_fields" type="record" depth="1">
@@ -11421,7 +11421,7 @@
                                               <value name="dataTypeVersion">dtVersion2</value>
                                             </record>
                                             <value name="nillable">false</value>
-                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                             <value name="form_qualified">true</value>
                                             <value name="is_global">false</value>
                                           </record>
@@ -11493,7 +11493,7 @@
                                               <value name="dataTypeVersion">dtVersion2</value>
                                             </record>
                                             <value name="nillable">false</value>
-                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                             <value name="form_qualified">true</value>
                                             <value name="is_global">false</value>
                                           </record>
@@ -11559,7 +11559,7 @@
                                               <value name="dataTypeVersion">dtVersion2</value>
                                             </record>
                                             <value name="nillable">false</value>
-                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                             <value name="form_qualified">true</value>
                                             <value name="is_global">false</value>
                                           </record>
@@ -11625,7 +11625,7 @@
                                               <value name="dataTypeVersion">dtVersion2</value>
                                             </record>
                                             <value name="nillable">false</value>
-                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                             <value name="form_qualified">true</value>
                                             <value name="is_global">false</value>
                                           </record>
@@ -11691,7 +11691,7 @@
                                               <value name="dataTypeVersion">dtVersion2</value>
                                             </record>
                                             <value name="nillable">false</value>
-                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                             <value name="form_qualified">true</value>
                                             <value name="is_global">false</value>
                                           </record>
@@ -11757,7 +11757,7 @@
                                               <value name="dataTypeVersion">dtVersion2</value>
                                             </record>
                                             <value name="nillable">false</value>
-                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                             <value name="form_qualified">true</value>
                                             <value name="is_global">false</value>
                                           </record>
@@ -11823,7 +11823,7 @@
                                               <value name="dataTypeVersion">dtVersion2</value>
                                             </record>
                                             <value name="nillable">false</value>
-                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                             <value name="form_qualified">true</value>
                                             <value name="is_global">false</value>
                                           </record>
@@ -11901,7 +11901,7 @@
                                               <value name="dataTypeVersion">dtVersion2</value>
                                             </record>
                                             <value name="nillable">false</value>
-                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                             <value name="form_qualified">true</value>
                                             <value name="is_global">false</value>
                                           </record>
@@ -11967,7 +11967,7 @@
                                               <value name="dataTypeVersion">dtVersion2</value>
                                             </record>
                                             <value name="nillable">false</value>
-                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                             <value name="form_qualified">true</value>
                                             <value name="is_global">false</value>
                                           </record>
@@ -12033,7 +12033,7 @@
                                               <value name="dataTypeVersion">dtVersion2</value>
                                             </record>
                                             <value name="nillable">false</value>
-                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                             <value name="form_qualified">true</value>
                                             <value name="is_global">false</value>
                                           </record>
@@ -12099,7 +12099,7 @@
                                               <value name="dataTypeVersion">dtVersion2</value>
                                             </record>
                                             <value name="nillable">false</value>
-                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                             <value name="form_qualified">true</value>
                                             <value name="is_global">false</value>
                                           </record>
@@ -12165,7 +12165,7 @@
                                               <value name="dataTypeVersion">dtVersion2</value>
                                             </record>
                                             <value name="nillable">false</value>
-                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                             <value name="form_qualified">true</value>
                                             <value name="is_global">false</value>
                                           </record>
@@ -12188,7 +12188,7 @@
                                         <value name="field_opt">true</value>
                                         <value name="wrapper_type">IData</value>
                                         <value name="nillable">false</value>
-                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                         <value name="form_qualified">false</value>
                                         <value name="is_global">false</value>
                                         <value name="is_soap_array_encoding_used">false</value>
@@ -12266,7 +12266,7 @@
                                               <value name="dataTypeVersion">dtVersion2</value>
                                             </record>
                                             <value name="nillable">false</value>
-                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                             <value name="form_qualified">true</value>
                                             <value name="is_global">false</value>
                                           </record>
@@ -12331,7 +12331,7 @@
                                               <value name="dataTypeVersion">dtVersion2</value>
                                             </record>
                                             <value name="nillable">false</value>
-                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                             <value name="form_qualified">true</value>
                                             <value name="is_global">false</value>
                                           </record>
@@ -12397,7 +12397,7 @@
                                               <value name="dataTypeVersion">dtVersion2</value>
                                             </record>
                                             <value name="nillable">false</value>
-                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                             <value name="form_qualified">true</value>
                                             <value name="is_global">false</value>
                                           </record>
@@ -12451,7 +12451,7 @@
                                               <value name="dataTypeVersion">dtVersion2</value>
                                             </record>
                                             <value name="nillable">false</value>
-                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                             <value name="form_qualified">true</value>
                                             <value name="is_global">false</value>
                                           </record>
@@ -12474,7 +12474,7 @@
                                         <value name="field_opt">true</value>
                                         <value name="wrapper_type">IData</value>
                                         <value name="nillable">false</value>
-                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                         <value name="form_qualified">false</value>
                                         <value name="is_global">false</value>
                                         <array name="rec_fields" type="record" depth="1">
@@ -12539,7 +12539,7 @@
                                               <value name="dataTypeVersion">dtVersion2</value>
                                             </record>
                                             <value name="nillable">false</value>
-                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                             <value name="form_qualified">true</value>
                                             <value name="is_global">false</value>
                                           </record>
@@ -12605,7 +12605,7 @@
                                               <value name="dataTypeVersion">dtVersion2</value>
                                             </record>
                                             <value name="nillable">false</value>
-                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                             <value name="form_qualified">true</value>
                                             <value name="is_global">false</value>
                                           </record>
@@ -12628,7 +12628,7 @@
                                         <value name="field_opt">true</value>
                                         <value name="wrapper_type">IData</value>
                                         <value name="nillable">false</value>
-                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                         <value name="form_qualified">false</value>
                                         <value name="is_global">false</value>
                                         <array name="rec_fields" type="record" depth="1">
@@ -12693,7 +12693,7 @@
                                               <value name="dataTypeVersion">dtVersion2</value>
                                             </record>
                                             <value name="nillable">false</value>
-                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                             <value name="form_qualified">true</value>
                                             <value name="is_global">false</value>
                                           </record>
@@ -12759,7 +12759,7 @@
                                               <value name="dataTypeVersion">dtVersion2</value>
                                             </record>
                                             <value name="nillable">false</value>
-                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                             <value name="form_qualified">true</value>
                                             <value name="is_global">false</value>
                                           </record>
@@ -12825,7 +12825,7 @@
                                               <value name="dataTypeVersion">dtVersion2</value>
                                             </record>
                                             <value name="nillable">false</value>
-                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                             <value name="form_qualified">true</value>
                                             <value name="is_global">false</value>
                                           </record>
@@ -12891,7 +12891,7 @@
                                               <value name="dataTypeVersion">dtVersion2</value>
                                             </record>
                                             <value name="nillable">false</value>
-                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                             <value name="form_qualified">true</value>
                                             <value name="is_global">false</value>
                                           </record>
@@ -12957,7 +12957,7 @@
                                               <value name="dataTypeVersion">dtVersion2</value>
                                             </record>
                                             <value name="nillable">false</value>
-                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                             <value name="form_qualified">true</value>
                                             <value name="is_global">false</value>
                                           </record>
@@ -13023,7 +13023,7 @@
                                               <value name="dataTypeVersion">dtVersion2</value>
                                             </record>
                                             <value name="nillable">false</value>
-                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                             <value name="form_qualified">true</value>
                                             <value name="is_global">false</value>
                                           </record>
@@ -13089,7 +13089,7 @@
                                               <value name="dataTypeVersion">dtVersion2</value>
                                             </record>
                                             <value name="nillable">false</value>
-                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                             <value name="form_qualified">true</value>
                                             <value name="is_global">false</value>
                                           </record>
@@ -13112,7 +13112,7 @@
                                         <value name="field_opt">true</value>
                                         <value name="wrapper_type">IData</value>
                                         <value name="nillable">false</value>
-                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                         <value name="form_qualified">false</value>
                                         <value name="is_global">false</value>
                                         <value name="is_soap_array_encoding_used">false</value>
@@ -13185,7 +13185,7 @@
                                               <value name="dataTypeVersion">dtVersion2</value>
                                             </record>
                                             <value name="nillable">false</value>
-                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                             <value name="form_qualified">true</value>
                                             <value name="is_global">false</value>
                                           </record>
@@ -13251,7 +13251,7 @@
                                               <value name="dataTypeVersion">dtVersion2</value>
                                             </record>
                                             <value name="nillable">false</value>
-                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                             <value name="form_qualified">true</value>
                                             <value name="is_global">false</value>
                                           </record>
@@ -13373,7 +13373,7 @@
                                               <value name="dataTypeVersion">dtVersion2</value>
                                             </record>
                                             <value name="nillable">false</value>
-                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                             <value name="form_qualified">true</value>
                                             <value name="is_global">false</value>
                                           </record>
@@ -13450,7 +13450,7 @@
                                               <value name="dataTypeVersion">dtVersion2</value>
                                             </record>
                                             <value name="nillable">false</value>
-                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                             <value name="form_qualified">true</value>
                                             <value name="is_global">false</value>
                                           </record>
@@ -13473,7 +13473,7 @@
                                         <value name="field_opt">true</value>
                                         <value name="wrapper_type">IData</value>
                                         <value name="nillable">false</value>
-                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                         <value name="form_qualified">false</value>
                                         <value name="is_global">false</value>
                                         <array name="rec_fields" type="record" depth="1">
@@ -13545,7 +13545,7 @@
                                               <value name="dataTypeVersion">dtVersion2</value>
                                             </record>
                                             <value name="nillable">false</value>
-                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                             <value name="form_qualified">true</value>
                                             <value name="is_global">false</value>
                                           </record>
@@ -13610,7 +13610,7 @@
                                               <value name="dataTypeVersion">dtVersion2</value>
                                             </record>
                                             <value name="nillable">false</value>
-                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                             <value name="form_qualified">true</value>
                                             <value name="is_global">false</value>
                                           </record>
@@ -13693,7 +13693,7 @@
                                               <value name="dataTypeVersion">dtVersion2</value>
                                             </record>
                                             <value name="nillable">false</value>
-                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                             <value name="form_qualified">true</value>
                                             <value name="is_global">false</value>
                                           </record>
@@ -13759,7 +13759,7 @@
                                               <value name="dataTypeVersion">dtVersion2</value>
                                             </record>
                                             <value name="nillable">false</value>
-                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                             <value name="form_qualified">true</value>
                                             <value name="is_global">false</value>
                                           </record>
@@ -13813,7 +13813,7 @@
                                               <value name="dataTypeVersion">dtVersion2</value>
                                             </record>
                                             <value name="nillable">false</value>
-                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                             <value name="form_qualified">true</value>
                                             <value name="is_global">false</value>
                                           </record>
@@ -13879,7 +13879,7 @@
                                               <value name="dataTypeVersion">dtVersion2</value>
                                             </record>
                                             <value name="nillable">false</value>
-                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                             <value name="form_qualified">true</value>
                                             <value name="is_global">false</value>
                                           </record>
@@ -13945,7 +13945,7 @@
                                               <value name="dataTypeVersion">dtVersion2</value>
                                             </record>
                                             <value name="nillable">false</value>
-                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                             <value name="form_qualified">true</value>
                                             <value name="is_global">false</value>
                                           </record>
@@ -14011,7 +14011,7 @@
                                               <value name="dataTypeVersion">dtVersion2</value>
                                             </record>
                                             <value name="nillable">false</value>
-                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                             <value name="form_qualified">true</value>
                                             <value name="is_global">false</value>
                                           </record>
@@ -14077,7 +14077,7 @@
                                               <value name="dataTypeVersion">dtVersion2</value>
                                             </record>
                                             <value name="nillable">false</value>
-                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                             <value name="form_qualified">true</value>
                                             <value name="is_global">false</value>
                                           </record>
@@ -14143,7 +14143,7 @@
                                               <value name="dataTypeVersion">dtVersion2</value>
                                             </record>
                                             <value name="nillable">false</value>
-                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                             <value name="form_qualified">true</value>
                                             <value name="is_global">false</value>
                                           </record>
@@ -14209,7 +14209,7 @@
                                               <value name="dataTypeVersion">dtVersion2</value>
                                             </record>
                                             <value name="nillable">false</value>
-                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                             <value name="form_qualified">true</value>
                                             <value name="is_global">false</value>
                                           </record>
@@ -14232,7 +14232,7 @@
                                         <value name="field_opt">true</value>
                                         <value name="wrapper_type">IData</value>
                                         <value name="nillable">false</value>
-                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                         <value name="form_qualified">false</value>
                                         <value name="is_global">false</value>
                                         <array name="rec_fields" type="record" depth="1">
@@ -14304,7 +14304,7 @@
                                               <value name="dataTypeVersion">dtVersion2</value>
                                             </record>
                                             <value name="nillable">false</value>
-                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                             <value name="form_qualified">true</value>
                                             <value name="is_global">false</value>
                                           </record>
@@ -14386,7 +14386,7 @@
                                               <value name="dataTypeVersion">dtVersion2</value>
                                             </record>
                                             <value name="nillable">false</value>
-                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                             <value name="form_qualified">true</value>
                                             <value name="is_global">false</value>
                                           </record>
@@ -14452,7 +14452,7 @@
                                               <value name="dataTypeVersion">dtVersion2</value>
                                             </record>
                                             <value name="nillable">false</value>
-                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                             <value name="form_qualified">true</value>
                                             <value name="is_global">false</value>
                                           </record>
@@ -14518,7 +14518,7 @@
                                               <value name="dataTypeVersion">dtVersion2</value>
                                             </record>
                                             <value name="nillable">false</value>
-                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                             <value name="form_qualified">true</value>
                                             <value name="is_global">false</value>
                                           </record>
@@ -14584,7 +14584,7 @@
                                               <value name="dataTypeVersion">dtVersion2</value>
                                             </record>
                                             <value name="nillable">false</value>
-                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                             <value name="form_qualified">true</value>
                                             <value name="is_global">false</value>
                                           </record>
@@ -14638,7 +14638,7 @@
                                               <value name="dataTypeVersion">dtVersion2</value>
                                             </record>
                                             <value name="nillable">false</value>
-                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                             <value name="form_qualified">true</value>
                                             <value name="is_global">false</value>
                                           </record>
@@ -14704,7 +14704,7 @@
                                               <value name="dataTypeVersion">dtVersion2</value>
                                             </record>
                                             <value name="nillable">false</value>
-                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                             <value name="form_qualified">true</value>
                                             <value name="is_global">false</value>
                                           </record>
@@ -14770,7 +14770,7 @@
                                               <value name="dataTypeVersion">dtVersion2</value>
                                             </record>
                                             <value name="nillable">false</value>
-                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                             <value name="form_qualified">true</value>
                                             <value name="is_global">false</value>
                                           </record>
@@ -14836,7 +14836,7 @@
                                               <value name="dataTypeVersion">dtVersion2</value>
                                             </record>
                                             <value name="nillable">false</value>
-                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                             <value name="form_qualified">true</value>
                                             <value name="is_global">false</value>
                                           </record>
@@ -14902,7 +14902,7 @@
                                               <value name="dataTypeVersion">dtVersion2</value>
                                             </record>
                                             <value name="nillable">false</value>
-                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                             <value name="form_qualified">true</value>
                                             <value name="is_global">false</value>
                                           </record>
@@ -14968,7 +14968,7 @@
                                               <value name="dataTypeVersion">dtVersion2</value>
                                             </record>
                                             <value name="nillable">false</value>
-                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                             <value name="form_qualified">true</value>
                                             <value name="is_global">false</value>
                                           </record>
@@ -15034,7 +15034,7 @@
                                               <value name="dataTypeVersion">dtVersion2</value>
                                             </record>
                                             <value name="nillable">false</value>
-                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                             <value name="form_qualified">true</value>
                                             <value name="is_global">false</value>
                                           </record>
@@ -15100,7 +15100,7 @@
                                               <value name="dataTypeVersion">dtVersion2</value>
                                             </record>
                                             <value name="nillable">false</value>
-                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                             <value name="form_qualified">true</value>
                                             <value name="is_global">false</value>
                                           </record>
@@ -15166,7 +15166,7 @@
                                               <value name="dataTypeVersion">dtVersion2</value>
                                             </record>
                                             <value name="nillable">false</value>
-                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                             <value name="form_qualified">true</value>
                                             <value name="is_global">false</value>
                                           </record>
@@ -15232,7 +15232,7 @@
                                               <value name="dataTypeVersion">dtVersion2</value>
                                             </record>
                                             <value name="nillable">false</value>
-                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                             <value name="form_qualified">true</value>
                                             <value name="is_global">false</value>
                                           </record>
@@ -15298,7 +15298,7 @@
                                               <value name="dataTypeVersion">dtVersion2</value>
                                             </record>
                                             <value name="nillable">false</value>
-                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                             <value name="form_qualified">true</value>
                                             <value name="is_global">false</value>
                                           </record>
@@ -15364,7 +15364,7 @@
                                               <value name="dataTypeVersion">dtVersion2</value>
                                             </record>
                                             <value name="nillable">false</value>
-                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                            <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                             <value name="form_qualified">true</value>
                                             <value name="is_global">false</value>
                                           </record>
@@ -15391,7 +15391,7 @@
                                     <value name="field_opt">true</value>
                                     <value name="wrapper_type">IData</value>
                                     <value name="nillable">false</value>
-                                    <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                    <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                     <value name="form_qualified">false</value>
                                     <value name="is_global">false</value>
                                     <value name="is_soap_array_encoding_used">false</value>
@@ -15418,7 +15418,7 @@
                                 <value name="field_opt">true</value>
                                 <value name="wrapper_type">IData</value>
                                 <value name="nillable">false</value>
-                                <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                                <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                                 <value name="form_qualified">false</value>
                                 <value name="is_global">false</value>
                                 <value name="is_soap_array_encoding_used">false</value>
@@ -15452,7 +15452,7 @@
                     <value name="field_dim">0</value>
                     <value name="wrapper_type">IData</value>
                     <value name="nillable">false</value>
-                    <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                    <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                     <value name="form_qualified">false</value>
                     <value name="is_global">true</value>
                     <array name="rec_fields" type="record" depth="1">
@@ -15517,7 +15517,7 @@
                           <value name="dataTypeVersion">dtVersion2</value>
                         </record>
                         <value name="nillable">false</value>
-                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                         <value name="form_qualified">true</value>
                         <value name="is_global">false</value>
                       </record>
@@ -15582,7 +15582,7 @@
                           <value name="dataTypeVersion">dtVersion2</value>
                         </record>
                         <value name="nillable">false</value>
-                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation</value>
+                        <value name="field_xmlns">urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response</value>
                         <value name="form_qualified">true</value>
                         <value name="is_global">false</value>
                       </record>
