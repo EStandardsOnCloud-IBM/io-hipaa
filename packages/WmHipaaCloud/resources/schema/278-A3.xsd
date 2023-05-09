@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<xs:schema xmlns="urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response" xmlns:x12="http://schemas.x12.org/isomorph" xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation-Response" elementFormDefault="qualified" version="005010">
+<xs:schema xmlns="urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation" xmlns:x12="http://schemas.x12.org/isomorph" xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="urn:x12:schemas:005:010:278A3:HealthCareServicesReviewInformation" elementFormDefault="qualified" version="005010">
 	<xs:annotation>
 		<xs:documentation xml:lang="en">Accredited Standards Committee X12 TR3 Schema: 005010X217 - 278 - Health Care Services Review Information</xs:documentation>
 	</xs:annotation>
