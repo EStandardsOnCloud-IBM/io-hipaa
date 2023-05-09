@@ -24,6 +24,8 @@ public class DocTypeUtils {
 	private static final String ENVELOPE = "_Envelope";
 
 	private static final char SPACE = ' ';
+	
+	private static final char HYPHEN = '-';
 
 	private static final char COLON = ':';
 
@@ -188,19 +190,20 @@ public class DocTypeUtils {
 		NSField rootField = docTypeNode.getField(0);
 		Name xmlNs = rootField.getXmlNamespace();
 		if (xmlNs != null) {
-			String xmlNamespace = xmlNs.toString(); // urn:x12:schemas:005:010:837Q2A2:HealthCareClaim
+			String xmlNamespace = xmlNs.toString(); // urn:x12:schemas:005:010:837Q2A2:HealthCareClaim-Professional
 			int colonIndex = xmlNamespace.lastIndexOf(DocTypeUtils.COLON);
 			if (colonIndex > -1) {
 				desc = xmlNamespace.substring(colonIndex + 1);
 				
-				// Convert HealthCareClaim to Health Care Claim
+				// Convert HealthCareClaim-Professional to Health Care Claim - Professional
 				char[] chars = desc.toCharArray();
 				StringBuilder descTemp = new StringBuilder();
 				for (int i = 0; i < chars.length; i++) {
-					if (i != 0 && i != chars.length && Character.isUpperCase(chars[i])) {
+					char ch = chars[i];
+					if (i != 0 && i != chars.length && (ch == DocTypeUtils.HYPHEN || Character.isUpperCase(ch))) {
 						descTemp.append(DocTypeUtils.SPACE);
 					}
-					descTemp.append(chars[i]);
+					descTemp.append(ch);
 				}
 				desc = descTemp.toString(); 
 			}
