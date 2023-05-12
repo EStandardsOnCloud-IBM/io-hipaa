@@ -78,8 +78,8 @@ public final class hipaaImpl
 		}
 
 		try {
-			// Convert cloud doctype name into namespace
-			documentType = DocTypeUtils.getSchemaNSFromDocTypeName(documentType);
+			// Convert cloud envelope doc type name into namespace
+			documentType = DocTypeUtils.getSchemaNSFromEnvDocTypeName(documentType);
 			
 			IData hipaaIData = HipaaService.getInstance().convertHipaaToIData(message,
 					documentType,
