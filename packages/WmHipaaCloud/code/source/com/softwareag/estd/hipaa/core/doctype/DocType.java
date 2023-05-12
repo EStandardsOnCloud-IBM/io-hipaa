@@ -65,6 +65,12 @@ public class DocType implements Comparable<DocType> {
 		ValuesEmulator.put(data, "description", description);
 		return data;
 	}
+	
+	@Override
+	public String toString() {
+		return "DocType [name=" + name + ", type=" + type + ", description=" + description + ", envDocType="
+				+ envDocType + ", docType=" + docType + ", namespace=" + namespace + "]";
+	}
 
 	@Override
 	public int hashCode() {

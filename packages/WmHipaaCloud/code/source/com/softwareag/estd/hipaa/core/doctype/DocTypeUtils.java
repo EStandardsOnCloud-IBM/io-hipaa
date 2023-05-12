@@ -63,9 +63,9 @@ public class DocTypeUtils {
 		docTypeNameMap.put("HIPAASchema.X12.V5010.RA.X218:T820DT_Envelope", "X12_5010_820_A1");
 		docTypeNameMap.put("HIPAASchema.X12.V5010.BE.X220:T834DT_Envelope", "X12_5010_834_A1A1");
 		docTypeNameMap.put("HIPAASchema.X12.V5010.HP.X221:T835DT_Envelope", "X12_5010_835_W1A1");
-		docTypeNameMap.put("HIPAASchema.X12.V5010.HC.X222:T837DT_Envelope", "X12_5010_837_Q1A1");
-		docTypeNameMap.put("HIPAASchema.X12.V5010.HC.X223:T837DT_Envelope", "X12_5010_837_Q3A2");
-		docTypeNameMap.put("HIPAASchema.X12.V5010.HC.X224:T837DT_Envelope", "X12_5010_837_Q2A2");
+		docTypeNameMap.put("HIPAASchema.X12.V5010.HC.X222:T837DT_Envelope_X222", "X12_5010_837_Q1A1");
+		docTypeNameMap.put("HIPAASchema.X12.V5010.HC.X223:T837DT_Envelope_X223", "X12_5010_837_Q3A2");
+		docTypeNameMap.put("HIPAASchema.X12.V5010.HC.X224:T837DT_Envelope_X224", "X12_5010_837_Q2A2");
 		docTypeNameMap.put("HIPAASchema.X12.V5010.IA.X231:T999DT_Envelope", "X12_5010_999_A1");
 	}
 
