@@ -181,7 +181,7 @@ public class DocTypeUtils {
 		NSName envelopeNodeNSName = docTypeEnvelopeNode.getNSName();
 		String namespace = envelopeNodeNSName.getFullName();
 		String envDocType = envelopeNodeNSName.getNodeName().toString();
-		String docType = docTypeNode.getNSName().getNodeName().toString();
+		String docType = docTypeNode.getNSName().getFullName();
 		String name = docTypeNameMap.get(namespace);
 		String description = readDescFromDocType(docTypeEnvelopeNode);
 
