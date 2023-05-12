@@ -21,8 +21,6 @@ import com.wm.util.Name;
 
 public class DocTypeUtils {
 
-	private static final String ENVELOPE = "_Envelope";
-
 	private static final String ISA = "ISA";
 
 	private static final String GS = "GS";
@@ -65,9 +63,9 @@ public class DocTypeUtils {
 		docTypeNameMap.put("HIPAASchema.X12.V5010.RA.X218:T820DT_Envelope", "X12_5010_820_A1");
 		docTypeNameMap.put("HIPAASchema.X12.V5010.BE.X220:T834DT_Envelope", "X12_5010_834_A1A1");
 		docTypeNameMap.put("HIPAASchema.X12.V5010.HP.X221:T835DT_Envelope", "X12_5010_835_W1A1");
-		docTypeNameMap.put("HIPAASchema.X12.V5010.HC.X222:T837DT_Envelope", "X12_5010_837_Q1A1");
-		docTypeNameMap.put("HIPAASchema.X12.V5010.HC.X223:T837DT_Envelope", "X12_5010_837_Q3A2");
-		docTypeNameMap.put("HIPAASchema.X12.V5010.HC.X224:T837DT_Envelope", "X12_5010_837_Q2A2");
+		docTypeNameMap.put("HIPAASchema.X12.V5010.HC.X222:T837DT_Envelope_X222", "X12_5010_837_Q1A1");
+		docTypeNameMap.put("HIPAASchema.X12.V5010.HC.X223:T837DT_Envelope_X223", "X12_5010_837_Q3A2");
+		docTypeNameMap.put("HIPAASchema.X12.V5010.HC.X224:T837DT_Envelope_X224", "X12_5010_837_Q2A2");
 		docTypeNameMap.put("HIPAASchema.X12.V5010.IA.X231:T999DT_Envelope", "X12_5010_999_A1");
 	}
 
@@ -153,7 +151,7 @@ public class DocTypeUtils {
 
 				if (nsName.endsWith(DT)) {
 					docTypeNode = (NSRecord) nsNode;
-				} else if (nsName.endsWith(DT_ENVELOPE)) {
+				} else if (nsName.contains(DT_ENVELOPE)) {
 					docTypeEnvelopeNode = (NSRecord) nsNode;
 				}
 
@@ -182,11 +180,12 @@ public class DocTypeUtils {
 
 		NSName envelopeNodeNSName = docTypeEnvelopeNode.getNSName();
 		String namespace = envelopeNodeNSName.getFullName();
-		String docType = envelopeNodeNSName.getNodeName().toString();
+		String envDocType = envelopeNodeNSName.getNodeName().toString();
+		String docType = docTypeNode.getNSName().getFullName();
 		String name = docTypeNameMap.get(namespace);
 		String description = readDescFromDocType(docTypeEnvelopeNode);
 
-		DocType doc = new DocType(name, description, docType, namespace);
+		DocType doc = new DocType(name, description, envDocType, docType, namespace);
 
 		docTypes.add(doc);
 	}
@@ -250,32 +249,34 @@ public class DocTypeUtils {
 	/**
 	 * Convert cloud doctype name to hipaa doc namespace
 	 * 
-	 * i.e <tenantPath>:T270DT_Envelope --> HIPAASchema.X12.V5010.HS.X279:T270DT
+	 * i.e <tenantPath>:T837DT_Envelope_X222 --> HIPAASchema.X12.V5010.HS.X222:T837DT
 	 * 
-	 * @param docTypeName
+	 * @param envDocTypeName
 	 * @return Schema namespace
 	 * @throws HipaaException
 	 */
-	public static String getSchemaNSFromDocTypeName(String docTypeName) throws HipaaException {
+	public static String getSchemaNSFromEnvDocTypeName(String envDocTypeName) throws HipaaException {
 
-		if (docTypeName == null || docTypeName.trim().isEmpty()) {
+		if (envDocTypeName == null || envDocTypeName.trim().isEmpty()) {
 			throw new HipaaException(LoggerFactory.getGeneralLogger().getMessage(2005));
+		}
+		
+		// No need to convert
+		if (envDocTypeName.startsWith(HIPAA_SCHEMA) && envDocTypeName.endsWith(DT)) {
+			return envDocTypeName;
 		}
 
 		// Fetch doc type name from cloud doc type name space
-		int colonIndex = docTypeName.lastIndexOf(DocTypeUtils.COLON);
+		int colonIndex = envDocTypeName.lastIndexOf(DocTypeUtils.COLON);
 		if (colonIndex != -1) {
-			docTypeName = docTypeName.substring(colonIndex + 1);
+			envDocTypeName = envDocTypeName.substring(colonIndex + 1);
 		}
 
 		DocTypeUtils.loadDocTypes();
 
 		for (DocType docType : docTypes) {
-			if (docTypeName.equals(docType.getDocType())) {
-				String envelopeNameSpace = docType.getNamespace();
-				// Remove _Envelope
-				String docTypeNameSpace = envelopeNameSpace.replaceFirst(DocTypeUtils.ENVELOPE, "");
-				return docTypeNameSpace;
+			if (envDocTypeName.equals(docType.getEnvDocType())) {
+				return docType.getDocType();
 			}
 		}
 
