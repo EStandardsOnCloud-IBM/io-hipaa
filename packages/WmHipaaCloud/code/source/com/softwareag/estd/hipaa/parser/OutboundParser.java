@@ -12,6 +12,7 @@ import com.softwareag.estd.hipaa.envelopes.GS_Segment;
 import com.softwareag.estd.hipaa.envelopes.IEASegment;
 import com.softwareag.estd.hipaa.envelopes.ISASegment;
 import com.softwareag.estd.hipaa.exception.HipaaException;
+import com.softwareag.estd.hipaa.logging.LoggerFactory;
 import com.softwareag.estd.hipaa.logging.ParsingLogger;
 import com.wm.data.IData;
 import com.wm.data.IDataCursor;
@@ -19,6 +20,7 @@ import com.wm.data.ValuesEmulator;
 
 public class OutboundParser {
 	
+	private static final String UN_IDENTIFIED_DATA = "UnIdentified Data";
 	private HipaaMessageDelimiters delimiters;
 	HipaaMessage hipaaMsg = new HipaaMessage();
 	HipaaMessage finalHipaaMessage = new HipaaMessage();
@@ -168,6 +170,10 @@ public class OutboundParser {
 				currentElementName = keyName.split(HIPAAConstants.FIELD_NAME_EXTRACTOR)[0];
 			}
 			
+			if (UN_IDENTIFIED_DATA.equals(currentElementName)) {
+				String errorMsg = LoggerFactory.getValidationLogger().getMessage(9084);
+				throw new HipaaException(errorMsg);
+			}
 			 
 			if(segment ==null)
 			{

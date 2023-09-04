@@ -148,6 +148,7 @@ public class HipaaValidationMsgRes extends ListResourceBundle {
 		{"9070", "Sub-element {0} is missing. It is required when procedure code is non-specific ({1} is {2})."},
 		{"9081", "Value of element {0} has been already used."},
 		{"9082", "Field {0} is present. It is not expected to be used when {1} is not used."},
-		{"9083", "Segment {0} contains ICD-10-CM codes. It is necessary to report a series of 3 external cause of injury codes to fully describe an injury."}
+		{"9083", "Segment {0} contains ICD-10-CM codes. It is necessary to report a series of 3 external cause of injury codes to fully describe an injury."},
+		{"9084", "Unable to convert hipaaDocument to hipaaMessage. Found ''UnIdentified Data'' in the hipaaDocument"},
     };
 }
