@@ -1,0 +1,350 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<IDataXMLCoder version="1.0">
+  <record javaclass="com.wm.util.Values">
+    <record name="hipaaIData" javaclass="com.wm.data.ISMemDataImpl">
+      <record name="ns:ST_TransactionSetHeader" javaclass="com.wm.data.ISMemDataImpl">
+        <value name="ns:ST01__TransactionSetIdentifierCode">276</value>
+        <value name="ns:ST02__TransactionSetControlNumber">0001</value>
+        <value name="ns:ST03__VersionReleaseOrIndustryIdentifier">01</value>
+      </record>
+      <record name="ns:BHT_BeginningOfHierarchicalTransaction" javaclass="com.wm.data.ISMemDataImpl">
+        <value name="ns:BHT01__HierarchicalStructureCode">0010</value>
+        <value name="ns:BHT02__TransactionSetPurposeCode">13</value>
+        <value name="ns:BHT04__TransactionSetCreationDate">20021126</value>
+      </record>
+      <array name="ns:Loop_2000A" type="record" depth="1">
+        <record javaclass="com.wm.data.ISMemDataImpl">
+          <record name="ns:HL_InformationSourceLevel_2000A" javaclass="com.wm.data.ISMemDataImpl">
+            <value name="ns:HL01__HierarchicalIDNumber">1</value>
+            <value name="ns:HL03__HierarchicalLevelCode">20</value>
+            <value name="ns:HL04__HierarchicalChildCode">1</value>
+          </record>
+          <record name="ns:Loop_2100A" javaclass="com.wm.data.ISMemDataImpl">
+            <record name="ns:NM1_PayerName_2100A" javaclass="com.wm.data.ISMemDataImpl">
+              <value name="ns:NM101__EntityIdentifierCode">PR</value>
+              <value name="ns:NM102__EntityTypeQualifier">2</value>
+              <value name="ns:NM103__PayerName">ABC INSURANCE</value>
+              <value name="ns:NM108__IdentificationCodeQualifier">PI</value>
+              <value name="ns:NM109__PayerIdentifier">12345</value>
+            </record>
+          </record>
+          <array name="ns:Loop_2000B" type="record" depth="1">
+            <record javaclass="com.wm.data.ISMemDataImpl">
+              <record name="ns:HL_InformationReceiverLevel_2000B" javaclass="com.wm.data.ISMemDataImpl">
+                <value name="ns:HL01__HierarchicalIDNumber">2</value>
+                <value name="ns:HL02__HierarchicalParentIDNumber">1</value>
+                <value name="ns:HL03__HierarchicalLevelCode">21</value>
+                <value name="ns:HL04__HierarchicalChildCode">1</value>
+              </record>
+              <record name="ns:Loop_2100B" javaclass="com.wm.data.ISMemDataImpl">
+                <record name="ns:NM1_InformationReceiverName_2100B" javaclass="com.wm.data.ISMemDataImpl">
+                  <value name="ns:NM101__EntityIdentifierCode">41</value>
+                  <value name="ns:NM102__EntityTypeQualifier">2</value>
+                  <value name="ns:NM103__InformationReceiverLastOrOrganizationName">XYZ SERVICE</value>
+                  <value name="ns:NM108__IdentificationCodeQualifier">46</value>
+                  <value name="ns:NM109__InformationReceiverIdentificationNumber">X67E</value>
+                </record>
+              </record>
+              <array name="ns:Loop_2000C" type="record" depth="1">
+                <record javaclass="com.wm.data.ISMemDataImpl">
+                  <record name="ns:HL_ServiceProviderLevel_2000C" javaclass="com.wm.data.ISMemDataImpl">
+                    <value name="ns:HL01__HierarchicalIDNumber">3</value>
+                    <value name="ns:HL02__HierarchicalParentIDNumber">2</value>
+                    <value name="ns:HL03__HierarchicalLevelCode">19</value>
+                    <value name="ns:HL04__HierarchicalChildCode">1</value>
+                  </record>
+                  <array name="ns:Loop_2100C" type="record" depth="1">
+                    <record javaclass="com.wm.data.ISMemDataImpl">
+                      <record name="ns:NM1_ProviderName_2100C" javaclass="com.wm.data.ISMemDataImpl">
+                        <value name="ns:NM101__EntityIdentifierCode">1P</value>
+                        <value name="ns:NM102__EntityTypeQualifier">2</value>
+                        <value name="ns:NM103__ProviderLastOrOrganizationName">HOME HOSPITAL</value>
+                        <value name="ns:NM108__IdentificationCodeQualifier">SV</value>
+                        <value name="ns:NM109__ProviderIdentifier">987666</value>
+                      </record>
+                    </record>
+                  </array>
+                  <array name="ns:Loop_2000D" type="record" depth="1">
+                    <record javaclass="com.wm.data.ISMemDataImpl">
+                      <record name="ns:HL_SubscriberLevel_2000D" javaclass="com.wm.data.ISMemDataImpl">
+                        <value name="ns:HL01__HierarchicalIDNumber">4</value>
+                        <value name="ns:HL02__HierarchicalParentIDNumber">3</value>
+                        <value name="ns:HL03__HierarchicalLevelCode">22</value>
+                        <value name="ns:HL04__HierarchicalChildCode">0</value>
+                      </record>
+                      <record name="ns:DMG_SubscriberDemographicInformation_2000D" javaclass="com.wm.data.ISMemDataImpl">
+                        <value name="ns:DMG01__DateTimePeriodFormatQualifier">D8</value>
+                        <value name="ns:DMG02__SubscriberBirthDate">19201210</value>
+                        <value name="ns:DMG03__SubscriberGenderCode">M</value>
+                      </record>
+                      <record name="ns:Loop_2100D" javaclass="com.wm.data.ISMemDataImpl">
+                        <record name="ns:NM1_SubscriberName_2100D" javaclass="com.wm.data.ISMemDataImpl">
+                          <value name="ns:NM101__EntityIdentifierCode">IL</value>
+                          <value name="ns:NM102__EntityTypeQualifier">1</value>
+                          <value name="ns:NM103__SubscriberLastName">SMITH</value>
+                          <value name="ns:NM104__SubscriberFirstName">FRED</value>
+                          <value name="ns:NM108__IdentificationCodeQualifier">24</value>
+                          <value name="ns:NM109__SubscriberIdentifier">123456789A</value>
+                        </record>
+                      </record>
+                      <array name="ns:Loop_2200D" type="record" depth="1">
+                        <record javaclass="com.wm.data.ISMemDataImpl">
+                          <record name="ns:TRN_ClaimStatusTrackingNumber_2200D" javaclass="com.wm.data.ISMemDataImpl">
+                            <value name="ns:TRN01__TraceTypeCode">1</value>
+                            <value name="ns:TRN02__CurrentTransactionTraceNumber">1625032606</value>
+                          </record>
+                          <record name="ns:REF_InstitutionalBillTypeIdentification_2200D" javaclass="com.wm.data.ISMemDataImpl">
+                            <value name="ns:REF01__ReferenceIdentificationQualifier">BLT</value>
+                            <value name="ns:REF02__BillTypeIdentifier">111</value>
+                          </record>
+                          <record name="ns:AMT_ClaimSubmittedCharges_2200D" javaclass="com.wm.data.ISMemDataImpl">
+                            <value name="ns:AMT01__AmountQualifierCode">T3</value>
+                            <value name="ns:AMT02__TotalClaimChargeAmount">8513.88</value>
+                          </record>
+                          <record name="ns:DTP_ClaimServiceDate_2200D" javaclass="com.wm.data.ISMemDataImpl">
+                            <value name="ns:DTP01__DateTimeQualifier">472</value>
+                            <value name="ns:DTP02__DateTimePeriodFormatQualifier">RD8</value>
+                            <value name="ns:DTP03__ClaimServicePeriod">20021026-20021030</value>
+                          </record>
+                        </record>
+                      </array>
+                      <array name="ns:Loop_2000E" type="record" depth="1">
+                        <record javaclass="com.wm.data.ISMemDataImpl">
+                          <record name="ns:HL_DependentLevel_2000E" javaclass="com.wm.data.ISMemDataImpl">
+                            <value name="ns:HL01__HierarchicalIDNumber">8</value>
+                            <value name="ns:HL02__HierarchicalParentIDNumber">7</value>
+                            <value name="ns:HL03__HierarchicalLevelCode">23</value>
+                          </record>
+                          <record name="ns:DMG_DependentDemographicInformation_2000E" javaclass="com.wm.data.ISMemDataImpl">
+                            <value name="ns:DMG01__DateTimePeriodFormatQualifier">D8</value>
+                            <value name="ns:DMG02__PatientBirthDate">19651101</value>
+                            <value name="ns:DMG03__PatientGenderCode">M</value>
+                          </record>
+                          <record name="ns:Loop_2100E" javaclass="com.wm.data.ISMemDataImpl">
+                            <record name="ns:NM1_DependentName_2100E" javaclass="com.wm.data.ISMemDataImpl">
+                              <value name="ns:NM101__EntityIdentifierCode">QC</value>
+                              <value name="ns:NM102__EntityTypeQualifier">1</value>
+                              <value name="ns:NM103__PatientLastName">MANN</value>
+                              <value name="ns:NM104__PatientFirstName">JOSEPH</value>
+                              <value name="ns:NM108">MI</value>
+                              <value name="ns:NM109">345678901-02</value>
+                            </record>
+                          </record>
+                          <array name="ns:Loop_2200E" type="record" depth="1">
+                            <record javaclass="com.wm.data.ISMemDataImpl">
+                              <record name="ns:TRN_ClaimStatusTrackingNumber_2200E" javaclass="com.wm.data.ISMemDataImpl">
+                                <value name="ns:TRN01__TraceTypeCode">1</value>
+                                <value name="ns:TRN02__CurrentTransactionTraceNumber">16270853402</value>
+                              </record>
+                              <record name="ns:REF_PayerClaimControlNumber_2200E" javaclass="com.wm.data.ISMemDataImpl">
+                                <value name="ns:REF01__ReferenceIdentificationQualifier">1K</value>
+                                <value name="ns:REF02__PayerClaimControlNumber">961681010827</value>
+                              </record>
+                              <record name="ns:REF_InstitutionalBillTypeIdentification_2200E" javaclass="com.wm.data.ISMemDataImpl">
+                                <value name="ns:REF01__ReferenceIdentificationQualifier">BLT</value>
+                                <value name="ns:REF02__BillTypeIdentifier">131</value>
+                              </record>
+                              <record name="ns:AMT_ClaimSubmittedCharges_2200E" javaclass="com.wm.data.ISMemDataImpl">
+                                <value name="ns:AMT01__AmountQualifierCode">T3</value>
+                                <value name="ns:AMT02__TotalClaimChargeAmount">4899.5</value>
+                              </record>
+                              <record name="ns:DTP_ClaimServiceDate_2200E" javaclass="com.wm.data.ISMemDataImpl">
+                                <value name="ns:DTP01__DateTimeQualifier">472</value>
+                                <value name="ns:DTP02__DateTimePeriodFormatQualifier">RD8</value>
+                                <value name="ns:DTP03__ClaimServicePeriod">20021026-20021030</value>
+                              </record>
+                            </record>
+                          </array>
+                        </record>
+                      </array>
+                    </record>
+                  </array>
+                </record>
+              </array>
+            </record>
+          </array>
+        </record>
+      </array>
+      <record name="ns:SE_TransactionSetTrailer" javaclass="com.wm.data.ISMemDataImpl">
+        <value name="ns:SE02__TransactionSetControlNumber">0001</value>
+        <value name="ns:SE01__TransactionSegmentCount">22</value>
+      </record>
+    </record>
+    <record name="delimiters" javaclass="com.wm.data.ISMemDataImpl">
+      <value name="segment">~</value>
+      <value name="dataElement">*</value>
+      <value name="componentElement">:</value>
+    </record>
+    <record name="ns:X12_005010X212_276A1" javaclass="com.wm.data.ISMemDataImpl">
+      <record name="ns:ST_TransactionSetHeader" javaclass="com.wm.data.ISMemDataImpl">
+        <value name="ns:ST01__TransactionSetIdentifierCode">276</value>
+        <value name="ns:ST02__TransactionSetControlNumber">0001</value>
+        <value name="ns:ST03__VersionReleaseOrIndustryIdentifier">01</value>
+      </record>
+      <record name="ns:BHT_BeginningOfHierarchicalTransaction" javaclass="com.wm.data.ISMemDataImpl">
+        <value name="ns:BHT01__HierarchicalStructureCode">0010</value>
+        <value name="ns:BHT02__TransactionSetPurposeCode">13</value>
+        <value name="ns:BHT04__TransactionSetCreationDate">20021126</value>
+      </record>
+      <array name="ns:Loop_2000A" type="record" depth="1">
+        <record javaclass="com.wm.data.ISMemDataImpl">
+          <record name="ns:HL_InformationSourceLevel_2000A" javaclass="com.wm.data.ISMemDataImpl">
+            <value name="ns:HL01__HierarchicalIDNumber">1</value>
+            <value name="ns:HL03__HierarchicalLevelCode">20</value>
+            <value name="ns:HL04__HierarchicalChildCode">1</value>
+          </record>
+          <record name="ns:Loop_2100A" javaclass="com.wm.data.ISMemDataImpl">
+            <record name="ns:NM1_PayerName_2100A" javaclass="com.wm.data.ISMemDataImpl">
+              <value name="ns:NM101__EntityIdentifierCode">PR</value>
+              <value name="ns:NM102__EntityTypeQualifier">2</value>
+              <value name="ns:NM103__PayerName">ABC INSURANCE</value>
+              <value name="ns:NM108__IdentificationCodeQualifier">PI</value>
+              <value name="ns:NM109__PayerIdentifier">12345</value>
+            </record>
+          </record>
+          <array name="ns:Loop_2000B" type="record" depth="1">
+            <record javaclass="com.wm.data.ISMemDataImpl">
+              <record name="ns:HL_InformationReceiverLevel_2000B" javaclass="com.wm.data.ISMemDataImpl">
+                <value name="ns:HL01__HierarchicalIDNumber">2</value>
+                <value name="ns:HL02__HierarchicalParentIDNumber">1</value>
+                <value name="ns:HL03__HierarchicalLevelCode">21</value>
+                <value name="ns:HL04__HierarchicalChildCode">1</value>
+              </record>
+              <record name="ns:Loop_2100B" javaclass="com.wm.data.ISMemDataImpl">
+                <record name="ns:NM1_InformationReceiverName_2100B" javaclass="com.wm.data.ISMemDataImpl">
+                  <value name="ns:NM101__EntityIdentifierCode">41</value>
+                  <value name="ns:NM102__EntityTypeQualifier">2</value>
+                  <value name="ns:NM103__InformationReceiverLastOrOrganizationName">XYZ SERVICE</value>
+                  <value name="ns:NM108__IdentificationCodeQualifier">46</value>
+                  <value name="ns:NM109__InformationReceiverIdentificationNumber">X67E</value>
+                </record>
+              </record>
+              <array name="ns:Loop_2000C" type="record" depth="1">
+                <record javaclass="com.wm.data.ISMemDataImpl">
+                  <record name="ns:HL_ServiceProviderLevel_2000C" javaclass="com.wm.data.ISMemDataImpl">
+                    <value name="ns:HL01__HierarchicalIDNumber">3</value>
+                    <value name="ns:HL02__HierarchicalParentIDNumber">2</value>
+                    <value name="ns:HL03__HierarchicalLevelCode">19</value>
+                    <value name="ns:HL04__HierarchicalChildCode">1</value>
+                  </record>
+                  <array name="ns:Loop_2100C" type="record" depth="1">
+                    <record javaclass="com.wm.data.ISMemDataImpl">
+                      <record name="ns:NM1_ProviderName_2100C" javaclass="com.wm.data.ISMemDataImpl">
+                        <value name="ns:NM101__EntityIdentifierCode">1P</value>
+                        <value name="ns:NM102__EntityTypeQualifier">2</value>
+                        <value name="ns:NM103__ProviderLastOrOrganizationName">HOME HOSPITAL</value>
+                        <value name="ns:NM108__IdentificationCodeQualifier">SV</value>
+                        <value name="ns:NM109__ProviderIdentifier">987666</value>
+                      </record>
+                    </record>
+                  </array>
+                  <array name="ns:Loop_2000D" type="record" depth="1">
+                    <record javaclass="com.wm.data.ISMemDataImpl">
+                      <record name="ns:HL_SubscriberLevel_2000D" javaclass="com.wm.data.ISMemDataImpl">
+                        <value name="ns:HL01__HierarchicalIDNumber">4</value>
+                        <value name="ns:HL02__HierarchicalParentIDNumber">3</value>
+                        <value name="ns:HL03__HierarchicalLevelCode">22</value>
+                        <value name="ns:HL04__HierarchicalChildCode">0</value>
+                      </record>
+                      <record name="ns:DMG_SubscriberDemographicInformation_2000D" javaclass="com.wm.data.ISMemDataImpl">
+                        <value name="ns:DMG01__DateTimePeriodFormatQualifier">D8</value>
+                        <value name="ns:DMG02__SubscriberBirthDate">19201210</value>
+                        <value name="ns:DMG03__SubscriberGenderCode">M</value>
+                      </record>
+                      <record name="ns:Loop_2100D" javaclass="com.wm.data.ISMemDataImpl">
+                        <record name="ns:NM1_SubscriberName_2100D" javaclass="com.wm.data.ISMemDataImpl">
+                          <value name="ns:NM101__EntityIdentifierCode">IL</value>
+                          <value name="ns:NM102__EntityTypeQualifier">1</value>
+                          <value name="ns:NM103__SubscriberLastName">SMITH</value>
+                          <value name="ns:NM104__SubscriberFirstName">FRED</value>
+                          <value name="ns:NM108__IdentificationCodeQualifier">24</value>
+                          <value name="ns:NM109__SubscriberIdentifier">123456789A</value>
+                        </record>
+                      </record>
+                      <array name="ns:Loop_2200D" type="record" depth="1">
+                        <record javaclass="com.wm.data.ISMemDataImpl">
+                          <record name="ns:TRN_ClaimStatusTrackingNumber_2200D" javaclass="com.wm.data.ISMemDataImpl">
+                            <value name="ns:TRN01__TraceTypeCode">1</value>
+                            <value name="ns:TRN02__CurrentTransactionTraceNumber">1625032606</value>
+                          </record>
+                          <record name="ns:REF_InstitutionalBillTypeIdentification_2200D" javaclass="com.wm.data.ISMemDataImpl">
+                            <value name="ns:REF01__ReferenceIdentificationQualifier">BLT</value>
+                            <value name="ns:REF02__BillTypeIdentifier">111</value>
+                          </record>
+                          <record name="ns:AMT_ClaimSubmittedCharges_2200D" javaclass="com.wm.data.ISMemDataImpl">
+                            <value name="ns:AMT01__AmountQualifierCode">T3</value>
+                            <value name="ns:AMT02__TotalClaimChargeAmount">8513.88</value>
+                          </record>
+                          <record name="ns:DTP_ClaimServiceDate_2200D" javaclass="com.wm.data.ISMemDataImpl">
+                            <value name="ns:DTP01__DateTimeQualifier">472</value>
+                            <value name="ns:DTP02__DateTimePeriodFormatQualifier">RD8</value>
+                            <value name="ns:DTP03__ClaimServicePeriod">20021026-20021030</value>
+                          </record>
+                        </record>
+                      </array>
+                      <array name="ns:Loop_2000E" type="record" depth="1">
+                        <record javaclass="com.wm.data.ISMemDataImpl">
+                          <record name="ns:HL_DependentLevel_2000E" javaclass="com.wm.data.ISMemDataImpl">
+                            <value name="ns:HL01__HierarchicalIDNumber">8</value>
+                            <value name="ns:HL02__HierarchicalParentIDNumber">7</value>
+                            <value name="ns:HL03__HierarchicalLevelCode">23</value>
+                          </record>
+                          <record name="ns:DMG_DependentDemographicInformation_2000E" javaclass="com.wm.data.ISMemDataImpl">
+                            <value name="ns:DMG01__DateTimePeriodFormatQualifier">D8</value>
+                            <value name="ns:DMG02__PatientBirthDate">19651101</value>
+                            <value name="ns:DMG03__PatientGenderCode">M</value>
+                          </record>
+                          <record name="ns:Loop_2100E" javaclass="com.wm.data.ISMemDataImpl">
+                            <record name="ns:NM1_DependentName_2100E" javaclass="com.wm.data.ISMemDataImpl">
+                              <value name="ns:NM101__EntityIdentifierCode">QC</value>
+                              <value name="ns:NM102__EntityTypeQualifier">1</value>
+                              <value name="ns:NM103__PatientLastName">MANN</value>
+                              <value name="ns:NM104__PatientFirstName">JOSEPH</value>
+                              <value name="ns:NM108">MI</value>
+                              <value name="ns:NM109">345678901-02</value>
+                            </record>
+                          </record>
+                          <array name="ns:Loop_2200E" type="record" depth="1">
+                            <record javaclass="com.wm.data.ISMemDataImpl">
+                              <record name="ns:TRN_ClaimStatusTrackingNumber_2200E" javaclass="com.wm.data.ISMemDataImpl">
+                                <value name="ns:TRN01__TraceTypeCode">1</value>
+                                <value name="ns:TRN02__CurrentTransactionTraceNumber">16270853402</value>
+                              </record>
+                              <record name="ns:REF_PayerClaimControlNumber_2200E" javaclass="com.wm.data.ISMemDataImpl">
+                                <value name="ns:REF01__ReferenceIdentificationQualifier">1K</value>
+                                <value name="ns:REF02__PayerClaimControlNumber">961681010827</value>
+                              </record>
+                              <record name="ns:REF_InstitutionalBillTypeIdentification_2200E" javaclass="com.wm.data.ISMemDataImpl">
+                                <value name="ns:REF01__ReferenceIdentificationQualifier">BLT</value>
+                                <value name="ns:REF02__BillTypeIdentifier">131</value>
+                              </record>
+                              <record name="ns:AMT_ClaimSubmittedCharges_2200E" javaclass="com.wm.data.ISMemDataImpl">
+                                <value name="ns:AMT01__AmountQualifierCode">T3</value>
+                                <value name="ns:AMT02__TotalClaimChargeAmount">4899.5</value>
+                              </record>
+                              <record name="ns:DTP_ClaimServiceDate_2200E" javaclass="com.wm.data.ISMemDataImpl">
+                                <value name="ns:DTP01__DateTimeQualifier">472</value>
+                                <value name="ns:DTP02__DateTimePeriodFormatQualifier">RD8</value>
+                                <value name="ns:DTP03__ClaimServicePeriod">20021026-20021030</value>
+                              </record>
+                            </record>
+                          </array>
+                        </record>
+                      </array>
+                    </record>
+                  </array>
+                </record>
+              </array>
+            </record>
+          </array>
+        </record>
+      </array>
+      <record name="ns:SE_TransactionSetTrailer" javaclass="com.wm.data.ISMemDataImpl">
+        <value name="ns:SE02__TransactionSetControlNumber">0001</value>
+        <value name="ns:SE01__TransactionSegmentCount">22</value>
+      </record>
+    </record>
+    <value name="hipaaMessage">ST*276*0001*01~BHT*0010*13**20021126~HL*1**20*1~NM1*PR*2*ABC INSURANCE*****PI*12345~HL*2*1*21*1~NM1*41*2*XYZ SERVICE*****46*X67E~HL*3*2*19*1~NM1*1P*2*HOME HOSPITAL*****SV*987666~HL*4*3*22*0~DMG*D8*19201210*M~NM1*IL*1*SMITH*FRED****24*123456789A~TRN*1*1625032606~REF*BLT*111~AMT*T3*8513.88~DTP*472*RD8*20021026-20021030~HL*8*7*23~DMG*D8*19651101*M~NM1*QC*1*MANN*JOSEPH****MI*345678901-02~TRN*1*16270853402~REF*1K*961681010827~REF*BLT*131~AMT*T3*4899.5~DTP*472*RD8*20021026-20021030~SE**0001*22~</value>
+  </record>
+</IDataXMLCoder>

@@ -1,0 +1,406 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<IDataXMLCoder version="1.0">
+  <record javaclass="com.wm.util.Values">
+    <value name="hipaaMessage">ISA*00*          *00*          *01*9012345720000  *01*9088877320000  *080430*1532*+*00501*000000535*0*T*:~GS*HP*901234572000*908887732000*20020108*1615*1*X*005010X221A1~ST*835*0001~BPR*C*10600.00*C*ACH*CCP***DA*ACCT0001*1311234567*ACME12345***DA*182389281*20020108~TRN*1*3920394930203*1311234567~DTM*405*20020108~N1*PR*TEST JPG83511*XV*def540~N3*PO BOX 123*157 WEST 57TH STREET~PER*BL**TE*6145551212~N1*PE*ARTHUR JONES*FI*111222333~N3*103 NORTH MAIN STREET*PO BOX 123~LX*293212~CLP*2235057*1*14000.00*10600.00**12*500*21*1~NM1*QC*1*JOHNSON*BARBARA*T***34*301301234~SVC*HC:99202:A1*2000.00*1000.00~DTM*150*20020108~CAS*CO*P3*300.00**P3*300.00**P3*100.00**P3*50.00**P3*50.00**P3*200.00*100~SVC*HC:99202:AA*3000.00*2100.00~DTM*151*20020108~CAS*CO*P3*250.00**P3*250.00**P3*50.00**P3*50.00**P3*150.00**P3*150.00*.500~SVC*HC:99202:A2*4000.00*3200.00~DTM*472*20020108~CAS*CO*P3*135.00**P3*135.00**P3*135.00**P3*135.00**P3*135.00**P3*125.00*123.45~SVC*HC:99202:A1*5000.00*4300.00~DTM*150*20020108~CAS*CO*P3*120.00**P3*120.00**P3*120.00**P3*120.00**P3*120.00**P3*100.00*100~SE*25*0001~GE*1*1~IEA*1*000000535~</value>
+    <value name="documentType">HIPAASchema.X12.V5010.HP.X221:T835DT</value>
+    <value name="string">ISA*00*          *00*          *01*9012345720000  *01*9088877320000  *080430*1532*+*00501*000000535*0*T*:~
+GS*HP*901234572000*908887732000*20020108*1615*1*X*005010X221A1~
+ST*835*0001~
+BPR*C*10600.00*C*ACH*CCP***DA*ACCT0001*1311234567*ACME12345***DA*182389281*20020108~
+TRN*1*3920394930203*1311234567~
+DTM*405*20020108~
+N1*PR*TEST JPG83511*XV*def540~
+N3*PO BOX 123*157 WEST 57TH STREET~
+PER*BL**TE*6145551212~
+N1*PE*ARTHUR JONES*FI*111222333~
+N3*103 NORTH MAIN STREET*PO BOX 123~
+LX*293212~
+CLP*2235057*1*14000.00*10600.00**12*500*21*1~
+NM1*QC*1*JOHNSON*BARBARA*T***34*301301234~
+SVC*HC:99202:A1*2000.00*1000.00~
+DTM*150*20020108~
+CAS*CO*P3*300.00**P3*300.00**P3*100.00**P3*50.00**P3*50.00**P3*200.00*100~
+SVC*HC:99202:AA*3000.00*2100.00~
+DTM*151*20020108~
+CAS*CO*P3*250.00**P3*250.00**P3*50.00**P3*50.00**P3*150.00**P3*150.00*.500~
+SVC*HC:99202:A2*4000.00*3200.00~
+DTM*472*20020108~
+CAS*CO*P3*135.00**P3*135.00**P3*135.00**P3*135.00**P3*135.00**P3*125.00*123.45~
+SVC*HC:99202:A1*5000.00*4300.00~
+DTM*150*20020108~
+CAS*CO*P3*120.00**P3*120.00**P3*120.00**P3*120.00**P3*120.00**P3*100.00*100~
+SE*25*0001~
+GE*1*1~
+IEA*1*000000535~
+</value>
+    <byte name="bytes">
+SVNBKjAwKiAgICAgICAgICAqMDAqICAgICAgICAgICowMSo5MDEyMzQ1NzIwMDAwICAqMDEqOTA4ODg3NzMyMDAwMCAgKjA4MDQzMCoxNTMyKisqMDA1MDEqMDAwMDAwNTM1KjAqVCo6fg0KR1MqSFAqOTAxMjM0NTcyMDAwKjkwODg4NzczMjAwMCoyMDAyMDEwOCoxNjE1KjEqWCowMDUwMTBYMjIxQTF+DQpTVCo4MzUqMDAwMX4NCkJQUipDKjEwNjAwLjAwKkMqQUNIKkNDUCoqKkRBKkFDQ1QwMDAxKjEzMTEyMzQ1NjcqQUNNRTEyMzQ1KioqREEqMTgyMzg5MjgxKjIwMDIwMTA4fg0KVFJOKjEqMzkyMDM5NDkzMDIwMyoxMzExMjM0NTY3fg0KRFRNKjQwNSoyMDAyMDEwOH4NCk4xKlBSKlRFU1QgSlBHODM1MTEqWFYqZGVmNTQwfg0KTjMqUE8gQk9YIDEyMyoxNTcgV0VTVCA1N1RIIFNUUkVFVH4NClBFUipCTCoqVEUqNjE0NTU1MTIxMn4NCk4xKlBFKkFSVEhVUiBKT05FUypGSSoxMTEyMjIzMzN+DQpOMyoxMDMgTk9SVEggTUFJTiBTVFJFRVQqUE8gQk9YIDEyM34NCkxYKjI5MzIxMn4NCkNMUCoyMjM1MDU3KjEqMTQwMDAuMDAqMTA2MDAuMDAqKjEyKjUwMCoyMSoxfg0KTk0xKlFDKjEqSk9ITlNPTipCQVJCQVJBKlQqKiozNCozMDEzMDEyMzR+DQpTVkMqSEM6OTkyMDI6QTEqMjAwMC4wMCoxMDAwLjAwfg0KRFRNKjE1MCoyMDAyMDEwOH4NCkNBUypDTypQMyozMDAuMDAqKlAzKjMwMC4wMCoqUDMqMTAwLjAwKipQMyo1MC4wMCoqUDMqNTAuMDAqKlAzKjIwMC4wMCoxMDB+DQpTVkMqSEM6OTkyMDI6QUEqMzAwMC4wMCoyMTAwLjAwfg0KRFRNKjE1MSoyMDAyMDEwOH4NCkNBUypDTypQMyoyNTAuMDAqKlAzKjI1MC4wMCoqUDMqNTAuMDAqKlAzKjUwLjAwKipQMyoxNTAuMDAqKlAzKjE1MC4wMCouNTAwfg0KU1ZDKkhDOjk5MjAyOkEyKjQwMDAuMDAqMzIwMC4wMH4NCkRUTSo0NzIqMjAwMjAxMDh+DQpDQVMqQ08qUDMqMTM1LjAwKipQMyoxMzUuMDAqKlAzKjEzNS4wMCoqUDMqMTM1LjAwKipQMyoxMzUuMDAqKlAzKjEyNS4wMCoxMjMuNDV+DQpTVkMqSEM6OTkyMDI6QTEqNTAwMC4wMCo0MzAwLjAwfg0KRFRNKjE1MCoyMDAyMDEwOH4NCkNBUypDTypQMyoxMjAuMDAqKlAzKjEyMC4wMCoqUDMqMTIwLjAwKipQMyoxMjAuMDAqKlAzKjEyMC4wMCoqUDMqMTAwLjAwKjEwMH4NClNFKjI1KjAwMDF+DQpHRSoxKjF+DQpJRUEqMSowMDAwMDA1MzV+DQo=    </byte>
+    <record name="hipaaIData" javaclass="com.wm.data.ISMemDataImpl">
+      <array name="ISA" type="record" depth="1">
+        <record javaclass="com.wm.data.ISMemDataImpl">
+          <value name="ISA01">00</value>
+          <value name="ISA02">          </value>
+          <value name="ISA03">00</value>
+          <value name="ISA04">          </value>
+          <value name="ISA05">01</value>
+          <value name="ISA06">9012345720000  </value>
+          <value name="ISA07">01</value>
+          <value name="ISA08">9088877320000  </value>
+          <value name="ISA09">080430</value>
+          <value name="ISA10">1532</value>
+          <value name="ISA11">+</value>
+          <value name="ISA12">00501</value>
+          <value name="ISA13">000000535</value>
+          <value name="ISA14">0</value>
+          <value name="ISA15">T</value>
+          <value name="ISA16">:</value>
+          <array name="GS" type="record" depth="1">
+            <record javaclass="com.wm.data.ISMemDataImpl">
+              <value name="GS01">HP</value>
+              <value name="GS02">901234572000</value>
+              <value name="GS03">908887732000</value>
+              <value name="GS04">20020108</value>
+              <value name="GS05">1615</value>
+              <value name="GS06">1</value>
+              <value name="GS07">X</value>
+              <value name="GS08">005010X221A1</value>
+              <array name="ST" type="record" depth="1">
+                <record javaclass="com.wm.data.ISMemDataImpl">
+                  <record name="ns:ST_TransactionSetHeader" javaclass="com.wm.data.ISMemDataImpl">
+                    <value name="ns:ST01__TransactionSetIdentifierCode">835</value>
+                    <value name="ns:ST02__TransactionSetControlNumber">0001</value>
+                    <null name="ns:ST03"/>
+                  </record>
+                  <record name="ns:BPR_FinancialInformation" javaclass="com.wm.data.ISMemDataImpl">
+                    <value name="ns:BPR01__TransactionHandlingCode">C</value>
+                    <value name="ns:BPR02__TotalActualProviderPaymentAmount">10600.00</value>
+                    <value name="ns:BPR03__CreditOrDebitFlagCode">C</value>
+                    <value name="ns:BPR04__PaymentMethodCode">ACH</value>
+                    <value name="ns:BPR05__PaymentFormatCode">CCP</value>
+                    <null name="ns:BPR06__DepositoryFinancialInstitutionDFIIdentificationNumberQualifier"/>
+                    <null name="ns:BPR07__SenderDFIIdentifier"/>
+                    <value name="ns:BPR08__AccountNumberQualifier">DA</value>
+                    <value name="ns:BPR09__SenderBankAccountNumber">ACCT0001</value>
+                    <value name="ns:BPR10__PayerIdentifier">1311234567</value>
+                    <value name="ns:BPR11__OriginatingCompanySupplementalCode">ACME12345</value>
+                    <null name="ns:BPR12__DepositoryFinancialInstitutionDFIIdentificationNumberQualifier"/>
+                    <null name="ns:BPR13__ReceiverOrProviderBankIDNumber"/>
+                    <value name="ns:BPR14__AccountNumberQualifier">DA</value>
+                    <value name="ns:BPR15__ReceiverOrProviderAccountNumber">182389281</value>
+                    <value name="ns:BPR16__CheckIssueOrEFTEffectiveDate">20020108</value>
+                    <null name="ns:BPR17"/>
+                    <null name="ns:BPR18"/>
+                    <null name="ns:BPR19"/>
+                    <null name="ns:BPR20"/>
+                    <null name="ns:BPR21"/>
+                  </record>
+                  <record name="ns:TRN_ReassociationTraceNumber" javaclass="com.wm.data.ISMemDataImpl">
+                    <value name="ns:TRN01__TraceTypeCode">1</value>
+                    <value name="ns:TRN02__CheckOrEFTTraceNumber">3920394930203</value>
+                    <value name="ns:TRN03__PayerIdentifier">1311234567</value>
+                    <null name="ns:TRN04__OriginatingCompanySupplementalCode"/>
+                  </record>
+                  <record name="ns:DTM_ProductionDate" javaclass="com.wm.data.ISMemDataImpl">
+                    <value name="ns:DTM01__DateTimeQualifier">405</value>
+                    <value name="ns:DTM02__ProductionDate">20020108</value>
+                    <null name="ns:DTM03"/>
+                    <null name="ns:DTM04"/>
+                    <null name="ns:DTM05"/>
+                    <null name="ns:DTM06"/>
+                  </record>
+                  <record name="ns:Loop_1000A" javaclass="com.wm.data.ISMemDataImpl">
+                    <record name="ns:N1_PayerIdentification_1000A" javaclass="com.wm.data.ISMemDataImpl">
+                      <value name="ns:N101__EntityIdentifierCode">PR</value>
+                      <value name="ns:N102__PayerName">TEST JPG83511</value>
+                      <value name="ns:N103__IdentificationCodeQualifier">XV</value>
+                      <value name="ns:N104__PayerIdentifier">def540</value>
+                      <null name="ns:N105"/>
+                      <null name="ns:N106"/>
+                    </record>
+                    <record name="ns:N3_PayerAddress_1000A" javaclass="com.wm.data.ISMemDataImpl">
+                      <value name="ns:N301__PayerAddressLine">PO BOX 123</value>
+                      <value name="ns:N302__PayerAddressLine">157 WEST 57TH STREET</value>
+                    </record>
+                    <record name="ns:PER_PayerTechnicalContactInformation_1000A" javaclass="com.wm.data.ISMemDataImpl">
+                      <value name="ns:PER01__ContactFunctionCode">BL</value>
+                      <null name="ns:PER02__PayerTechnicalContactName"/>
+                      <value name="ns:PER03__CommunicationNumberQualifier">TE</value>
+                      <value name="ns:PER04__PayerContactCommunicationNumber">6145551212</value>
+                      <null name="ns:PER05__CommunicationNumberQualifier"/>
+                      <null name="ns:PER06__PayerTechnicalContactCommunicationNumber"/>
+                      <null name="ns:PER07__CommunicationNumberQualifier"/>
+                      <null name="ns:PER08__PayerContactCommunicationNumber"/>
+                      <null name="ns:PER09"/>
+                    </record>
+                  </record>
+                  <record name="ns:Loop_1000B" javaclass="com.wm.data.ISMemDataImpl">
+                    <record name="ns:N1_PayeeIdentification_1000B" javaclass="com.wm.data.ISMemDataImpl">
+                      <value name="ns:N101__EntityIdentifierCode">PE</value>
+                      <value name="ns:N102__PayeeName">ARTHUR JONES</value>
+                      <value name="ns:N103__IdentificationCodeQualifier">FI</value>
+                      <value name="ns:N104__PayeeIdentificationCode">111222333</value>
+                      <null name="ns:N105"/>
+                      <null name="ns:N106"/>
+                    </record>
+                    <record name="ns:N3_PayeeAddress_1000B" javaclass="com.wm.data.ISMemDataImpl">
+                      <value name="ns:N301__PayeeAddressLine">103 NORTH MAIN STREET</value>
+                      <value name="ns:N302__PayeeAddressLine">PO BOX 123</value>
+                    </record>
+                  </record>
+                  <record name="ns:Loop_2000" javaclass="com.wm.data.ISMemDataImpl">
+                    <record name="ns:LX_HeaderNumber_2000" javaclass="com.wm.data.ISMemDataImpl">
+                      <value name="ns:LX01__AssignedNumber">293212</value>
+                    </record>
+                    <record name="ns:Loop_2100" javaclass="com.wm.data.ISMemDataImpl">
+                      <record name="ns:CLP_ClaimPaymentInformation_2100" javaclass="com.wm.data.ISMemDataImpl">
+                        <value name="ns:CLP01__PatientControlNumber">2235057</value>
+                        <value name="ns:CLP02__ClaimStatusCode">1</value>
+                        <value name="ns:CLP03__TotalClaimChargeAmount">14000.00</value>
+                        <value name="ns:CLP04__ClaimPaymentAmount">10600.00</value>
+                        <null name="ns:CLP05__PatientResponsibilityAmount"/>
+                        <value name="ns:CLP06__ClaimFilingIndicatorCode">12</value>
+                        <value name="ns:CLP07__PayerClaimControlNumber">500</value>
+                        <value name="ns:CLP08__FacilityTypeCode">21</value>
+                        <value name="ns:CLP09__ClaimFrequencyCode">1</value>
+                        <null name="ns:CLP10"/>
+                        <null name="ns:CLP11__DiagnosisRelatedGroupDRGCode"/>
+                        <null name="ns:CLP12__DiagnosisRelatedGroupDRGWeight"/>
+                        <null name="ns:CLP13__DischargeFraction"/>
+                        <null name="ns:CLP14"/>
+                      </record>
+                      <record name="ns:NM1_PatientName_2100" javaclass="com.wm.data.ISMemDataImpl">
+                        <value name="ns:NM101__EntityIdentifierCode">QC</value>
+                        <value name="ns:NM102__EntityTypeQualifier">1</value>
+                        <value name="ns:NM103__PatientLastName">JOHNSON</value>
+                        <value name="ns:NM104__PatientFirstName">BARBARA</value>
+                        <value name="ns:NM105__PatientMiddleNameOrInitial">T</value>
+                        <null name="ns:NM106"/>
+                        <null name="ns:NM107__PatientNameSuffix"/>
+                        <value name="ns:NM108__IdentificationCodeQualifier">34</value>
+                        <value name="ns:NM109__PatientIdentifier">301301234</value>
+                        <null name="ns:NM110"/>
+                        <null name="ns:NM111"/>
+                        <null name="ns:NM112"/>
+                      </record>
+                      <array name="ns:Loop_2110" type="record" depth="1">
+                        <record javaclass="com.wm.data.ISMemDataImpl">
+                          <record name="ns:SVC_ServicePaymentInformation_2110" javaclass="com.wm.data.ISMemDataImpl">
+                            <record name="ns:SVC01_CompositeMedicalProcedureIdentifier_2110" javaclass="com.wm.data.ISMemDataImpl">
+                              <value name="ns:SVC01_01_ProductOrServiceIDQualifier">HC</value>
+                              <value name="ns:SVC01_02_AdjudicatedProcedureCode">99202</value>
+                              <value name="ns:SVC01_03_ProcedureModifier">A1</value>
+                              <null name="ns:SVC01_04_ProcedureModifier"/>
+                              <null name="ns:SVC01_05_ProcedureModifier"/>
+                              <null name="ns:SVC01_06_ProcedureModifier"/>
+                              <null name="ns:SVC01_07"/>
+                              <null name="ns:SVC01_08"/>
+                            </record>
+                            <value name="ns:SVC02__LineItemChargeAmount">2000.00</value>
+                            <value name="ns:SVC03__LineItemProviderPaymentAmount">1000.00</value>
+                            <null name="ns:SVC04__NationalUniformBillingCommitteeRevenueCode"/>
+                            <null name="ns:SVC05__UnitsOfServicePaidCount"/>
+                            <null name="ns:SVC06_CompositeMedicalProcedureIdentifier_2110"/>
+                            <null name="ns:SVC07__OriginalUnitsOfServiceCount"/>
+                          </record>
+                          <record name="ns:DTM_ServiceDate_2110" javaclass="com.wm.data.ISMemDataImpl">
+                            <value name="ns:DTM01__DateTimeQualifier">150</value>
+                            <value name="ns:DTM02__ServiceDate">20020108</value>
+                            <null name="ns:DTM03"/>
+                            <null name="ns:DTM04"/>
+                            <null name="ns:DTM05"/>
+                            <null name="ns:DTM06"/>
+                          </record>
+                          <record name="ns:CAS_ServiceAdjustment_2110" javaclass="com.wm.data.ISMemDataImpl">
+                            <value name="ns:CAS01__ClaimAdjustmentGroupCode">CO</value>
+                            <value name="ns:CAS02__AdjustmentReasonCode">P3</value>
+                            <value name="ns:CAS03__AdjustmentAmount">300.00</value>
+                            <null name="ns:CAS04__AdjustmentQuantity"/>
+                            <value name="ns:CAS05__AdjustmentReasonCode">P3</value>
+                            <value name="ns:CAS06__AdjustmentAmount">300.00</value>
+                            <null name="ns:CAS07__AdjustmentQuantity"/>
+                            <value name="ns:CAS08__AdjustmentReasonCode">P3</value>
+                            <value name="ns:CAS09__AdjustmentAmount">100.00</value>
+                            <null name="ns:CAS10__AdjustmentQuantity"/>
+                            <value name="ns:CAS11__AdjustmentReasonCode">P3</value>
+                            <value name="ns:CAS12__AdjustmentAmount">50.00</value>
+                            <null name="ns:CAS13__AdjustmentQuantity"/>
+                            <value name="ns:CAS14__AdjustmentReasonCode">P3</value>
+                            <value name="ns:CAS15__AdjustmentAmount">50.00</value>
+                            <null name="ns:CAS16__AdjustmentQuantity"/>
+                            <value name="ns:CAS17__AdjustmentReasonCode">P3</value>
+                            <value name="ns:CAS18__AdjustmentAmount">200.00</value>
+                            <value name="ns:CAS19__AdjustmentQuantity">100</value>
+                          </record>
+                        </record>
+                        <record javaclass="com.wm.data.ISMemDataImpl">
+                          <record name="ns:SVC_ServicePaymentInformation_2110" javaclass="com.wm.data.ISMemDataImpl">
+                            <record name="ns:SVC01_CompositeMedicalProcedureIdentifier_2110" javaclass="com.wm.data.ISMemDataImpl">
+                              <value name="ns:SVC01_01_ProductOrServiceIDQualifier">HC</value>
+                              <value name="ns:SVC01_02_AdjudicatedProcedureCode">99202</value>
+                              <value name="ns:SVC01_03_ProcedureModifier">AA</value>
+                              <null name="ns:SVC01_04_ProcedureModifier"/>
+                              <null name="ns:SVC01_05_ProcedureModifier"/>
+                              <null name="ns:SVC01_06_ProcedureModifier"/>
+                              <null name="ns:SVC01_07"/>
+                              <null name="ns:SVC01_08"/>
+                            </record>
+                            <value name="ns:SVC02__LineItemChargeAmount">3000.00</value>
+                            <value name="ns:SVC03__LineItemProviderPaymentAmount">2100.00</value>
+                            <null name="ns:SVC04__NationalUniformBillingCommitteeRevenueCode"/>
+                            <null name="ns:SVC05__UnitsOfServicePaidCount"/>
+                            <null name="ns:SVC06_CompositeMedicalProcedureIdentifier_2110"/>
+                            <null name="ns:SVC07__OriginalUnitsOfServiceCount"/>
+                          </record>
+                          <record name="ns:DTM_ServiceDate_2110" javaclass="com.wm.data.ISMemDataImpl">
+                            <value name="ns:DTM01__DateTimeQualifier">151</value>
+                            <value name="ns:DTM02__ServiceDate">20020108</value>
+                            <null name="ns:DTM03"/>
+                            <null name="ns:DTM04"/>
+                            <null name="ns:DTM05"/>
+                            <null name="ns:DTM06"/>
+                          </record>
+                          <record name="ns:CAS_ServiceAdjustment_2110" javaclass="com.wm.data.ISMemDataImpl">
+                            <value name="ns:CAS01__ClaimAdjustmentGroupCode">CO</value>
+                            <value name="ns:CAS02__AdjustmentReasonCode">P3</value>
+                            <value name="ns:CAS03__AdjustmentAmount">250.00</value>
+                            <null name="ns:CAS04__AdjustmentQuantity"/>
+                            <value name="ns:CAS05__AdjustmentReasonCode">P3</value>
+                            <value name="ns:CAS06__AdjustmentAmount">250.00</value>
+                            <null name="ns:CAS07__AdjustmentQuantity"/>
+                            <value name="ns:CAS08__AdjustmentReasonCode">P3</value>
+                            <value name="ns:CAS09__AdjustmentAmount">50.00</value>
+                            <null name="ns:CAS10__AdjustmentQuantity"/>
+                            <value name="ns:CAS11__AdjustmentReasonCode">P3</value>
+                            <value name="ns:CAS12__AdjustmentAmount">50.00</value>
+                            <null name="ns:CAS13__AdjustmentQuantity"/>
+                            <value name="ns:CAS14__AdjustmentReasonCode">P3</value>
+                            <value name="ns:CAS15__AdjustmentAmount">150.00</value>
+                            <null name="ns:CAS16__AdjustmentQuantity"/>
+                            <value name="ns:CAS17__AdjustmentReasonCode">P3</value>
+                            <value name="ns:CAS18__AdjustmentAmount">150.00</value>
+                            <value name="ns:CAS19__AdjustmentQuantity">.500</value>
+                          </record>
+                        </record>
+                        <record javaclass="com.wm.data.ISMemDataImpl">
+                          <record name="ns:SVC_ServicePaymentInformation_2110" javaclass="com.wm.data.ISMemDataImpl">
+                            <record name="ns:SVC01_CompositeMedicalProcedureIdentifier_2110" javaclass="com.wm.data.ISMemDataImpl">
+                              <value name="ns:SVC01_01_ProductOrServiceIDQualifier">HC</value>
+                              <value name="ns:SVC01_02_AdjudicatedProcedureCode">99202</value>
+                              <value name="ns:SVC01_03_ProcedureModifier">A2</value>
+                              <null name="ns:SVC01_04_ProcedureModifier"/>
+                              <null name="ns:SVC01_05_ProcedureModifier"/>
+                              <null name="ns:SVC01_06_ProcedureModifier"/>
+                              <null name="ns:SVC01_07"/>
+                              <null name="ns:SVC01_08"/>
+                            </record>
+                            <value name="ns:SVC02__LineItemChargeAmount">4000.00</value>
+                            <value name="ns:SVC03__LineItemProviderPaymentAmount">3200.00</value>
+                            <null name="ns:SVC04__NationalUniformBillingCommitteeRevenueCode"/>
+                            <null name="ns:SVC05__UnitsOfServicePaidCount"/>
+                            <null name="ns:SVC06_CompositeMedicalProcedureIdentifier_2110"/>
+                            <null name="ns:SVC07__OriginalUnitsOfServiceCount"/>
+                          </record>
+                          <record name="ns:DTM_ServiceDate_2110" javaclass="com.wm.data.ISMemDataImpl">
+                            <value name="ns:DTM01__DateTimeQualifier">472</value>
+                            <value name="ns:DTM02__ServiceDate">20020108</value>
+                            <null name="ns:DTM03"/>
+                            <null name="ns:DTM04"/>
+                            <null name="ns:DTM05"/>
+                            <null name="ns:DTM06"/>
+                          </record>
+                          <record name="ns:CAS_ServiceAdjustment_2110" javaclass="com.wm.data.ISMemDataImpl">
+                            <value name="ns:CAS01__ClaimAdjustmentGroupCode">CO</value>
+                            <value name="ns:CAS02__AdjustmentReasonCode">P3</value>
+                            <value name="ns:CAS03__AdjustmentAmount">135.00</value>
+                            <null name="ns:CAS04__AdjustmentQuantity"/>
+                            <value name="ns:CAS05__AdjustmentReasonCode">P3</value>
+                            <value name="ns:CAS06__AdjustmentAmount">135.00</value>
+                            <null name="ns:CAS07__AdjustmentQuantity"/>
+                            <value name="ns:CAS08__AdjustmentReasonCode">P3</value>
+                            <value name="ns:CAS09__AdjustmentAmount">135.00</value>
+                            <null name="ns:CAS10__AdjustmentQuantity"/>
+                            <value name="ns:CAS11__AdjustmentReasonCode">P3</value>
+                            <value name="ns:CAS12__AdjustmentAmount">135.00</value>
+                            <null name="ns:CAS13__AdjustmentQuantity"/>
+                            <value name="ns:CAS14__AdjustmentReasonCode">P3</value>
+                            <value name="ns:CAS15__AdjustmentAmount">135.00</value>
+                            <null name="ns:CAS16__AdjustmentQuantity"/>
+                            <value name="ns:CAS17__AdjustmentReasonCode">P3</value>
+                            <value name="ns:CAS18__AdjustmentAmount">125.00</value>
+                            <value name="ns:CAS19__AdjustmentQuantity">123.45</value>
+                          </record>
+                        </record>
+                        <record javaclass="com.wm.data.ISMemDataImpl">
+                          <record name="ns:SVC_ServicePaymentInformation_2110" javaclass="com.wm.data.ISMemDataImpl">
+                            <record name="ns:SVC01_CompositeMedicalProcedureIdentifier_2110" javaclass="com.wm.data.ISMemDataImpl">
+                              <value name="ns:SVC01_01_ProductOrServiceIDQualifier">HC</value>
+                              <value name="ns:SVC01_02_AdjudicatedProcedureCode">99202</value>
+                              <value name="ns:SVC01_03_ProcedureModifier">A1</value>
+                              <null name="ns:SVC01_04_ProcedureModifier"/>
+                              <null name="ns:SVC01_05_ProcedureModifier"/>
+                              <null name="ns:SVC01_06_ProcedureModifier"/>
+                              <null name="ns:SVC01_07"/>
+                              <null name="ns:SVC01_08"/>
+                            </record>
+                            <value name="ns:SVC02__LineItemChargeAmount">5000.00</value>
+                            <value name="ns:SVC03__LineItemProviderPaymentAmount">4300.00</value>
+                            <null name="ns:SVC04__NationalUniformBillingCommitteeRevenueCode"/>
+                            <null name="ns:SVC05__UnitsOfServicePaidCount"/>
+                            <null name="ns:SVC06_CompositeMedicalProcedureIdentifier_2110"/>
+                            <null name="ns:SVC07__OriginalUnitsOfServiceCount"/>
+                          </record>
+                          <record name="ns:DTM_ServiceDate_2110" javaclass="com.wm.data.ISMemDataImpl">
+                            <value name="ns:DTM01__DateTimeQualifier">150</value>
+                            <value name="ns:DTM02__ServiceDate">20020108</value>
+                            <null name="ns:DTM03"/>
+                            <null name="ns:DTM04"/>
+                            <null name="ns:DTM05"/>
+                            <null name="ns:DTM06"/>
+                          </record>
+                          <record name="ns:CAS_ServiceAdjustment_2110" javaclass="com.wm.data.ISMemDataImpl">
+                            <value name="ns:CAS01__ClaimAdjustmentGroupCode">CO</value>
+                            <value name="ns:CAS02__AdjustmentReasonCode">P3</value>
+                            <value name="ns:CAS03__AdjustmentAmount">120.00</value>
+                            <null name="ns:CAS04__AdjustmentQuantity"/>
+                            <value name="ns:CAS05__AdjustmentReasonCode">P3</value>
+                            <value name="ns:CAS06__AdjustmentAmount">120.00</value>
+                            <null name="ns:CAS07__AdjustmentQuantity"/>
+                            <value name="ns:CAS08__AdjustmentReasonCode">P3</value>
+                            <value name="ns:CAS09__AdjustmentAmount">120.00</value>
+                            <null name="ns:CAS10__AdjustmentQuantity"/>
+                            <value name="ns:CAS11__AdjustmentReasonCode">P3</value>
+                            <value name="ns:CAS12__AdjustmentAmount">120.00</value>
+                            <null name="ns:CAS13__AdjustmentQuantity"/>
+                            <value name="ns:CAS14__AdjustmentReasonCode">P3</value>
+                            <value name="ns:CAS15__AdjustmentAmount">120.00</value>
+                            <null name="ns:CAS16__AdjustmentQuantity"/>
+                            <value name="ns:CAS17__AdjustmentReasonCode">P3</value>
+                            <value name="ns:CAS18__AdjustmentAmount">100.00</value>
+                            <value name="ns:CAS19__AdjustmentQuantity">100</value>
+                          </record>
+                        </record>
+                      </array>
+                    </record>
+                  </record>
+                  <record name="ns:SE_TransactionSetTrailer" javaclass="com.wm.data.ISMemDataImpl">
+                    <value name="ns:SE01__TransactionSegmentCount">25</value>
+                    <value name="ns:SE02__TransactionSetControlNumber">0001</value>
+                  </record>
+                </record>
+              </array>
+              <record name="GE" javaclass="com.wm.data.ISMemDataImpl">
+                <value name="GE01">1</value>
+                <value name="GE02">1</value>
+              </record>
+            </record>
+          </array>
+          <record name="IEA" javaclass="com.wm.data.ISMemDataImpl">
+            <value name="IEA01">1</value>
+            <value name="IEA02">000000535</value>
+          </record>
+        </record>
+      </array>
+    </record>
+  </record>
+</IDataXMLCoder>
