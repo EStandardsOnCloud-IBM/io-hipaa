@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<webMethodsTestSuite description="Auto Generated from Template" name="TS_testHipaaMessageConversion.xml">
+    <webMethodsTestCase description="Generate a Test Wizard" name="TC_testHipaa276ToIData">
+        <service folder="TestParser" name="testHipaa276ToIData">
+            <input>
+                <file filename="resources/test/data/TestParser_testHipaa276ToIData_input.xml"/>
+            </input>
+            <expected>
+                <file filename="resources/test/data/TestParser_testHipaa276ToIData_output.xml"/>
+            </expected>
+        </service>
+    </webMethodsTestCase>
+    <webMethodsTestCase description="Generate a Test Wizard" name="TC_testConvert">
+        <service folder="test" name="testConvert">
+            <input>
+                <file filename="resources/test/data/test_testConvertToIData_837D_input.xml"/>
+            </input>
+            <expected>
+                <file filename="resources/test/data/test_testConvertToIData_837D_output.xml"/>
+            </expected>
+        </service>
+    </webMethodsTestCase>
+    <webMethodsTestCase description="Generate a Test Wizard" name="TC_testHipaa276ToIData_InvalidMessage">
+        <service folder="TestParser" name="testHipaa276ToIData_InvalidMessage">
+            <input>
+                <file filename="resources/test/data/TestParser_testHipaa276ToIData_InvalidMessage_input.xml"/>
+            </input>
+            <expected>
+                <file filename="resources/test/data/TestParser_testHipaa276ToIData_InvalidMessage_output.xml"/>
+            </expected>
+        </service>
+    </webMethodsTestCase>
+</webMethodsTestSuite>

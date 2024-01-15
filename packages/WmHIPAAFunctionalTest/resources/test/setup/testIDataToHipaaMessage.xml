@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<webMethodsTestSuite description="Auto Generated from Template" name="TS_testIDataToHipaaMessage.xml">
+    <webMethodsTestCase description="Generate a Test Wizard" name="TC_testIDataToHipaa_222A1">
+        <service folder="TestParser" name="testIDataToHipaa_222A1">
+            <input>
+                <file filename="resources/test/data/TestParser_testIDataToHipaa_222A1_input.xml"/>
+            </input>
+            <expected>
+                <file filename="resources/test/data/TestParser_testIDataToHipaa_222A1_output.xml"/>
+            </expected>
+        </service>
+    </webMethodsTestCase>
+    <webMethodsTestCase description="Generate a Test Wizard" name="TC_testIDataToHipaa_276">
+        <service folder="TestParser" name="testIDataToHipaa_276">
+            <input>
+                <file filename="resources/test/data/TestParser_testIDataToHipaa_276_input.xml"/>
+            </input>
+            <expected>
+                <file filename="resources/test/data/TestParser_testIDataToHipaa_276_output.xml"/>
+            </expected>
+        </service>
+    </webMethodsTestCase>
+</webMethodsTestSuite>
