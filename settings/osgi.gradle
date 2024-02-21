@@ -18,7 +18,7 @@ dependencies {
 	providedCompile(
 		project.modules.osgi,
 	)
-	testCompile(
+	testImplementation(
 		project.modules.junit,
 	)
 }
