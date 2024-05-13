@@ -15,7 +15,7 @@ on:
 
 jobs:
   build:
-    runs-on: [ self-hosted, onprem_dae, docker ]
+    runs-on: [ self-hosted, onprem_dae ]
 
     steps:
       - name: checkout
