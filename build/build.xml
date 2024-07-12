@@ -31,10 +31,10 @@
 		<pathelement location="${depend.dir}\wm-g11nutils.jar"/>
 		<pathelement location="${depend.dir}\wm-scg-audit.jar"/>
 		<pathelement location="${depend.dir}\wm-scg-core.jar"/>
-		<pathelement location="${depend.dir}\terracotta-toolkit-runtime-ee.jar"/>
-		<pathelement location="${depend.dir}\ehcache-core-ee.jar"/>
-		<pathelement location="${depend.dir}\ehcache-terracotta-ee.jar"/>
-		<pathelement location="${depend.dir}\ehcache-ee-terracotta-client-all.jar"/>
+		<!--pathelement location="${depend.dir}\terracotta-toolkit-runtime-ee.jar"/-->
+		<!--pathelement location="${depend.dir}\ehcache-core-ee.jar"/-->
+		<!--pathelement location="${depend.dir}\ehcache-terracotta-ee.jar"/-->
+		<!--pathelement location="${depend.dir}\ehcache-ee-terracotta-client-all.jar"/-->
 		<pathelement location="${depend.dir}\SoftwareAGInstaller96_172.jar"/>
 		<pathelement location="${depend.dir}\modnodeutil.jar"/>
 	</path>
