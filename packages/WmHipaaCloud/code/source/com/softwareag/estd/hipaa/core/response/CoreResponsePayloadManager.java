@@ -4,6 +4,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
+import com.softwareag.estd.hipaa.common.utils.HIPAAUtils;
 import com.softwareag.estd.hipaa.exception.HipaaException;
 import com.softwareag.estd.hipaa.logging.BaseLogger;
 import com.softwareag.estd.hipaa.logging.LoggerFactory;
@@ -97,7 +98,7 @@ public final class CoreResponsePayloadManager {
 				removePayloadFromMap(payloadID);
 			}
 		} catch (Exception e) {
-			e.printStackTrace();
+			LOGGER.error(HIPAAUtils.getStackTraceMessage(e), e);
 		}
 	}
 

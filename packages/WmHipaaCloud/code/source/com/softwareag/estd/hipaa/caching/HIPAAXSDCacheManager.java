@@ -165,6 +165,8 @@ public class HIPAAXSDCacheManager {
 		DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
 		factory.setIgnoringElementContentWhitespace(true);
 		factory.setIgnoringComments(true);
+		factory.setFeature("http://apache.org/xml/features/disallow-doctype-decl",true);
+		factory.setXIncludeAware(false);
 		DocumentBuilder builder = factory.newDocumentBuilder();
 		InputStream stream = null;
 		Document xsdDocument = null;

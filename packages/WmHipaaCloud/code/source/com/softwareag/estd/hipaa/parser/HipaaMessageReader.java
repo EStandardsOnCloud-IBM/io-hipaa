@@ -308,7 +308,8 @@ public class HipaaMessageReader implements HIPAAConstants {
 			}
 		} catch (IOException e) {
 			// some IO exception occured, so close the stream and throw the exception back.
-			throw new HipaaException(e);
+			LoggerFactory.getGeneralLogger().error(HIPAAUtils.getStackTraceMessage(e),e);
+			throw new HipaaException("Exception occurred while reading stream: " + e.getLocalizedMessage());
 		} finally {
 			if (hipaaMessageStream != null) {
 				try {

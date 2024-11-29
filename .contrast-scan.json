@@ -1,0 +1,6 @@
+{
+  "excludes": [   
+	"**/WmHIPAAFunctionalTest/**",
+    "**/WMHIPAAJunitTest/**"
+  ]
+}

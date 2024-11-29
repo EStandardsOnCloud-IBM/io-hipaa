@@ -13,6 +13,7 @@ import java.io.PrintWriter;
 import java.util.Collections;
 import java.util.List;
 
+import com.softwareag.estd.hipaa.common.utils.HIPAAUtils;
 import net.sf.ehcache.Cache;
 import net.sf.ehcache.CacheManager;
 import net.sf.ehcache.Element;
@@ -55,7 +56,8 @@ public class EhCacheImpl implements ICache {
 			isInitialized = true;
 			//EBMSLogger.logInfo(EBMSLogger.FAC_GENERAL, 1006);
 		}catch (IOException t) {
-			throw new HipaaException(t);
+			logger.warn(HIPAAUtils.getStackTraceMessage(t),t);
+			throw new HipaaException("Exception occurred during EhCache initialization: " + t.getLocalizedMessage());
 		}
 	}
 

@@ -398,7 +398,8 @@ public class DatabaseStore {
 			}
 			con.commit();
 		}  catch(SQLException e) {
-			throw new HipaaException(e);
+			LoggerFactory.getCodeSourceLogger().error(HIPAAUtils.getStackTraceMessage(e),e);
+			throw new HipaaException("Exception occurred during custom codes deletion: " + e.getLocalizedMessage());
 		} finally {
 			HIPAAUtils.closeQuietly(stmt);
 		}

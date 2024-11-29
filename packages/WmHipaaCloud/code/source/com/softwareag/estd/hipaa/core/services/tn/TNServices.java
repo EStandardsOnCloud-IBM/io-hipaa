@@ -337,7 +337,7 @@ public class TNServices {
 				}
 			}
 		} catch (Exception e) {
-			e.printStackTrace();
+			LOGGER.warn(HIPAAUtils.getStackTraceMessage(e),e);
 		}
 		return false;
 	}
