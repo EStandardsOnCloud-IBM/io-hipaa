@@ -9,6 +9,7 @@ import java.util.List;
 
 import com.softwareag.estd.hipaa.codesource.dbstore.DatabaseStore;
 import com.softwareag.estd.hipaa.common.HipaaStringUtils;
+import com.softwareag.estd.hipaa.common.utils.HIPAAUtils;
 import com.softwareag.estd.hipaa.exception.HipaaException;
 import com.softwareag.estd.hipaa.logging.LoggerFactory;
 
@@ -67,7 +68,7 @@ public class BatchCodeSetHandler extends ICodeSetHandler{
 				try {
 					reader.close();
 				} catch (IOException e) {
-					e.printStackTrace();
+					LoggerFactory.getCodeSourceLogger().warn(HIPAAUtils.getStackTraceMessage(e), e);
 				}
 			}
 			codes.clear();

@@ -319,7 +319,7 @@ public class CoreValidatorUtils {
 					mm.addBodyPart(bodyPart);
 				} catch (MessagingException e) {
 					LOGGER.logError(HIPAAUtils.getStackTraceMessage(e),e);
-					throw new CoreTransportException(LOGGER.getMessage(CoreLogMessages.MIME_PROCESSING_FAILED), e);
+					throw new CoreTransportException(LOGGER.getMessage(CoreLogMessages.MIME_PROCESSING_FAILED));
 				}
 			}
 		}
@@ -363,7 +363,7 @@ public class CoreValidatorUtils {
 			data = null;
 		} catch (IOException e) {
 			LOGGER.logError(HIPAAUtils.getStackTraceMessage(e),e);
-			throw new CoreTransportException(LOGGER.getMessage(CoreLogMessages.MIME_INPUTSTREAM_BYTESTREAM), e);
+			throw new CoreTransportException(LOGGER.getMessage(CoreLogMessages.MIME_INPUTSTREAM_BYTESTREAM));
 		}
 		LOGGER.logDebug("Exiting createReservationIfRequired()");
 		return dataStream;
@@ -401,7 +401,7 @@ public class CoreValidatorUtils {
 					}
 				} catch (IOException e) {
 					LOGGER.logError(HIPAAUtils.getStackTraceMessage(e),e);
-					throw new CoreTransportException(LOGGER.getMessage(CoreLogMessages.MIME_INPUTSTREAM_IDATA), e);
+					throw new CoreTransportException(LOGGER.getMessage(CoreLogMessages.MIME_INPUTSTREAM_IDATA));
 
 				} finally {
 					if (bodyContentStream != null) {
@@ -409,7 +409,7 @@ public class CoreValidatorUtils {
 							bodyContentStream.close();
 						} catch (IOException e) {
 							LOGGER.logError(e);
-							throw new CoreTransportException(LOGGER.getMessage(CoreLogMessages.MIME_INPUT_OUTPUT_ERROR), e);
+							throw new CoreTransportException(LOGGER.getMessage(CoreLogMessages.MIME_INPUT_OUTPUT_ERROR));
 						}
 						bodyContentStream = null;
 					}
@@ -418,7 +418,7 @@ public class CoreValidatorUtils {
 							byteBodyOutputStream.close();
 						} catch (IOException e) {
 							LOGGER.logError(e);
-							throw new CoreTransportException(LOGGER.getMessage(CoreLogMessages.MIME_INPUT_OUTPUT_ERROR), e);
+							throw new CoreTransportException(LOGGER.getMessage(CoreLogMessages.MIME_INPUT_OUTPUT_ERROR));
 						}
 						byteBodyOutputStream = null;
 					}
@@ -426,7 +426,7 @@ public class CoreValidatorUtils {
 			}
 		} catch (MessagingException e) {
 			LOGGER.logError(HIPAAUtils.getStackTraceMessage(e),e);
-			throw new CoreTransportException(LOGGER.getMessage(CoreLogMessages.MIME_PROCESSING_FAILED), e);
+			throw new CoreTransportException(LOGGER.getMessage(CoreLogMessages.MIME_PROCESSING_FAILED));
 		}
 		LOGGER.logDebug("Exiting createMIMEPartPipelineData()");
 		return requestIdata;
@@ -449,14 +449,14 @@ public class CoreValidatorUtils {
 			stream = new ByteArrayInputStream(byteOutputStream.toByteArray());
 		} catch (IOException | MessagingException e) {
 			LOGGER.logError(e);
-			throw new CoreTransportException(LOGGER.getMessage(CoreLogMessages.MIME_INPUT_OUTPUT_ERROR), e);
+			throw new CoreTransportException(LOGGER.getMessage(CoreLogMessages.MIME_INPUT_OUTPUT_ERROR));
 		} finally {
 			if (byteOutputStream != null) {
 				try {
 					byteOutputStream.close();
 				} catch (IOException e) {
 					LOGGER.logError(e);
-					throw new CoreTransportException(LOGGER.getMessage(CoreLogMessages.MIME_INPUT_OUTPUT_ERROR), e);
+					throw new CoreTransportException(LOGGER.getMessage(CoreLogMessages.MIME_INPUT_OUTPUT_ERROR));
 				}
 			}
 			if (stream != null) {
@@ -464,7 +464,7 @@ public class CoreValidatorUtils {
 					stream.close();
 				} catch (IOException e) {
 					LOGGER.logError(e);
-					throw new CoreTransportException(LOGGER.getMessage(CoreLogMessages.MIME_INPUT_OUTPUT_ERROR), e);
+					throw new CoreTransportException(LOGGER.getMessage(CoreLogMessages.MIME_INPUT_OUTPUT_ERROR));
 				}
 			}
 		}
