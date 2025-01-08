@@ -16,6 +16,7 @@ import javax.xml.bind.DatatypeConverter;
 
 import com.softwareag.estd.hipaa.codesource.dbstore.DatabaseStore;
 import com.softwareag.estd.hipaa.common.HipaaStringUtils;
+import com.softwareag.estd.hipaa.common.utils.HIPAAUtils;
 import com.softwareag.estd.hipaa.exception.HipaaApplicationException;
 import com.softwareag.estd.hipaa.exception.HipaaException;
 import com.softwareag.estd.hipaa.logging.LoggerFactory;
@@ -144,8 +145,9 @@ public abstract class ICodeSetHandler implements Serializable {
 			codeSet = store.readCodeSet(codeSourceId, getSearchQuery(searchString, tableName));
 
 		} catch (SQLException e) {
+			LoggerFactory.getCodeSourceLogger().error(HIPAAUtils.getStackTraceMessage(e),e);
 			String errorMsg = LoggerFactory.getCodeSourceLogger().getMessage(5007, codeSourceId, e.getMessage());
-			throw new HipaaApplicationException(errorMsg,e);
+			throw new HipaaApplicationException(errorMsg);
 		} finally {
 			if (store != null) {
 				store.shutdown();
@@ -190,7 +192,8 @@ public abstract class ICodeSetHandler implements Serializable {
 			store = new DatabaseStore();
 			codeSet = store.readCodeSet(codeSourceId, getSelectQuery(tableName));
         } catch (SQLException e) {
-			throw new HipaaApplicationException(e);
+			LoggerFactory.getCodeSourceLogger().error(HIPAAUtils.getStackTraceMessage(e),e);
+			throw new HipaaApplicationException("Exception occurred: " + e.getLocalizedMessage());
 		} finally {
 			if (store != null) {
 				store.shutdown();
@@ -214,7 +217,8 @@ public abstract class ICodeSetHandler implements Serializable {
 			store = new DatabaseStore();
 			codeSet = store.readCodeSet(codeSourceId, getSelectQuery(tableName), startIdx, endIdx);
         } catch (SQLException e) {
-			throw new HipaaApplicationException(e);
+			LoggerFactory.getCodeSourceLogger().error(HIPAAUtils.getStackTraceMessage(e),e);
+			throw new HipaaApplicationException("Exception occurred: " + e.getLocalizedMessage());
 		} finally {
 			if (store != null) {
 				store.shutdown();
@@ -239,7 +243,8 @@ public abstract class ICodeSetHandler implements Serializable {
 			store = new DatabaseStore();
 			codeSetMap = store.readCodeSetMap(codeSourceId, getSelectQuery(tableName));
         } catch (SQLException e) {
-			throw new HipaaApplicationException(e);
+			LoggerFactory.getCodeSourceLogger().error(HIPAAUtils.getStackTraceMessage(e),e);
+			throw new HipaaApplicationException("Exception occurred: " + e.getLocalizedMessage());
 		} finally {
 			if (store != null) {
 				store.shutdown();
@@ -267,7 +272,8 @@ public abstract class ICodeSetHandler implements Serializable {
 				return codeSetData.getLongDescription();
 			}
 		} catch (SQLException e) {
-			throw new HipaaApplicationException(e);
+			LoggerFactory.getCodeSourceLogger().error(HIPAAUtils.getStackTraceMessage(e),e);
+			throw new HipaaApplicationException("Exception occurred: " + e.getLocalizedMessage());
 		} finally {
 			if (store != null) {
 				store.shutdown();

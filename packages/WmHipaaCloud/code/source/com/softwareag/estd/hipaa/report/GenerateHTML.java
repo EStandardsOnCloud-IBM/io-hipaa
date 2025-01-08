@@ -1,18 +1,16 @@
 package com.softwareag.estd.hipaa.report;
 
-import java.io.ByteArrayInputStream;
-import java.io.ByteArrayOutputStream;
-import java.io.File;
-import java.io.IOException;
-import java.io.InputStream;
+import java.io.*;
 import java.nio.charset.StandardCharsets;
 
+import javax.xml.XMLConstants;
 import javax.xml.transform.Transformer;
 import javax.xml.transform.TransformerFactory;
 import javax.xml.transform.stream.StreamResult;
 import javax.xml.transform.stream.StreamSource;
 
 import com.softwareag.estd.hipaa.common.HIPAAConstants;
+import com.softwareag.estd.hipaa.common.utils.HIPAAXMLUtils;
 import com.softwareag.estd.hipaa.common.utils.ServerUtils;
 import com.softwareag.estd.hipaa.config.HipaaConfig;
 import com.softwareag.estd.hipaa.logging.LoggerFactory;
@@ -38,8 +36,15 @@ public class GenerateHTML {
 			File xslfile = new File(xslReportFile);
 			if (xslfile.exists()) {
 				TransformerFactory tFactory = TransformerFactory.newInstance();
+				try {
+					tFactory.setAttribute(XMLConstants.ACCESS_EXTERNAL_DTD, "");
+					tFactory.setAttribute(XMLConstants.ACCESS_EXTERNAL_STYLESHEET, "");
+				} catch (Exception exc) {
+					// Dropping the expected exception message since this is done as part of fixing SAST issues
+				}
 				Transformer transformer =
-				        tFactory.newTransformer(new javax.xml.transform.stream.StreamSource(xslReportFile));
+						tFactory.newTransformer(new javax.xml.transform.stream.StreamSource(
+								new StringReader(HIPAAXMLUtils.readFromFile(xslReportFile))));
 				setSeverityParameters(transformer);
 				StreamSource source = new javax.xml.transform.stream.StreamSource();
 				byteArrayInputStream = new ByteArrayInputStream(xmlReport.getBytes(StandardCharsets.UTF_8));

@@ -9,6 +9,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.StringWriter;
 
+import javax.xml.XMLConstants;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
 import javax.xml.parsers.ParserConfigurationException;
@@ -18,6 +19,8 @@ import javax.xml.transform.TransformerFactory;
 import javax.xml.transform.dom.DOMSource;
 import javax.xml.transform.stream.StreamResult;
 
+import com.softwareag.estd.hipaa.logging.BaseLogger;
+import com.softwareag.estd.hipaa.logging.LoggerFactory;
 import org.w3c.dom.Document;
 import org.w3c.dom.NamedNodeMap;
 import org.w3c.dom.Node;
@@ -28,7 +31,7 @@ import com.softwareag.estd.hipaa.exception.HipaaApplicationException;
 import com.softwareag.estd.hipaa.exception.HipaaException;
 
 public class HIPAAXMLUtils {
-	
+	private static BaseLogger LOGGER = LoggerFactory.getGeneralLogger();
 	private HIPAAXMLUtils() {
 		super();
 	}
@@ -36,10 +39,12 @@ public class HIPAAXMLUtils {
 	public static String nodeToString(Node node) {
 		StringWriter writer = new StringWriter();
 		try {
-		Transformer transformer = TransformerFactory.newInstance().newTransformer();
-		transformer.setOutputProperty(OutputKeys.OMIT_XML_DECLARATION, "yes");
-		transformer.setOutputProperty(OutputKeys.INDENT, "yes");
-		transformer.transform(new DOMSource(node), new StreamResult(writer));
+			TransformerFactory transformerFactory =	TransformerFactory.newInstance();
+			transformerFactory.setFeature(XMLConstants.FEATURE_SECURE_PROCESSING, true);
+			Transformer transformer = transformerFactory.newTransformer();
+			transformer.setOutputProperty(OutputKeys.OMIT_XML_DECLARATION, "yes");
+			transformer.setOutputProperty(OutputKeys.INDENT, "yes");
+			transformer.transform(new DOMSource(node), new StreamResult(writer));
 		}catch(Exception e) {
 			throw new HipaaException(e);
 		}
@@ -62,9 +67,11 @@ public class HIPAAXMLUtils {
 			readXSDDataAsStream = getFileDataAsStream(schemaLocation); 	
 			document = builder.parse(readXSDDataAsStream);
 		} catch (IOException e) {
-			throw new HipaaApplicationException(e);
+			LOGGER.warn(HIPAAUtils.getStackTraceMessage(e),e);
+			throw new HipaaApplicationException("Exception occurred during document creation: " + e.getLocalizedMessage());
 		} catch (SAXException e) {
-			throw new HipaaApplicationException(e);
+			LOGGER.warn(HIPAAUtils.getStackTraceMessage(e),e);
+			throw new HipaaApplicationException("Exception occurred closing stream: " + e.getLocalizedMessage());
 		}finally {
 			closeStreamResources(readXSDDataAsStream);
 		}
@@ -76,7 +83,8 @@ public class HIPAAXMLUtils {
 			try {
 				stream.close();
 			} catch (IOException e) {
-				throw new HipaaApplicationException(e);
+				LOGGER.warn(HIPAAUtils.getStackTraceMessage(e),e);
+				throw new HipaaApplicationException("Exception occurred closing stream: " + e.getLocalizedMessage());
 			}
 		}
 	}
@@ -121,9 +129,11 @@ public class HIPAAXMLUtils {
 		try {
 			document = builder.parse(stream);
 		} catch (IOException e) {
-			throw new HipaaException(e);
+			LOGGER.warn(HIPAAUtils.getStackTraceMessage(e),e);
+			throw new HipaaException("IOException occurred creating docuemnt from XML: " + e.getLocalizedMessage());
 		} catch (SAXException e) {
-			throw new HipaaException(e);
+			LOGGER.warn(HIPAAUtils.getStackTraceMessage(e),e);
+			throw new HipaaException("SAXException occurred creating docuemnt from XML: " + e.getLocalizedMessage());
 		} finally {
 			closeStreamResources(stream);
 		}
