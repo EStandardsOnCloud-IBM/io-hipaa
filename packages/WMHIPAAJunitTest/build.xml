@@ -44,8 +44,8 @@
     <path id="WmHipaa.classpath">
         <pathelement location="${local.HIPAAJunitsdir}/bin"/>
         <pathelement location="${local.HIPAAdir}/build/depend/antlr-runtime-3.4.jar"/>
-        <pathelement location="${local.HIPAAdir}/build/depend/ehcache-core-ee.jar"/>
-        <pathelement location="${local.HIPAAdir}/build/depend/ehcache-terracotta-ee.jar"/>
+        <!--pathelement location="${local.HIPAAdir}/build/depend/ehcache-core-ee.jar"/-->
+        <!--pathelement location="${local.HIPAAdir}/build/depend/ehcache-terracotta-ee.jar"/-->
         <pathelement location="${local.HIPAAdir}/build/depend/gf.javax.mail.jar"/>
         <pathelement location="${local.HIPAAdir}/build/depend/icu4j.jar"/>
         <pathelement location="${local.HIPAAdir}/build/depend/jmockit.jar"/>
@@ -56,7 +56,7 @@
         <pathelement location="${local.HIPAAdir}/build/depend/svnClientAdapter.jar"/>
         <pathelement location="${local.HIPAAdir}/build/depend/svnjavahl.jar"/>
         <pathelement location="${local.HIPAAdir}/build/depend/svnkit.jar"/>
-        <pathelement location="${local.HIPAAdir}/build/depend/terracotta-toolkit-runtime-ee.jar"/>
+        <!--pathelement location="${local.HIPAAdir}/build/depend/terracotta-toolkit-runtime-ee.jar"/-->
         <pathelement location="${local.HIPAAdir}/build/depend/tncore.jar"/>
         <pathelement location="${local.HIPAAdir}/build/depend/wm-g11nutils.jar"/>
         <pathelement location="${local.HIPAAdir}/build/depend/wm-isclient.jar"/>
@@ -71,12 +71,12 @@
     </path>
     <path id="HIPPAJunits.classpath">
         <pathelement location="bin"/>
-        <pathelement location="${local.HIPAAdir}/build/depend/ehcache-core-ee.jar"/>
-        <pathelement location="${local.HIPAAdir}/build/depend/ehcache-terracotta-ee.jar"/>
+        <!--pathelement location="${local.HIPAAdir}/build/depend/ehcache-core-ee.jar"/-->
+        <!--pathelement location="${local.HIPAAdir}/build/depend/ehcache-terracotta-ee.jar"/-->
         <pathelement location="${local.HIPAAdir}/build/depend/jmockit.jar"/>
         <pathelement location="${local.HIPAAdir}/build/depend/slf4j.api_1.6.1.jar"/>
         <pathelement location="${local.HIPAAdir}/build/depend/SoftwareAGInstaller901_554.jar"/>
-        <pathelement location="${local.HIPAAdir}/build/depend/terracotta-toolkit-runtime-ee.jar"/>
+        <!--pathelement location="${local.HIPAAdir}/build/depend/terracotta-toolkit-runtime-ee.jar"/-->
         <pathelement location="${local.HIPAAdir}/build/depend/tncore.jar"/>
         <pathelement location="${local.HIPAAdir}/build/depend/wm-g11nutils.jar"/>
         <pathelement location="${local.HIPAAdir}/build/depend/wm-isclient.jar"/>

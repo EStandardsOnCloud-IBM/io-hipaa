@@ -1,0 +1,352 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<IDataXMLCoder version="1.0">
+  <record javaclass="com.wm.util.Values">
+    <record name="hipaaIData" javaclass="com.wm.data.ISMemDataImpl">
+      <record name="ns:ST_TransactionSetHeader" javaclass="com.wm.data.ISMemDataImpl">
+        <value name="ns:ST01__TransactionSetIdentifierCode">837</value>
+        <value name="ns:ST02__TransactionSetControlNumber">987654</value>
+        <value name="ns:ST03__ImplementationGuideVersionName">005010X222A1</value>
+      </record>
+      <record name="ns:BHT_BeginningOfHierarchicalTransaction" javaclass="com.wm.data.ISMemDataImpl">
+        <value name="ns:BHT01__HierarchicalStructureCode">0019</value>
+        <value name="ns:BHT02__TransactionSetPurposeCode">00</value>
+        <value name="ns:BHT03__OriginatorApplicationTransactionIdentifier">0123</value>
+        <value name="ns:BHT04__TransactionSetCreationDate">20040618</value>
+        <value name="ns:BHT05__TransactionSetCreationTime">0932</value>
+        <value name="ns:BHT06__ClaimOrEncounterIdentifier">CH</value>
+      </record>
+      <record name="ns:Loop_1000A" javaclass="com.wm.data.ISMemDataImpl">
+        <record name="ns:NM1_SubmitterName_1000A" javaclass="com.wm.data.ISMemDataImpl">
+          <value name="ns:NM101__EntityIdentifierCode">41</value>
+          <value name="ns:NM102__EntityTypeQualifier">2</value>
+          <value name="ns:NM103__SubmitterLastOrOrganizationName">ABC SUBMITTER</value>
+          <value name="ns:NM108__IdentificationCodeQualifier">46</value>
+          <value name="ns:NM109__SubmitterIdentifier">999999999</value>
+        </record>
+        <array name="ns:PER_SubmitterEDIContactInformation_1000A" type="record" depth="1">
+          <record javaclass="com.wm.data.ISMemDataImpl">
+            <value name="ns:PER01__ContactFunctionCode">IC</value>
+            <value name="ns:PER02__SubmitterContactName">JOHN SMITH</value>
+            <value name="ns:PER03__CommunicationNumberQualifier">TE</value>
+            <value name="ns:PER04__CommunicationNumber">5555551234</value>
+            <value name="ns:PER05__CommunicationNumberQualifier">EX</value>
+            <value name="ns:PER06__CommunicationNumber">123</value>
+          </record>
+        </array>
+      </record>
+      <record name="ns:Loop_1000B" javaclass="com.wm.data.ISMemDataImpl">
+        <record name="ns:NM1_ReceiverName_1000B" javaclass="com.wm.data.ISMemDataImpl">
+          <value name="ns:NM101__EntityIdentifierCode">40</value>
+          <value name="ns:NM102__EntityTypeQualifier">2</value>
+          <value name="ns:NM103__ReceiverName">XYZ RECEIVER</value>
+          <value name="ns:NM108__IdentificationCodeQualifier">46</value>
+          <value name="ns:NM109__ReceiverPrimaryIdentifier">111222333</value>
+        </record>
+      </record>
+      <array name="ns:Loop_2000A" type="record" depth="1">
+        <record javaclass="com.wm.data.ISMemDataImpl">
+          <record name="ns:HL_BillingProviderHierarchicalLevel_2000A" javaclass="com.wm.data.ISMemDataImpl">
+            <value name="ns:HL01__HierarchicalIDNumber">1</value>
+            <value name="ns:HL03__HierarchicalLevelCode">20</value>
+            <value name="ns:HL04__HierarchicalChildCode">1</value>
+          </record>
+          <record name="ns:Loop_2010AA" javaclass="com.wm.data.ISMemDataImpl">
+            <record name="ns:NM1_BillingProviderName_2010AA" javaclass="com.wm.data.ISMemDataImpl">
+              <value name="ns:NM101__EntityIdentifierCode">85</value>
+              <value name="ns:NM102__EntityTypeQualifier">2</value>
+              <value name="ns:NM103__BillingProviderLastOrOrganizationalName">ABC Group Practice</value>
+              <value name="ns:NM108__IdentificationCodeQualifier">XX</value>
+              <value name="ns:NM109__BillingProviderIdentifier">1234567890</value>
+            </record>
+            <record name="ns:N3_BillingProviderAddress_2010AA" javaclass="com.wm.data.ISMemDataImpl">
+              <value name="ns:N301__BillingProviderAddressLine">123 MAIN STREET</value>
+            </record>
+            <record name="ns:N4_BillingProviderCityStateZIPCode_2010AA" javaclass="com.wm.data.ISMemDataImpl">
+              <value name="ns:N401__BillingProviderCityName">KANSAS CITY</value>
+              <value name="ns:N402__BillingProviderStateOrProvinceCode">MO</value>
+              <value name="ns:N403__BillingProviderPostalZoneOrZIPCode">64108</value>
+            </record>
+            <record name="ns:REF_BillingProviderTaxIdentification_2010AA" javaclass="com.wm.data.ISMemDataImpl">
+              <value name="ns:REF01__ReferenceIdentificationQualifier">EI</value>
+              <value name="ns:REF02__BillingProviderTaxIdentificationNumber">123456789</value>
+            </record>
+          </record>
+          <array name="ns:Loop_2000B" type="record" depth="1">
+            <record javaclass="com.wm.data.ISMemDataImpl">
+              <record name="ns:HL_SubscriberHierarchicalLevel_2000B" javaclass="com.wm.data.ISMemDataImpl">
+                <value name="ns:HL01__HierarchicalIDNumber">2</value>
+                <value name="ns:HL02__HierarchicalParentIDNumber">1</value>
+                <value name="ns:HL03__HierarchicalLevelCode">22</value>
+                <value name="ns:HL04__HierarchicalChildCode">1</value>
+              </record>
+              <record name="ns:SBR_SubscriberInformation_2000B" javaclass="com.wm.data.ISMemDataImpl">
+                <value name="ns:SBR01__PayerResponsibilitySequenceNumberCode">P</value>
+                <value name="ns:SBR03__SubscriberGroupOrPolicyNumber">GRP01020102</value>
+                <value name="ns:SBR09__ClaimFilingIndicatorCode">CI</value>
+              </record>
+              <record name="ns:Loop_2010BA" javaclass="com.wm.data.ISMemDataImpl">
+                <record name="ns:NM1_SubscriberName_2010BA" javaclass="com.wm.data.ISMemDataImpl">
+                  <value name="ns:NM101__EntityIdentifierCode">IL</value>
+                  <value name="ns:NM102__EntityTypeQualifier">1</value>
+                  <value name="ns:NM103__SubscriberLastName">DOE</value>
+                  <value name="ns:NM104__SubscriberFirstName">JOHN</value>
+                  <value name="ns:NM105__SubscriberMiddleNameOrInitial">T</value>
+                  <value name="ns:NM107__SubscriberNameSuffix">JR</value>
+                  <value name="ns:NM108__IdentificationCodeQualifier">MI</value>
+                  <value name="ns:NM109__SubscriberPrimaryIdentifier">123456</value>
+                </record>
+              </record>
+              <record name="ns:Loop_2010BB" javaclass="com.wm.data.ISMemDataImpl">
+                <record name="ns:NM1_PayerName_2010BB" javaclass="com.wm.data.ISMemDataImpl">
+                  <value name="ns:NM101__EntityIdentifierCode">PR</value>
+                  <value name="ns:NM102__EntityTypeQualifier">2</value>
+                  <value name="ns:NM103__PayerName">ABC INSURANCE CO</value>
+                  <value name="ns:NM108__IdentificationCodeQualifier">PI</value>
+                  <value name="ns:NM109__PayerIdentifier">11122333</value>
+                </record>
+              </record>
+              <array name="ns:Loop_2300" type="record" depth="1">
+                <record javaclass="com.wm.data.ISMemDataImpl">
+                  <record name="ns:CLM_ClaimInformation_2300" javaclass="com.wm.data.ISMemDataImpl">
+                    <value name="ns:CLM01__PatientControlNumber">A37YH556</value>
+                    <value name="ns:CLM02__TotalClaimChargeAmount">500</value>
+                    <record name="ns:CLM05_HealthCareServiceLocationInformation_2300" javaclass="com.wm.data.ISMemDataImpl">
+                      <value name="ns:CLM05_01_PlaceOfServiceCode">11</value>
+                      <value name="ns:CLM05_02_FacilityCodeQualifier">B</value>
+                      <value name="ns:CLM05_03_ClaimFrequencyCode">1</value>
+                    </record>
+                    <value name="ns:CLM06__ProviderOrSupplierSignatureIndicator">Y</value>
+                    <value name="ns:CLM07__AssignmentOrPlanParticipationCode">C</value>
+                    <value name="ns:CLM08__BenefitsAssignmentCertificationIndicator">Y</value>
+                    <value name="ns:CLM09__ReleaseOfInformationCode">I</value>
+                    <value name="ns:CLM10__PatientSignatureSourceCode">P</value>
+                  </record>
+                  <record name="ns:HI_HealthCareDiagnosisCode_2300" javaclass="com.wm.data.ISMemDataImpl">
+                    <record name="ns:HI01_HealthCareCodeInformation_2300" javaclass="com.wm.data.ISMemDataImpl">
+                      <value name="ns:HI01_01_DiagnosisTypeCode">BK</value>
+                      <value name="ns:HI01_02_DiagnosisCode">8901</value>
+                    </record>
+                    <record name="ns:HI02_HealthCareCodeInformation_2300" javaclass="com.wm.data.ISMemDataImpl">
+                      <value name="ns:HI02_01_DiagnosisTypeCode">BF</value>
+                      <value name="ns:HI02_02_DiagnosisCode">5559</value>
+                    </record>
+                  </record>
+                  <array name="ns:Loop_2400" type="record" depth="1">
+                    <record javaclass="com.wm.data.ISMemDataImpl">
+                      <record name="ns:LX_ServiceLineNumber_2400" javaclass="com.wm.data.ISMemDataImpl">
+                        <value name="ns:LX01__AssignedNumber">1</value>
+                      </record>
+                      <record name="ns:SV1_ProfessionalService_2400" javaclass="com.wm.data.ISMemDataImpl">
+                        <record name="ns:SV101_CompositeMedicalProcedureIdentifier_2400" javaclass="com.wm.data.ISMemDataImpl">
+                          <value name="ns:SV101_01_ProductOrServiceIDQualifier">HC</value>
+                          <value name="ns:SV101_02_ProcedureCode">99211</value>
+                          <value name="ns:SV101_03_ProcedureModifier">25</value>
+                        </record>
+                        <value name="ns:SV102__LineItemChargeAmount">12.25</value>
+                        <value name="ns:SV103__UnitOrBasisForMeasurementCode">UN</value>
+                        <value name="ns:SV104__ServiceUnitCount">1</value>
+                        <value name="ns:SV105__PlaceOfServiceCode">1</value>
+                        <record name="ns:SV107_CompositeDiagnosisCodePointer_2400" javaclass="com.wm.data.ISMemDataImpl">
+                          <value name="ns:SV107_01_DiagnosisCodePointer">1</value>
+                          <value name="ns:SV107_02_DiagnosisCodePointer">2</value>
+                          <value name="ns:SV107_03_DiagnosisCodePointer">3</value>
+                        </record>
+                        <value name="ns:SV109__EmergencyIndicator">Y</value>
+                      </record>
+                      <record name="ns:DTP_DateServiceDate_2400" javaclass="com.wm.data.ISMemDataImpl">
+                        <value name="ns:DTP01__DateTimeQualifier">472</value>
+                        <value name="ns:DTP02__DateTimePeriodFormatQualifier">RD8</value>
+                        <value name="ns:DTP03__ServiceDate">20050314-20050325</value>
+                      </record>
+                    </record>
+                  </array>
+                </record>
+              </array>
+            </record>
+          </array>
+        </record>
+      </array>
+      <record name="ns:SE_TransactionSetTrailer" javaclass="com.wm.data.ISMemDataImpl">
+        <value name="ns:SE01__TransactionSegmentCount">18</value>
+        <value name="ns:SE02__TransactionSetControlNumber">987654</value>
+      </record>
+    </record>
+    <record name="delimiters" javaclass="com.wm.data.ISMemDataImpl">
+      <value name="segment">~</value>
+      <value name="dataElement">*</value>
+      <value name="componentElement">:</value>
+    </record>
+    <record name="ns:X12_005010X222A1_837Q1" javaclass="com.wm.data.ISMemDataImpl">
+      <record name="ns:ST_TransactionSetHeader" javaclass="com.wm.data.ISMemDataImpl">
+        <value name="ns:ST01__TransactionSetIdentifierCode">837</value>
+        <value name="ns:ST02__TransactionSetControlNumber">987654</value>
+        <value name="ns:ST03__ImplementationGuideVersionName">005010X222A1</value>
+      </record>
+      <record name="ns:BHT_BeginningOfHierarchicalTransaction" javaclass="com.wm.data.ISMemDataImpl">
+        <value name="ns:BHT01__HierarchicalStructureCode">0019</value>
+        <value name="ns:BHT02__TransactionSetPurposeCode">00</value>
+        <value name="ns:BHT03__OriginatorApplicationTransactionIdentifier">0123</value>
+        <value name="ns:BHT04__TransactionSetCreationDate">20040618</value>
+        <value name="ns:BHT05__TransactionSetCreationTime">0932</value>
+        <value name="ns:BHT06__ClaimOrEncounterIdentifier">CH</value>
+      </record>
+      <record name="ns:Loop_1000A" javaclass="com.wm.data.ISMemDataImpl">
+        <record name="ns:NM1_SubmitterName_1000A" javaclass="com.wm.data.ISMemDataImpl">
+          <value name="ns:NM101__EntityIdentifierCode">41</value>
+          <value name="ns:NM102__EntityTypeQualifier">2</value>
+          <value name="ns:NM103__SubmitterLastOrOrganizationName">ABC SUBMITTER</value>
+          <value name="ns:NM108__IdentificationCodeQualifier">46</value>
+          <value name="ns:NM109__SubmitterIdentifier">999999999</value>
+        </record>
+        <array name="ns:PER_SubmitterEDIContactInformation_1000A" type="record" depth="1">
+          <record javaclass="com.wm.data.ISMemDataImpl">
+            <value name="ns:PER01__ContactFunctionCode">IC</value>
+            <value name="ns:PER02__SubmitterContactName">JOHN SMITH</value>
+            <value name="ns:PER03__CommunicationNumberQualifier">TE</value>
+            <value name="ns:PER04__CommunicationNumber">5555551234</value>
+            <value name="ns:PER05__CommunicationNumberQualifier">EX</value>
+            <value name="ns:PER06__CommunicationNumber">123</value>
+          </record>
+        </array>
+      </record>
+      <record name="ns:Loop_1000B" javaclass="com.wm.data.ISMemDataImpl">
+        <record name="ns:NM1_ReceiverName_1000B" javaclass="com.wm.data.ISMemDataImpl">
+          <value name="ns:NM101__EntityIdentifierCode">40</value>
+          <value name="ns:NM102__EntityTypeQualifier">2</value>
+          <value name="ns:NM103__ReceiverName">XYZ RECEIVER</value>
+          <value name="ns:NM108__IdentificationCodeQualifier">46</value>
+          <value name="ns:NM109__ReceiverPrimaryIdentifier">111222333</value>
+        </record>
+      </record>
+      <array name="ns:Loop_2000A" type="record" depth="1">
+        <record javaclass="com.wm.data.ISMemDataImpl">
+          <record name="ns:HL_BillingProviderHierarchicalLevel_2000A" javaclass="com.wm.data.ISMemDataImpl">
+            <value name="ns:HL01__HierarchicalIDNumber">1</value>
+            <value name="ns:HL03__HierarchicalLevelCode">20</value>
+            <value name="ns:HL04__HierarchicalChildCode">1</value>
+          </record>
+          <record name="ns:Loop_2010AA" javaclass="com.wm.data.ISMemDataImpl">
+            <record name="ns:NM1_BillingProviderName_2010AA" javaclass="com.wm.data.ISMemDataImpl">
+              <value name="ns:NM101__EntityIdentifierCode">85</value>
+              <value name="ns:NM102__EntityTypeQualifier">2</value>
+              <value name="ns:NM103__BillingProviderLastOrOrganizationalName">ABC Group Practice</value>
+              <value name="ns:NM108__IdentificationCodeQualifier">XX</value>
+              <value name="ns:NM109__BillingProviderIdentifier">1234567890</value>
+            </record>
+            <record name="ns:N3_BillingProviderAddress_2010AA" javaclass="com.wm.data.ISMemDataImpl">
+              <value name="ns:N301__BillingProviderAddressLine">123 MAIN STREET</value>
+            </record>
+            <record name="ns:N4_BillingProviderCityStateZIPCode_2010AA" javaclass="com.wm.data.ISMemDataImpl">
+              <value name="ns:N401__BillingProviderCityName">KANSAS CITY</value>
+              <value name="ns:N402__BillingProviderStateOrProvinceCode">MO</value>
+              <value name="ns:N403__BillingProviderPostalZoneOrZIPCode">64108</value>
+            </record>
+            <record name="ns:REF_BillingProviderTaxIdentification_2010AA" javaclass="com.wm.data.ISMemDataImpl">
+              <value name="ns:REF01__ReferenceIdentificationQualifier">EI</value>
+              <value name="ns:REF02__BillingProviderTaxIdentificationNumber">123456789</value>
+            </record>
+          </record>
+          <array name="ns:Loop_2000B" type="record" depth="1">
+            <record javaclass="com.wm.data.ISMemDataImpl">
+              <record name="ns:HL_SubscriberHierarchicalLevel_2000B" javaclass="com.wm.data.ISMemDataImpl">
+                <value name="ns:HL01__HierarchicalIDNumber">2</value>
+                <value name="ns:HL02__HierarchicalParentIDNumber">1</value>
+                <value name="ns:HL03__HierarchicalLevelCode">22</value>
+                <value name="ns:HL04__HierarchicalChildCode">1</value>
+              </record>
+              <record name="ns:SBR_SubscriberInformation_2000B" javaclass="com.wm.data.ISMemDataImpl">
+                <value name="ns:SBR01__PayerResponsibilitySequenceNumberCode">P</value>
+                <value name="ns:SBR03__SubscriberGroupOrPolicyNumber">GRP01020102</value>
+                <value name="ns:SBR09__ClaimFilingIndicatorCode">CI</value>
+              </record>
+              <record name="ns:Loop_2010BA" javaclass="com.wm.data.ISMemDataImpl">
+                <record name="ns:NM1_SubscriberName_2010BA" javaclass="com.wm.data.ISMemDataImpl">
+                  <value name="ns:NM101__EntityIdentifierCode">IL</value>
+                  <value name="ns:NM102__EntityTypeQualifier">1</value>
+                  <value name="ns:NM103__SubscriberLastName">DOE</value>
+                  <value name="ns:NM104__SubscriberFirstName">JOHN</value>
+                  <value name="ns:NM105__SubscriberMiddleNameOrInitial">T</value>
+                  <value name="ns:NM107__SubscriberNameSuffix">JR</value>
+                  <value name="ns:NM108__IdentificationCodeQualifier">MI</value>
+                  <value name="ns:NM109__SubscriberPrimaryIdentifier">123456</value>
+                </record>
+              </record>
+              <record name="ns:Loop_2010BB" javaclass="com.wm.data.ISMemDataImpl">
+                <record name="ns:NM1_PayerName_2010BB" javaclass="com.wm.data.ISMemDataImpl">
+                  <value name="ns:NM101__EntityIdentifierCode">PR</value>
+                  <value name="ns:NM102__EntityTypeQualifier">2</value>
+                  <value name="ns:NM103__PayerName">ABC INSURANCE CO</value>
+                  <value name="ns:NM108__IdentificationCodeQualifier">PI</value>
+                  <value name="ns:NM109__PayerIdentifier">11122333</value>
+                </record>
+              </record>
+              <array name="ns:Loop_2300" type="record" depth="1">
+                <record javaclass="com.wm.data.ISMemDataImpl">
+                  <record name="ns:CLM_ClaimInformation_2300" javaclass="com.wm.data.ISMemDataImpl">
+                    <value name="ns:CLM01__PatientControlNumber">A37YH556</value>
+                    <value name="ns:CLM02__TotalClaimChargeAmount">500</value>
+                    <record name="ns:CLM05_HealthCareServiceLocationInformation_2300" javaclass="com.wm.data.ISMemDataImpl">
+                      <value name="ns:CLM05_01_PlaceOfServiceCode">11</value>
+                      <value name="ns:CLM05_02_FacilityCodeQualifier">B</value>
+                      <value name="ns:CLM05_03_ClaimFrequencyCode">1</value>
+                    </record>
+                    <value name="ns:CLM06__ProviderOrSupplierSignatureIndicator">Y</value>
+                    <value name="ns:CLM07__AssignmentOrPlanParticipationCode">C</value>
+                    <value name="ns:CLM08__BenefitsAssignmentCertificationIndicator">Y</value>
+                    <value name="ns:CLM09__ReleaseOfInformationCode">I</value>
+                    <value name="ns:CLM10__PatientSignatureSourceCode">P</value>
+                  </record>
+                  <record name="ns:HI_HealthCareDiagnosisCode_2300" javaclass="com.wm.data.ISMemDataImpl">
+                    <record name="ns:HI01_HealthCareCodeInformation_2300" javaclass="com.wm.data.ISMemDataImpl">
+                      <value name="ns:HI01_01_DiagnosisTypeCode">BK</value>
+                      <value name="ns:HI01_02_DiagnosisCode">8901</value>
+                    </record>
+                    <record name="ns:HI02_HealthCareCodeInformation_2300" javaclass="com.wm.data.ISMemDataImpl">
+                      <value name="ns:HI02_01_DiagnosisTypeCode">BF</value>
+                      <value name="ns:HI02_02_DiagnosisCode">5559</value>
+                    </record>
+                  </record>
+                  <array name="ns:Loop_2400" type="record" depth="1">
+                    <record javaclass="com.wm.data.ISMemDataImpl">
+                      <record name="ns:LX_ServiceLineNumber_2400" javaclass="com.wm.data.ISMemDataImpl">
+                        <value name="ns:LX01__AssignedNumber">1</value>
+                      </record>
+                      <record name="ns:SV1_ProfessionalService_2400" javaclass="com.wm.data.ISMemDataImpl">
+                        <record name="ns:SV101_CompositeMedicalProcedureIdentifier_2400" javaclass="com.wm.data.ISMemDataImpl">
+                          <value name="ns:SV101_01_ProductOrServiceIDQualifier">HC</value>
+                          <value name="ns:SV101_02_ProcedureCode">99211</value>
+                          <value name="ns:SV101_03_ProcedureModifier">25</value>
+                        </record>
+                        <value name="ns:SV102__LineItemChargeAmount">12.25</value>
+                        <value name="ns:SV103__UnitOrBasisForMeasurementCode">UN</value>
+                        <value name="ns:SV104__ServiceUnitCount">1</value>
+                        <value name="ns:SV105__PlaceOfServiceCode">1</value>
+                        <record name="ns:SV107_CompositeDiagnosisCodePointer_2400" javaclass="com.wm.data.ISMemDataImpl">
+                          <value name="ns:SV107_01_DiagnosisCodePointer">1</value>
+                          <value name="ns:SV107_02_DiagnosisCodePointer">2</value>
+                          <value name="ns:SV107_03_DiagnosisCodePointer">3</value>
+                        </record>
+                        <value name="ns:SV109__EmergencyIndicator">Y</value>
+                      </record>
+                      <record name="ns:DTP_DateServiceDate_2400" javaclass="com.wm.data.ISMemDataImpl">
+                        <value name="ns:DTP01__DateTimeQualifier">472</value>
+                        <value name="ns:DTP02__DateTimePeriodFormatQualifier">RD8</value>
+                        <value name="ns:DTP03__ServiceDate">20050314-20050325</value>
+                      </record>
+                    </record>
+                  </array>
+                </record>
+              </array>
+            </record>
+          </array>
+        </record>
+      </array>
+      <record name="ns:SE_TransactionSetTrailer" javaclass="com.wm.data.ISMemDataImpl">
+        <value name="ns:SE01__TransactionSegmentCount">18</value>
+        <value name="ns:SE02__TransactionSetControlNumber">987654</value>
+      </record>
+    </record>
+    <value name="hipaaMessage">ST*837*987654*005010X222A1~BHT*0019*00*0123*20040618*0932*CH~NM1*41*2*ABC SUBMITTER*****46*999999999~PER*IC*JOHN SMITH*TE*5555551234*EX*123~NM1*40*2*XYZ RECEIVER*****46*111222333~HL*1**20*1~NM1*85*2*ABC Group Practice*****XX*1234567890~N3*123 MAIN STREET~N4*KANSAS CITY*MO*64108~REF*EI*123456789~HL*2*1*22*1~SBR*P**GRP01020102******CI~NM1*IL*1*DOE*JOHN*T**JR*MI*123456~NM1*PR*2*ABC INSURANCE CO*****PI*11122333~CLM*A37YH556*500***11:B:1*Y*C*Y*I*P~HI*BK:8901*BF:5559~LX*1~SV1*HC:99211:25*12.25*UN*1*1**1:2:3**Y~DTP*472*RD8*20050314-20050325~SE*18*987654~</value>
+  </record>
+</IDataXMLCoder>

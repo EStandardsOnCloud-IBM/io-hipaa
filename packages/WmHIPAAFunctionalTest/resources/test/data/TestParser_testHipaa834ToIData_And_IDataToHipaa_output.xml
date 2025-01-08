@@ -1,0 +1,341 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<IDataXMLCoder version="1.0">
+  <record javaclass="com.wm.util.Values">
+    <value name="hipaaMessage">ISA*00*Authorizat*00*Security I*ZZ*Interchange Sen*ZZ*Interchange Rec*061123*1037*^*00501*000031033*0*T*:~GS*BE*1234567890*1234567890*20080503*1705*20213*X*005010X220A1~ST*834*12345*005010X220A1~BGN*00*12456*19980520*1200****2~REF*38*123452346789~N1*P5**FI*999888777~N1*IN**XV*def540~N1*TV*MONEY BROKER*FI*999888777~ACT*1234*****2342332~N1*BO*MONEY BROKER*FI*999888777~ACT*1234~INS*Y*18*021*20*A***FT~REF*0F*123456789~REF*1L*123456001~DTP*356*D8*19960523~NM1*IL*1*DOE*JOHN*P***34*123456789~PER*IP**HP*7172343334*WP*7172341240~N3*100 MARKET ST*APT 3G~N4*CAMP HILL*MO*17011**CY*CUMBERLAND~DMG*D8*19400816*M~HD*021**HLT~DTP*348*D8*19960601~COB*P*890111*5~HD*021**DEN~DTP*348*D8*19960601~HD*021**VIS~DTP*348*D8*19960601~SE*26*12345~GE*1*20213~IEA*1*000031033~</value>
+    <value name="documentType">HIPAASchema.X12.V5010.BE.X220:T834DT</value>
+    <value name="string">ISA*00*Authorizat*00*Security I*ZZ*Interchange Sen*ZZ*Interchange Rec*061123*1037*^*00501*000031033*0*T*:~
+GS*BE*1234567890*1234567890*20080503*1705*20213*X*005010X220A1~
+ST*834*12345*005010X220A1~
+BGN*00*12456*19980520*1200****2~
+REF*38*123452346789~
+N1*P5**FI*999888777~
+N1*IN**XV*def540~
+N1*TV*MONEY BROKER*FI*999888777~
+ACT*1234*****2342332~
+N1*BO*MONEY BROKER*FI*999888777~
+ACT*1234~
+INS*Y*18*021*20*A***FT~
+REF*0F*123456789~
+REF*1L*123456001~
+DTP*356*D8*19960523~
+NM1*IL*1*DOE*JOHN*P***34*123456789~
+PER*IP**HP*7172343334*WP*7172341240~
+N3*100 MARKET ST*APT 3G~
+N4*CAMP HILL*MO*17011**CY*CUMBERLAND~
+DMG*D8*19400816*M~
+HD*021**HLT~
+DTP*348*D8*19960601~
+COB*P*890111*5~
+HD*021**DEN~
+DTP*348*D8*19960601~
+HD*021**VIS~
+DTP*348*D8*19960601~
+SE*26*12345~
+GE*1*20213~
+IEA*1*000031033~</value>
+    <byte name="bytes">
+SVNBKjAwKkF1dGhvcml6YXQqMDAqU2VjdXJpdHkgSSpaWipJbnRlcmNoYW5nZSBTZW4qWloqSW50ZXJjaGFuZ2UgUmVjKjA2MTEyMyoxMDM3Kl4qMDA1MDEqMDAwMDMxMDMzKjAqVCo6fg0KR1MqQkUqMTIzNDU2Nzg5MCoxMjM0NTY3ODkwKjIwMDgwNTAzKjE3MDUqMjAyMTMqWCowMDUwMTBYMjIwQTF+DQpTVCo4MzQqMTIzNDUqMDA1MDEwWDIyMEExfg0KQkdOKjAwKjEyNDU2KjE5OTgwNTIwKjEyMDAqKioqMn4NClJFRiozOCoxMjM0NTIzNDY3ODl+DQpOMSpQNSoqRkkqOTk5ODg4Nzc3fg0KTjEqSU4qKlhWKmRlZjU0MH4NCk4xKlRWKk1PTkVZIEJST0tFUipGSSo5OTk4ODg3Nzd+DQpBQ1QqMTIzNCoqKioqMjM0MjMzMn4NCk4xKkJPKk1PTkVZIEJST0tFUipGSSo5OTk4ODg3Nzd+DQpBQ1QqMTIzNH4NCklOUypZKjE4KjAyMSoyMCpBKioqRlR+DQpSRUYqMEYqMTIzNDU2Nzg5fg0KUkVGKjFMKjEyMzQ1NjAwMX4NCkRUUCozNTYqRDgqMTk5NjA1MjN+DQpOTTEqSUwqMSpET0UqSk9ITipQKioqMzQqMTIzNDU2Nzg5fg0KUEVSKklQKipIUCo3MTcyMzQzMzM0KldQKjcxNzIzNDEyNDB+DQpOMyoxMDAgTUFSS0VUIFNUKkFQVCAzR34NCk40KkNBTVAgSElMTCpNTyoxNzAxMSoqQ1kqQ1VNQkVSTEFORH4NCkRNRypEOCoxOTQwMDgxNipNfg0KSEQqMDIxKipITFR+DQpEVFAqMzQ4KkQ4KjE5OTYwNjAxfg0KQ09CKlAqODkwMTExKjV+DQpIRCowMjEqKkRFTn4NCkRUUCozNDgqRDgqMTk5NjA2MDF+DQpIRCowMjEqKlZJU34NCkRUUCozNDgqRDgqMTk5NjA2MDF+DQpTRSoyNioxMjM0NX4NCkdFKjEqMjAyMTN+DQpJRUEqMSowMDAwMzEwMzN+    </byte>
+    <record name="hipaaIData" javaclass="com.wm.data.ISMemDataImpl">
+      <array name="ISA" type="record" depth="1">
+        <record javaclass="com.wm.data.ISMemDataImpl">
+          <value name="ISA01">00</value>
+          <value name="ISA02">Authorizat</value>
+          <value name="ISA03">00</value>
+          <value name="ISA04">Security I</value>
+          <value name="ISA05">ZZ</value>
+          <value name="ISA06">Interchange Sen</value>
+          <value name="ISA07">ZZ</value>
+          <value name="ISA08">Interchange Rec</value>
+          <value name="ISA09">061123</value>
+          <value name="ISA10">1037</value>
+          <value name="ISA11">^</value>
+          <value name="ISA12">00501</value>
+          <value name="ISA13">000031033</value>
+          <value name="ISA14">0</value>
+          <value name="ISA15">T</value>
+          <value name="ISA16">:</value>
+          <array name="GS" type="record" depth="1">
+            <record javaclass="com.wm.data.ISMemDataImpl">
+              <value name="GS01">BE</value>
+              <value name="GS02">1234567890</value>
+              <value name="GS03">1234567890</value>
+              <value name="GS04">20080503</value>
+              <value name="GS05">1705</value>
+              <value name="GS06">20213</value>
+              <value name="GS07">X</value>
+              <value name="GS08">005010X220A1</value>
+              <array name="ST" type="record" depth="1">
+                <record javaclass="com.wm.data.ISMemDataImpl">
+                  <record name="ns:ST_TransactionSetHeader" javaclass="com.wm.data.ISMemDataImpl">
+                    <value name="ns:ST01__TransactionSetIdentifierCode">834</value>
+                    <value name="ns:ST02__TransactionSetControlNumber">12345</value>
+                    <value name="ns:ST03__ImplementationConventionReference">005010X220A1</value>
+                  </record>
+                  <record name="ns:BGN_BeginningSegment" javaclass="com.wm.data.ISMemDataImpl">
+                    <value name="ns:BGN01__TransactionSetPurposeCode">00</value>
+                    <value name="ns:BGN02__TransactionSetReferenceNumber">12456</value>
+                    <value name="ns:BGN03__TransactionSetCreationDate">19980520</value>
+                    <value name="ns:BGN04__TransactionSetCreationTime">1200</value>
+                    <null name="ns:BGN05__TimeZoneCode"/>
+                    <null name="ns:BGN06__OriginalTransactionSetReferenceNumber"/>
+                    <null name="ns:BGN07"/>
+                    <value name="ns:BGN08__ActionCode">2</value>
+                    <null name="ns:BGN09"/>
+                  </record>
+                  <record name="ns:REF_TransactionSetPolicyNumber" javaclass="com.wm.data.ISMemDataImpl">
+                    <value name="ns:REF01__ReferenceIdentificationQualifier">38</value>
+                    <value name="ns:REF02__MasterPolicyNumber">123452346789</value>
+                    <null name="ns:REF03"/>
+                    <null name="ns:REF04"/>
+                  </record>
+                  <record name="ns:Loop_1000A" javaclass="com.wm.data.ISMemDataImpl">
+                    <record name="ns:N1_SponsorName_1000A" javaclass="com.wm.data.ISMemDataImpl">
+                      <value name="ns:N101__EntityIdentifierCode">P5</value>
+                      <null name="ns:N102__PlanSponsorName"/>
+                      <value name="ns:N103__IdentificationCodeQualifier">FI</value>
+                      <value name="ns:N104__SponsorIdentifier">999888777</value>
+                      <null name="ns:N105"/>
+                      <null name="ns:N106"/>
+                    </record>
+                  </record>
+                  <record name="ns:Loop_1000B" javaclass="com.wm.data.ISMemDataImpl">
+                    <record name="ns:N1_Payer_1000B" javaclass="com.wm.data.ISMemDataImpl">
+                      <value name="ns:N101__EntityIdentifierCode">IN</value>
+                      <null name="ns:N102__InsurerName"/>
+                      <value name="ns:N103__IdentificationCodeQualifier">XV</value>
+                      <value name="ns:N104__InsurerIdentificationCode">def540</value>
+                      <null name="ns:N105"/>
+                      <null name="ns:N106"/>
+                    </record>
+                  </record>
+                  <array name="ns:Loop_1000C" type="record" depth="1">
+                    <record javaclass="com.wm.data.ISMemDataImpl">
+                      <record name="ns:N1_TPABrokerName_1000C" javaclass="com.wm.data.ISMemDataImpl">
+                        <value name="ns:N101__EntityIdentifierCode">TV</value>
+                        <value name="ns:N102__TPAOrBrokerName">MONEY BROKER</value>
+                        <value name="ns:N103__IdentificationCodeQualifier">FI</value>
+                        <value name="ns:N104__TPAOrBrokerIdentificationCode">999888777</value>
+                        <null name="ns:N105"/>
+                        <null name="ns:N106"/>
+                      </record>
+                      <record name="ns:Loop_1100C" javaclass="com.wm.data.ISMemDataImpl">
+                        <record name="ns:ACT_TPABrokerAccountInformation_1100C" javaclass="com.wm.data.ISMemDataImpl">
+                          <value name="ns:ACT01__TPAOrBrokerAccountNumber">1234</value>
+                          <null name="ns:ACT02"/>
+                          <null name="ns:ACT03"/>
+                          <null name="ns:ACT04"/>
+                          <null name="ns:ACT05"/>
+                          <value name="ns:ACT06__TPAOrBrokerAccountNumber">2342332</value>
+                          <null name="ns:ACT07"/>
+                          <null name="ns:ACT08"/>
+                          <null name="ns:ACT09"/>
+                        </record>
+                      </record>
+                    </record>
+                    <record javaclass="com.wm.data.ISMemDataImpl">
+                      <record name="ns:N1_TPABrokerName_1000C" javaclass="com.wm.data.ISMemDataImpl">
+                        <value name="ns:N101__EntityIdentifierCode">BO</value>
+                        <value name="ns:N102__TPAOrBrokerName">MONEY BROKER</value>
+                        <value name="ns:N103__IdentificationCodeQualifier">FI</value>
+                        <value name="ns:N104__TPAOrBrokerIdentificationCode">999888777</value>
+                        <null name="ns:N105"/>
+                        <null name="ns:N106"/>
+                      </record>
+                      <record name="ns:Loop_1100C" javaclass="com.wm.data.ISMemDataImpl">
+                        <record name="ns:ACT_TPABrokerAccountInformation_1100C" javaclass="com.wm.data.ISMemDataImpl">
+                          <value name="ns:ACT01__TPAOrBrokerAccountNumber">1234</value>
+                          <null name="ns:ACT02"/>
+                          <null name="ns:ACT03"/>
+                          <null name="ns:ACT04"/>
+                          <null name="ns:ACT05"/>
+                          <null name="ns:ACT06__TPAOrBrokerAccountNumber"/>
+                          <null name="ns:ACT07"/>
+                          <null name="ns:ACT08"/>
+                          <null name="ns:ACT09"/>
+                        </record>
+                      </record>
+                    </record>
+                  </array>
+                  <record name="ns:Loop_2000" javaclass="com.wm.data.ISMemDataImpl">
+                    <record name="ns:INS_MemberLevelDetail_2000" javaclass="com.wm.data.ISMemDataImpl">
+                      <value name="ns:INS01__MemberIndicator">Y</value>
+                      <value name="ns:INS02__IndividualRelationshipCode">18</value>
+                      <value name="ns:INS03__MaintenanceTypeCode">021</value>
+                      <value name="ns:INS04__MaintenanceReasonCode">20</value>
+                      <value name="ns:INS05__BenefitStatusCode">A</value>
+                      <null name="ns:INS06_MedicareStatusCode_2000"/>
+                      <null name="ns:INS07__ConsolidatedOmnibusBudgetReconciliationActCOBRAQualifyingEventCode"/>
+                      <value name="ns:INS08__EmploymentStatusCode">FT</value>
+                      <null name="ns:INS09__StudentStatusCode"/>
+                      <null name="ns:INS10__HandicapIndicator"/>
+                      <null name="ns:INS11__DateTimePeriodFormatQualifier"/>
+                      <null name="ns:INS12__MemberIndividualDeathDate"/>
+                      <null name="ns:INS13__ConfidentialityCode"/>
+                      <null name="ns:INS14"/>
+                      <null name="ns:INS15"/>
+                      <null name="ns:INS16"/>
+                      <null name="ns:INS17__BirthSequenceNumber"/>
+                    </record>
+                    <record name="ns:REF_SubscriberIdentifier_2000" javaclass="com.wm.data.ISMemDataImpl">
+                      <value name="ns:REF01__ReferenceIdentificationQualifier">0F</value>
+                      <value name="ns:REF02__SubscriberIdentifier">123456789</value>
+                      <null name="ns:REF03"/>
+                      <null name="ns:REF04"/>
+                    </record>
+                    <record name="ns:REF_MemberPolicyNumber_2000" javaclass="com.wm.data.ISMemDataImpl">
+                      <value name="ns:REF01__ReferenceIdentificationQualifier">1L</value>
+                      <value name="ns:REF02__MemberGroupOrPolicyNumber">123456001</value>
+                      <null name="ns:REF03"/>
+                      <null name="ns:REF04"/>
+                    </record>
+                    <record name="ns:DTP_MemberLevelDates_2000" javaclass="com.wm.data.ISMemDataImpl">
+                      <value name="ns:DTP01__DateTimeQualifier">356</value>
+                      <value name="ns:DTP02__DateTimePeriodFormatQualifier">D8</value>
+                      <value name="ns:DTP03__StatusInformationEffectiveDate">19960523</value>
+                    </record>
+                    <record name="ns:Loop_2100A" javaclass="com.wm.data.ISMemDataImpl">
+                      <record name="ns:NM1_MemberName_2100A" javaclass="com.wm.data.ISMemDataImpl">
+                        <value name="ns:NM101__EntityIdentifierCode">IL</value>
+                        <value name="ns:NM102__EntityTypeQualifier">1</value>
+                        <value name="ns:NM103__MemberLastName">DOE</value>
+                        <value name="ns:NM104__MemberFirstName">JOHN</value>
+                        <value name="ns:NM105__MemberMiddleName">P</value>
+                        <null name="ns:NM106__MemberNamePrefix"/>
+                        <null name="ns:NM107__MemberNameSuffix"/>
+                        <value name="ns:NM108__IdentificationCodeQualifier">34</value>
+                        <value name="ns:NM109__MemberIdentifier">123456789</value>
+                        <null name="ns:NM110"/>
+                        <null name="ns:NM111"/>
+                        <null name="ns:NM112"/>
+                      </record>
+                      <record name="ns:PER_MemberCommunicationsNumbers_2100A" javaclass="com.wm.data.ISMemDataImpl">
+                        <value name="ns:PER01__ContactFunctionCode">IP</value>
+                        <null name="ns:PER02"/>
+                        <value name="ns:PER03__CommunicationNumberQualifier">HP</value>
+                        <value name="ns:PER04__CommunicationNumber">7172343334</value>
+                        <value name="ns:PER05__CommunicationNumberQualifier">WP</value>
+                        <value name="ns:PER06__CommunicationNumber">7172341240</value>
+                        <null name="ns:PER07__CommunicationNumberQualifier"/>
+                        <null name="ns:PER08__CommunicationNumber"/>
+                        <null name="ns:PER09"/>
+                      </record>
+                      <record name="ns:N3_MemberResidenceStreetAddress_2100A" javaclass="com.wm.data.ISMemDataImpl">
+                        <value name="ns:N301__MemberAddressLine">100 MARKET ST</value>
+                        <value name="ns:N302__MemberAddressLine">APT 3G</value>
+                      </record>
+                      <record name="ns:N4_MemberCityStateZIPCode_2100A" javaclass="com.wm.data.ISMemDataImpl">
+                        <value name="ns:N401__MemberCityName">CAMP HILL</value>
+                        <value name="ns:N402__MemberStateCode">MO</value>
+                        <value name="ns:N403__MemberPostalZoneOrZipCode">17011</value>
+                        <null name="ns:N404__CountryCode"/>
+                        <value name="ns:N405__LocationQualifier">CY</value>
+                        <value name="ns:N406__LocationIdentifier">CUMBERLAND</value>
+                        <null name="ns:N407__CountrySubdivisionCode"/>
+                      </record>
+                      <record name="ns:DMG_MemberDemographics_2100A" javaclass="com.wm.data.ISMemDataImpl">
+                        <value name="ns:DMG01__DateTimePeriodFormatQualifier">D8</value>
+                        <value name="ns:DMG02__MemberBirthDate">19400816</value>
+                        <value name="ns:DMG03__GenderCode">M</value>
+                        <null name="ns:DMG04__MaritalStatusCode"/>
+                        <null name="ns:DMG05_CompositeRaceOrEthnicityInformation_2100A"/>
+                        <null name="ns:DMG06__CitizenshipStatusCode"/>
+                        <null name="ns:DMG07"/>
+                        <null name="ns:DMG08"/>
+                        <null name="ns:DMG09"/>
+                        <null name="ns:DMG10__CodeListQualifierCode"/>
+                        <null name="ns:DMG11__RaceOrEthnicityCollectionCode"/>
+                      </record>
+                    </record>
+                    <array name="ns:Loop_2300" type="record" depth="1">
+                      <record javaclass="com.wm.data.ISMemDataImpl">
+                        <record name="ns:HD_HealthCoverage_2300" javaclass="com.wm.data.ISMemDataImpl">
+                          <value name="ns:HD01__MaintenanceTypeCode">021</value>
+                          <null name="ns:HD02"/>
+                          <value name="ns:HD03__InsuranceLineCode">HLT</value>
+                          <null name="ns:HD04__PlanCoverageDescription"/>
+                          <null name="ns:HD05__CoverageLevelCode"/>
+                          <null name="ns:HD06"/>
+                          <null name="ns:HD07"/>
+                          <null name="ns:HD08"/>
+                          <null name="ns:HD09__LateEnrollmentIndicator"/>
+                          <null name="ns:HD10"/>
+                          <null name="ns:HD11"/>
+                        </record>
+                        <record name="ns:DTP_HealthCoverageDates_2300" javaclass="com.wm.data.ISMemDataImpl">
+                          <value name="ns:DTP01__DateTimeQualifier">348</value>
+                          <value name="ns:DTP02__DateTimePeriodFormatQualifier">D8</value>
+                          <value name="ns:DTP03__CoveragePeriod">19960601</value>
+                        </record>
+                        <record name="ns:Loop_2320" javaclass="com.wm.data.ISMemDataImpl">
+                          <record name="ns:COB_CoordinationOfBenefits_2320" javaclass="com.wm.data.ISMemDataImpl">
+                            <value name="ns:COB01__PayerResponsibilitySequenceNumberCode">P</value>
+                            <value name="ns:COB02__MemberGroupOrPolicyNumber">890111</value>
+                            <value name="ns:COB03__CoordinationOfBenefitsCode">5</value>
+                            <null name="ns:COB04__ServiceTypeCode"/>
+                          </record>
+                        </record>
+                      </record>
+                      <record javaclass="com.wm.data.ISMemDataImpl">
+                        <record name="ns:HD_HealthCoverage_2300" javaclass="com.wm.data.ISMemDataImpl">
+                          <value name="ns:HD01__MaintenanceTypeCode">021</value>
+                          <null name="ns:HD02"/>
+                          <value name="ns:HD03__InsuranceLineCode">DEN</value>
+                          <null name="ns:HD04__PlanCoverageDescription"/>
+                          <null name="ns:HD05__CoverageLevelCode"/>
+                          <null name="ns:HD06"/>
+                          <null name="ns:HD07"/>
+                          <null name="ns:HD08"/>
+                          <null name="ns:HD09__LateEnrollmentIndicator"/>
+                          <null name="ns:HD10"/>
+                          <null name="ns:HD11"/>
+                        </record>
+                        <record name="ns:DTP_HealthCoverageDates_2300" javaclass="com.wm.data.ISMemDataImpl">
+                          <value name="ns:DTP01__DateTimeQualifier">348</value>
+                          <value name="ns:DTP02__DateTimePeriodFormatQualifier">D8</value>
+                          <value name="ns:DTP03__CoveragePeriod">19960601</value>
+                        </record>
+                      </record>
+                      <record javaclass="com.wm.data.ISMemDataImpl">
+                        <record name="ns:HD_HealthCoverage_2300" javaclass="com.wm.data.ISMemDataImpl">
+                          <value name="ns:HD01__MaintenanceTypeCode">021</value>
+                          <null name="ns:HD02"/>
+                          <value name="ns:HD03__InsuranceLineCode">VIS</value>
+                          <null name="ns:HD04__PlanCoverageDescription"/>
+                          <null name="ns:HD05__CoverageLevelCode"/>
+                          <null name="ns:HD06"/>
+                          <null name="ns:HD07"/>
+                          <null name="ns:HD08"/>
+                          <null name="ns:HD09__LateEnrollmentIndicator"/>
+                          <null name="ns:HD10"/>
+                          <null name="ns:HD11"/>
+                        </record>
+                        <record name="ns:DTP_HealthCoverageDates_2300" javaclass="com.wm.data.ISMemDataImpl">
+                          <value name="ns:DTP01__DateTimeQualifier">348</value>
+                          <value name="ns:DTP02__DateTimePeriodFormatQualifier">D8</value>
+                          <value name="ns:DTP03__CoveragePeriod">19960601</value>
+                        </record>
+                      </record>
+                    </array>
+                  </record>
+                  <record name="ns:SE_TransactionSetTrailer" javaclass="com.wm.data.ISMemDataImpl">
+                    <value name="ns:SE01__TransactionSegmentCount">26</value>
+                    <value name="ns:SE02__TransactionSetControlNumber">12345</value>
+                  </record>
+                </record>
+              </array>
+              <record name="GE" javaclass="com.wm.data.ISMemDataImpl">
+                <value name="GE01">1</value>
+                <value name="GE02">20213</value>
+              </record>
+            </record>
+          </array>
+          <record name="IEA" javaclass="com.wm.data.ISMemDataImpl">
+            <value name="IEA01">1</value>
+            <value name="IEA02">000031033</value>
+          </record>
+        </record>
+      </array>
+    </record>
+  </record>
+</IDataXMLCoder>

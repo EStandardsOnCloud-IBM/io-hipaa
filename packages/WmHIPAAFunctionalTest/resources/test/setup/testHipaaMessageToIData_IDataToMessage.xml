@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<webMethodsTestSuite description="Auto Generated from Template" name="TS_testHipaaMessageToIData_IDataToMessage.xml">
+    <webMethodsTestCase description="Generate a Test Wizard" name="TC_testHipaa270ToIData_And_IDataToHipaa">
+        <service folder="TestParser" name="testHipaa270ToIData_And_IDataToHipaa">
+            <input>
+                <file filename="resources/test/data/TestParser_testHipaa270ToIData_And_IDataToHipaa_input.xml"/>
+            </input>
+            <expected>
+                <file filename="resources/test/data/TestParser_testHipaa270ToIData_And_IDataToHipaa_output.xml"/>
+            </expected>
+        </service>
+    </webMethodsTestCase>
+    <webMethodsTestCase description="Generate a Test Wizard" name="TC_testHipaa271ToIData_And_IDataToHipaa">
+        <service folder="TestParser" name="testHipaa271ToIData_And_IDataToHipaa">
+            <input>
+                <file filename="resources/test/data/TestParser_testHipaa271ToIData_And_IDataToHipaa_input.xml"/>
+            </input>
+            <expected>
+                <file filename="resources/test/data/TestParser_testHipaa271ToIData_And_IDataToHipaa_output.xml"/>
+            </expected>
+        </service>
+    </webMethodsTestCase>
+    <webMethodsTestCase description="Generate a Test Wizard" name="TC_testHipaa276ToIData_And_IDataToHipaa">
+        <service folder="TestParser" name="testHipaa276ToIData_And_IDataToHipaa">
+            <input>
+                <file filename="resources/test/data/TestParser_testHipaa276ToIData_And_IDataToHipaa_input.xml"/>
+            </input>
+            <expected>
+                <file filename="resources/test/data/TestParser_testHipaa276ToIData_And_IDataToHipaa_output.xml"/>
+            </expected>
+        </service>
+    </webMethodsTestCase>
+    <webMethodsTestCase description="Generate a Test Wizard" name="TC_testHipaa277ToIData_And_IDataToHipaa">
+        <service folder="TestParser" name="testHipaa277ToIData_And_IDataToHipaa">
+            <input>
+                <file filename="resources/test/data/TestParser_testHipaa277ToIData_And_IDataToHipaa_input.xml"/>
+            </input>
+            <expected>
+                <file filename="resources/test/data/TestParser_testHipaa277ToIData_And_IDataToHipaa_output.xml"/>
+            </expected>
+        </service>
+    </webMethodsTestCase>
+    <webMethodsTestCase description="Generate a Test Wizard" name="TC_testHipaa834ToIData_And_IDataToHipaa">
+        <service folder="TestParser" name="testHipaa834ToIData_And_IDataToHipaa">
+            <input>
+                <file filename="resources/test/data/TestParser_testHipaa834ToIData_And_IDataToHipaa_input.xml"/>
+            </input>
+            <expected>
+                <file filename="resources/test/data/TestParser_testHipaa834ToIData_And_IDataToHipaa_output.xml"/>
+            </expected>
+        </service>
+    </webMethodsTestCase>
+    <webMethodsTestCase description="Generate a Test Wizard" name="TC_testHipaa835ToIData_And_IDataToHipaa">
+        <service folder="TestParser" name="testHipaa835ToIData_And_IDataToHipaa">
+            <input>
+                <file filename="resources/test/data/TestParser_testHipaa835ToIData_And_IDataToHipaa_input.xml"/>
+            </input>
+            <expected>
+                <file filename="resources/test/data/TestParser_testHipaa835ToIData_And_IDataToHipaa_output.xml"/>
+            </expected>
+        </service>
+    </webMethodsTestCase>
+    <webMethodsTestCase description="Generate a Test Wizard" name="TC_testHipaa837D_ToIData_And_IDataToHipaa">
+        <service folder="TestParser" name="testHipaa837D_ToIData_And_IDataToHipaa">
+            <input>
+                <file filename="resources/test/data/TestParser_testHipaa837D_ToIData_And_IDataToHipaa_input.xml"/>
+            </input>
+            <expected>
+                <file filename="resources/test/data/TestParser_testHipaa837D_ToIData_And_IDataToHipaa_output.xml"/>
+            </expected>
+        </service>
+    </webMethodsTestCase>
+    <webMethodsTestCase description="Generate a Test Wizard" name="TC_testHipaa837I_ToIData_And_IDataToHipaa">
+        <service folder="TestParser" name="testHipaa837I_ToIData_And_IDataToHipaa">
+            <input>
+                <file filename="resources/test/data/TestParser_testHipaa837I_ToIData_And_IDataToHipaa_input.xml"/>
+            </input>
+            <expected>
+                <file filename="resources/test/data/TestParser_testHipaa837I_ToIData_And_IDataToHipaa_output.xml"/>
+            </expected>
+        </service>
+    </webMethodsTestCase>
+    <webMethodsTestCase description="Generate a Test Wizard" name="TC_testHipaa837P_ToIData_And_IDataToHipaa">
+        <service folder="TestParser" name="testHipaa837P_ToIData_And_IDataToHipaa">
+            <input>
+                <file filename="resources/test/data/TestParser_testHipaa837P_ToIData_And_IDataToHipaa_input.xml"/>
+            </input>
+            <expected>
+                <file filename="resources/test/data/TestParser_testHipaa837P_ToIData_And_IDataToHipaa_output.xml"/>
+            </expected>
+        </service>
+    </webMethodsTestCase>
+</webMethodsTestSuite>

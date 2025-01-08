@@ -1,0 +1,13 @@
+name: Rules for quality of commit  
+
+on:
+  workflow_dispatch:
+  
+  pull_request:
+    types:
+      - opened
+      - synchronize
+
+jobs:
+  qoc_rules:
+    uses: AIM/githooks/.github/workflows/qoc-rules.yml@main
