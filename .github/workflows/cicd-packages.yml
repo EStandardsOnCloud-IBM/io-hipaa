@@ -130,7 +130,6 @@ jobs:
         with:
           registry-token: ${{ secrets.WPMREGISTRYTOKEN }} # AIM org secret available for every repository in the organization
           package-repo: https://github.webmethods.io/AIM/${{ matrix.package.name }}.git
-          package-category: connector
 
       - name: Test Package
         run: |
