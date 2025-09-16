@@ -1,0 +1,26 @@
+/*******************************************************************************
+ * Copyright (c) 2014 Software AG, Darmstadt, Germany and/or Software AG USA Inc., 
+ *  Reston, VA, USA, and/or its subsidiaries and/or its affiliates and/or their licensors.
+ *  Use, reproduction, transfer, publication or disclosure is prohibited except as specifically 
+ *  provided for in your License Agreement with Software AG.
+ ******************************************************************************/
+package com.webmethods.estd.hipaa.caching;
+
+/**
+ * Interface for caching. Any impmentation of Cache should implement this interface
+ * 
+ * @author inste
+ *
+ */
+public interface ICache {
+	
+	public void put(String cacheName, Object key, Object value);
+	
+	public boolean remove(String cacheName, Object key);
+
+	void put(String cacheName, Object key, Object value, int timeToLiveSeconds);
+	
+	public Object get(String cacheName, Object key);
+	
+	public void shutdown();
+}

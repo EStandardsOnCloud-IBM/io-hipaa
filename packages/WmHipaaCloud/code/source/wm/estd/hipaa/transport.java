@@ -1,15 +1,15 @@
 package wm.estd.hipaa;
 
-import com.softwareag.estd.hipaa.caching.HIPAAXSDCacheManager;
-import com.softwareag.estd.hipaa.common.HIPAAConstants;
-import com.softwareag.estd.hipaa.common.utils.HIPAAUtils;
-import com.softwareag.estd.hipaa.config.HipaaConfig;
-import com.softwareag.estd.hipaa.core.doctype.HipaaDocType;
-import com.softwareag.estd.hipaa.core.services.CoreServicesFactory;
-import com.softwareag.estd.hipaa.logging.LoggerFactory;
-import com.softwareag.estd.hipaa.validation.tpa.TPAHandler;
-import com.softwareag.estd.hipaa.validation.tpa.TPAInterchangeInfo;
-import com.softwareag.estd.hipaa.validation.tpa.TPATransactionInfo;
+import com.webmethods.estd.hipaa.caching.HIPAAXSDCacheManager;
+import com.webmethods.estd.hipaa.common.HIPAAConstants;
+import com.webmethods.estd.hipaa.common.utils.HIPAAUtils;
+import com.webmethods.estd.hipaa.config.HipaaConfig;
+import com.webmethods.estd.hipaa.core.doctype.HipaaDocType;
+import com.webmethods.estd.hipaa.core.services.CoreServicesFactory;
+import com.webmethods.estd.hipaa.logging.LoggerFactory;
+import com.webmethods.estd.hipaa.validation.tpa.TPAHandler;
+import com.webmethods.estd.hipaa.validation.tpa.TPAInterchangeInfo;
+import com.webmethods.estd.hipaa.validation.tpa.TPATransactionInfo;
 import com.wm.app.b2b.client.Context;
 import com.wm.app.b2b.server.Service;
 import com.wm.app.b2b.server.ServiceException;

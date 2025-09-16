@@ -9,16 +9,16 @@ import java.io.InputStream;
 
 import javax.mail.internet.MimeMultipart;
 
-import com.softwareag.estd.hipaa.common.utils.HIPAAUtils;
-import com.softwareag.estd.hipaa.core.CoreConstants;
-import com.softwareag.estd.hipaa.core.CoreTransportException;
-import com.softwareag.estd.hipaa.core.TransportUtils;
-import com.softwareag.estd.hipaa.core.message.ResponseCoreObject;
-import com.softwareag.estd.hipaa.core.response.HIPAAHTTPContentInfo;
-import com.softwareag.estd.hipaa.core.validators.CoreValidatorFactory;
-import com.softwareag.estd.hipaa.core.validators.CoreValidatorUtils;
-import com.softwareag.estd.hipaa.logging.BaseLogger;
-import com.softwareag.estd.hipaa.logging.LoggerFactory;
+import com.webmethods.estd.hipaa.common.utils.HIPAAUtils;
+import com.webmethods.estd.hipaa.core.CoreConstants;
+import com.webmethods.estd.hipaa.core.CoreTransportException;
+import com.webmethods.estd.hipaa.core.TransportUtils;
+import com.webmethods.estd.hipaa.core.message.ResponseCoreObject;
+import com.webmethods.estd.hipaa.core.response.HIPAAHTTPContentInfo;
+import com.webmethods.estd.hipaa.core.validators.CoreValidatorFactory;
+import com.webmethods.estd.hipaa.core.validators.CoreValidatorUtils;
+import com.webmethods.estd.hipaa.logging.BaseLogger;
+import com.webmethods.estd.hipaa.logging.LoggerFactory;
 import com.wm.app.b2b.server.InvokeState;
 import com.wm.app.b2b.server.ServiceException;
 import com.wm.data.IData;

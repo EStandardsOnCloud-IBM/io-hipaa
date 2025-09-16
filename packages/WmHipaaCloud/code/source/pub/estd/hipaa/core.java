@@ -3,12 +3,12 @@ package pub.estd.hipaa;
 //-----( IS Java Code Template v1.2
 //--- <<IS-START-IMPORTS>> ---
 
-import com.softwareag.estd.hipaa.common.HipaaService;
-import com.softwareag.estd.hipaa.common.utils.HIPAAUtils;
-import com.softwareag.estd.hipaa.core.CoreTransportException;
-import com.softwareag.estd.hipaa.core.services.CoreServicesFactory;
-import com.softwareag.estd.hipaa.logging.BaseLogger;
-import com.softwareag.estd.hipaa.logging.LoggerFactory;
+import com.webmethods.estd.hipaa.common.HipaaService;
+import com.webmethods.estd.hipaa.common.utils.HIPAAUtils;
+import com.webmethods.estd.hipaa.core.CoreTransportException;
+import com.webmethods.estd.hipaa.core.services.CoreServicesFactory;
+import com.webmethods.estd.hipaa.logging.BaseLogger;
+import com.webmethods.estd.hipaa.logging.LoggerFactory;
 import com.wm.app.b2b.server.ServiceException;
 import com.wm.data.IData;
 import com.wm.data.ValuesEmulator;

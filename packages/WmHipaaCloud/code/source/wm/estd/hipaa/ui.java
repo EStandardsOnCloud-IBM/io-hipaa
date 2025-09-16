@@ -4,11 +4,11 @@ package wm.estd.hipaa;
 // -----( CREATED: 2014-05-30 14:17:48 IST
 // -----( ON-HOST: MCINSTE02.eur.ad.sag
 
-import com.softwareag.estd.hipaa.common.HipaaStringUtils;
-import com.softwareag.estd.hipaa.exception.HipaaApplicationException;
-import com.softwareag.estd.hipaa.exception.HipaaException;
-import com.softwareag.estd.hipaa.logging.LoggerFactory;
-import com.softwareag.estd.hipaa.ui.codeSource.CodeSourceUI;
+import com.webmethods.estd.hipaa.common.HipaaStringUtils;
+import com.webmethods.estd.hipaa.exception.HipaaApplicationException;
+import com.webmethods.estd.hipaa.exception.HipaaException;
+import com.webmethods.estd.hipaa.logging.LoggerFactory;
+import com.webmethods.estd.hipaa.ui.codeSource.CodeSourceUI;
 import com.wm.app.b2b.server.ServiceException;
 import com.wm.data.IData;
 // --- <<IS-START-IMPORTS>> ---

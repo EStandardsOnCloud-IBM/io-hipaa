@@ -4,15 +4,15 @@ package pub.estd;
 // -----( CREATED: 2014-07-24 14:01:55 IST
 // -----( ON-HOST: MCINSSIN01.eur.ad.sag
 
-import com.softwareag.estd.hipaa.common.HIPAAConstants;
-import com.softwareag.estd.hipaa.common.HipaaService;
-import com.softwareag.estd.hipaa.common.HipaaStringUtils;
-import com.softwareag.estd.hipaa.common.utils.HIPAAUtils;
-import com.softwareag.estd.hipaa.common.utils.HIPAAXMLUtils;
-import com.softwareag.estd.hipaa.core.doctype.DocTypeUtils;
-import com.softwareag.estd.hipaa.exception.HipaaException;
-import com.softwareag.estd.hipaa.logging.BaseLogger;
-import com.softwareag.estd.hipaa.logging.LoggerFactory;
+import com.webmethods.estd.hipaa.common.HIPAAConstants;
+import com.webmethods.estd.hipaa.common.HipaaService;
+import com.webmethods.estd.hipaa.common.HipaaStringUtils;
+import com.webmethods.estd.hipaa.common.utils.HIPAAUtils;
+import com.webmethods.estd.hipaa.common.utils.HIPAAXMLUtils;
+import com.webmethods.estd.hipaa.core.doctype.DocTypeUtils;
+import com.webmethods.estd.hipaa.exception.HipaaException;
+import com.webmethods.estd.hipaa.logging.BaseLogger;
+import com.webmethods.estd.hipaa.logging.LoggerFactory;
 import com.wm.app.b2b.server.ServiceException;
 import com.wm.app.tn.doc.BizDocContentPart;
 import com.wm.data.IData;

@@ -4,13 +4,13 @@ package wm.estd.hipaa;
 // -----( CREATED: 2014-05-30 14:17:48 IST
 // -----( ON-HOST: MCINSTE02.eur.ad.sag
 
-import com.softwareag.estd.hipaa.caching.HipaaCacheManager;
-import com.softwareag.estd.hipaa.common.HIPAAConstants;
-import com.softwareag.estd.hipaa.core.CoreConstants;
-import com.softwareag.estd.hipaa.core.doctype.DocTypeUtils;
-import com.softwareag.estd.hipaa.core.response.CoreResponsePayloadManager;
-import com.softwareag.estd.hipaa.logging.HipaaLogger;
-import com.softwareag.estd.hipaa.logging.LoggerFactory;
+import com.webmethods.estd.hipaa.caching.HipaaCacheManager;
+import com.webmethods.estd.hipaa.common.HIPAAConstants;
+import com.webmethods.estd.hipaa.core.CoreConstants;
+import com.webmethods.estd.hipaa.core.doctype.DocTypeUtils;
+import com.webmethods.estd.hipaa.core.response.CoreResponsePayloadManager;
+import com.webmethods.estd.hipaa.logging.HipaaLogger;
+import com.webmethods.estd.hipaa.logging.LoggerFactory;
 import com.wm.app.b2b.server.Service;
 import com.wm.app.b2b.server.ServiceException;
 import com.wm.app.tn.doc.BizDocContentPart;

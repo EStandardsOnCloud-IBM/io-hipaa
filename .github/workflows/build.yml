@@ -2,38 +2,48 @@
 
 name: build-project-wf
 
+env:
+  BUILD_ARM_USERNAME: ${{ secrets.ARMUSER }}
+  BUILD_ARM_PASSWORD: ${{ secrets.ARMPASS }}
+  BUILD_ARM_TOKEN: ${{ secrets.ARMPASS }}
+
 on:
   workflow_dispatch:
   push:
-    branches: [ main, develop, release, 96_GA ]
+    branches: [ main, develop, release ]
     paths-ignore:
       - '**/*.md'
   pull_request:
-    branches: [ main, develop, release, 96_GA ]
+    branches: [ main, develop, release ]
     paths-ignore:
-      - '**/*.md'      
+      - '**/*.md'
 
 jobs:
   build:
-    runs-on: [ self-hosted, onprem_dae, docker ]
+    runs-on: [ self-hosted, onprem_dae ]
 
     steps:
-      - name: checkout
+      - name: Get GH App token
+        id: app-token
+        uses: actions/create-github-app-token@v1
+        with:
+          app-id: ${{ secrets.READ_ONLY_APP_ID }}
+          private-key: ${{ secrets.READ_ONLY_PRIVATE_KEY }}
+          owner: ibm-webmethods
+
+      - name: Checkout
         uses: actions/checkout@v2.3.4
         with:
           submodules: recursive
+          token: ${{ steps.app-token.outputs.token }}
 
-      - name: set up jdk11
+      - name: set up jdk 21
         uses: actions/setup-java@v1
         with:
-          java-version: 11
+          java-version: 21
 
       - name: set execution permission for gradlew
         run: chmod +x gradlew
-        
-      - name: Extract Software AG SSL certificate to file
-        uses: C2E/ssl-certificate-action@v1.0
-        continue-on-error: true
 
       - name: build
-        run: ./gradlew clean build
+        run: ./gradlew clean build -is
