@@ -1,1 +1,0 @@
-<?xml version="1.0" encoding="UTF-8" standalone="yes"?><HIPAAMessageValidationInfo NumberOfErrors="1"><Error><ErrorCode>ERROR_HIPAA_UnidentifiedData</ErrorCode><ErrorMessage>Invalid Interchange Envelope.</ErrorMessage></Error><ValidationResult>Failed</ValidationResult></HIPAAMessageValidationInfo>

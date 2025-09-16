@@ -1,7 +1,0 @@
-Description = My Description
-TableName = WMHIPAA_CODE_SET_139
-CodeSetFile = test_96_GA\\junits\\packages\\WmHipaaCodeSource\\resources\\codesources\\version1\\codesource_139\\139.txt
-Delimiter = ,
-CodeColumnNumber = 1
-ShortDescriptionColumnNumber = 2
-

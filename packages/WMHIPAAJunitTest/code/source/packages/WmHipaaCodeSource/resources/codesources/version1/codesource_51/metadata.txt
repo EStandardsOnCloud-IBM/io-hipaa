@@ -1,5 +1,0 @@
-CodeSetFile = zip_code_database.csv
-Description = Zip Code
-TableName   = WMHIPAA_CODE_SET_51
-CodeSetHandler  = com.softwareag.estd.hipaa.codesource.extractors.ZipCodeHandler
-

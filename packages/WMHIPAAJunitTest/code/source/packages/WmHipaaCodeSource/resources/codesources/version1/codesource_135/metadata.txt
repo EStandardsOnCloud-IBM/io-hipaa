@@ -1,3 +1,0 @@
-Description = American Dental Association
-CodeSetHandler  = com.softwareag.estd.hipaa.codesource.extractors.AmericanDentalAssociationHandler
-TableName       = WMHIPAA_CODE_SET_135
