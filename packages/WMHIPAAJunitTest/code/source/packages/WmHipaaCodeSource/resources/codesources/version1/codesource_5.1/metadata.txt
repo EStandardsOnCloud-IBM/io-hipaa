@@ -1,5 +1,0 @@
-Description = Currencies
-TableName = WMHIPAA_CODE_SET_5_1
-CodeSetFile = test\\junits\\packages\\WmHipaaCodeSource\\resources\\codesources\\version1\\codesource_5.1\\5_Country_Currency_Codes.txt
-Delimiter = ,
-CodeColumnNumber = 1

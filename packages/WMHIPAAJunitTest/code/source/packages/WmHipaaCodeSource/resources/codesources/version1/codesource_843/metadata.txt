@@ -1,7 +1,0 @@
-Description = My Description
-TableName = WMHIPAA_CODE_SET_843
-CodeSetFile = test\\junits\\packages\\WmHipaaCodeSource\\resources\\codesources\\version1\\codesource_843\\843.txt
-Delimiter = ,
-CodeColumnNumber = 1
-ShortDescriptionColumnNumber = 2
-
