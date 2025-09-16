@@ -1,4 +1,4 @@
-description = 'Software AG webMethods HIPAA Module for webmio'
+description = 'IBM webMethods HIPAA Module for webmio'
 /*
  * Root-project only configuration
  */
@@ -26,18 +26,15 @@ buildscript {
 		bas = [
 			version : 'latest.milestone',
 		]
-	    is = [
-			version: 'latest.milestone',
-		]
 	}
 	dependencies {
 		classpath (
-			"com.softwareag.bas:bas-plugins-ide:$bas.version",
-			"com.softwareag.bas:bas-plugins-is:$bas.version",
-			"com.softwareag.bas:bas-plugins-cc:$bas.version",
-			"com.softwareag.bas:bas-plugins-l10n:$bas.version",
-            "com.softwareag.bas:bas-plugins-assembly:$bas.version",
-            "com.softwareag.bas:bas-plugins-sonar:$bas.version",
+			"com.webmethods.bas:bas-plugins-ide:$bas.version",
+			"com.webmethods.bas:bas-plugins-is:$bas.version",
+			"com.webmethods.bas:bas-plugins-cc:$bas.version",
+			"com.webmethods.bas:bas-plugins-l10n:$bas.version",
+            "com.webmethods.bas:bas-plugins-assembly:$bas.version",
+            "com.webmethods.bas:bas-plugins-sonar:$bas.version",
 		)
 	}
 	configurations.classpath.resolutionStrategy.failOnVersionConflict()
@@ -51,5 +48,5 @@ enforceReleaseConstraints {
  * Common configurations for My projects
  */
 configure(allprojects) {
-	group = 'com.softwareag.b2b.' + rootProject.name // See https://iwiki.eur.ad.sag/x/lYKLAQ
+	group = 'com.webmethods.b2b.' + rootProject.name // See https://iwiki.eur.ad.sag/x/lYKLAQ
 }

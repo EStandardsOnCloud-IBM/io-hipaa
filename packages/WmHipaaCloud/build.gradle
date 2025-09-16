@@ -6,6 +6,7 @@ label = "WmHipaaCloud"
 description = "$project.label package"
 
 def dependentsVersion = project.getProperty("dependents.version")
+def tnVersion = project.getProperty("dependents.tn.version")
 
 sourceSets.main.java.srcDirs = ['code/source'] 
 
@@ -18,23 +19,19 @@ sourceSets {
 }
 
 dependencies {
+	providedCompile(group: 'com.webmethods.mom.is', name: 'is-client', version: "${dependentsVersion}", transitive: false)
+	providedCompile(group: 'com.webmethods.mom.is', name: 'is-server', version: "${dependentsVersion}", transitive: false)
+	providedCompile(group: 'com.softwareag.sc', name: 'sc-core', version: "latest.milestone")
+	providedCompile(group: 'com.softwareag.b2b.tn', name: 'tn-core', version: "${tnVersion}", transitive: false)
+	providedCompile(group: 'com.webmethods.g11n', name: 'g11n-utils', version: "${dependentsVersion}", transitive: false)
 
-	providedCompile files('../../build/depend_9_8/wm-scg-core.jar')
-	providedCompile(group: 'com.softwareag.mom.is', name: 'is-client', version: "${dependentsVersion}", transitive: false)
-	providedCompile(group: 'com.softwareag.mom.is', name: 'is-server', version: "${dependentsVersion}")
-	providedCompile files('../../build/depend_9_8/slf4j-api.jar')
 	providedCompile(group: 'org.glassfish.javax.xml.bind', name: 'jaxb-api', version: '2.3.1')
 	providedCompile(group: 'javax.activation', name: 'activation', version: 'latest.release')
-	providedCompile(group: 'com.softwareag.b2b.tn', name: 'tn-core', version: "${dependentsVersion}", transitive: false)
-	providedCompile(group: 'com.softwareag.g11n', name: 'g11n-utils', version: "$is.version", transitive: false)
 	providedCompile(group: 'javax.mail', name: 'mail', version: 'latest.release', transitive: false)
 	providedCompile(group: 'net.sf.ehcache', name: 'ehcache-core', version: 'latest.release')
 }
 
-
-
 pkg {
-	
 	manifest.values(
 		'name': project.label,
 		'description': 'webMethods HIPAA Module for webmio',
@@ -47,7 +44,7 @@ pkg {
 		'shutdown_services': [
 					'wm.estd.hipaa.util:shutdown': null,
 			],
-		'jvm_version': targetCompatibility.toString(),
+		'jvm_version': '21',
 		'version' : '${build.version.major}.${build.version.minor}',
 		'listACL' : 'Default',
 			
