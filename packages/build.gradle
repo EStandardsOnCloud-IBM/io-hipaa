@@ -21,11 +21,6 @@ subprojects {
     apply from: "$project.rootDir/settings/is.gradle"
 
     project.useDependencyToolVersion = false
-    //project.toolVersion     = project.sag.nodeutil.version
-	
-	configurations {
-		customClasspath
-	}
 
 	project.group          += '.pkg'
     project.pkgDirName      = '../..' //TODO :: Remove this after moving to convention based layout

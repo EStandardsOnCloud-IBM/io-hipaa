@@ -2,31 +2,31 @@
  * Software AG group ids :: See https://iwiki.eur.ad.sag/x/lYKLAQ
  */
 configure(allprojects - isProjects() - spmProjects() - cceProjects() - cmpProjects() - warProjects() - eclipseProjects()) {
-	group = 'com.softwareag.tbd.' + rootProject.name
+	group = 'com.webmethods.tbd.' + rootProject.name
 }
 // Common configurations for IS projects
 configure(isProjects()) {
-	group = 'com.softwareag.mom.is.' + rootProject.name
+	group = 'com.webmethods.mom.is.' + rootProject.name
 }
 // Common configurations for WAR projects
 configure(warProjects()) {
-	group = 'com.softwareag.web.mws.' + rootProject.name
+	group = 'com.webmethods.web.mws.' + rootProject.name
 }
 // Common configurations for SPM projects
 configure(spmProjects()) {
-	group = 'com.softwareag.plm.spm.' + rootProject.name
+	group = 'com.webmethods.plm.spm.' + rootProject.name
 }
 // Common configurations for CCE projects
 configure(cceProjects()) {
-	group = 'com.softwareag.plm.cce.' + rootProject.name
+	group = 'com.webmethods.plm.cce.' + rootProject.name
 }
 // Common configurations for CMP projects
 configure(cmpProjects()) {
-	group = 'com.softwareag.cmp.' + rootProject.name
+	group = 'com.webmethods.cmp.' + rootProject.name
 }
 // Common configurations for Eclipse projects
 configure(eclipseProjects()) {
-	group = 'com.softwareag.ide.eclipse.' + rootProject.name
+	group = 'com.webmethods.ide.eclipse.' + rootProject.name
 }
 /*
  * Helper methods
